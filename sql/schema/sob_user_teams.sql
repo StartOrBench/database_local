@@ -2,7 +2,7 @@ create table if not exists sob_user_teams
 (
     user_team_id UUID unique default gen_random_uuid(),
     sob_user_id  uuid not null,
-    league_id    int not null,
+    league_id    bigint not null,
     created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
     constraint fk_leagueid
