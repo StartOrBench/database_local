@@ -29,11 +29,13 @@ SQL_DIR = BASE_DIR / "sql"
 # Define EXACT execution order manually.
 # Use relative paths from SQL_DIR (or absolute paths if you want).
 RUN_ORDER: Sequence[Path] = [
-    Path("00_db/001_extensions.sql"),
-    Path("01_schema/001_tables.sql"),
-    Path("01_schema/002_indexes.sql"),
-    Path("02_seed/001_seed_core.sql"),
-    Path("02_seed/002_seed_demo.sql"),
+    # Tables to be built
+    Path("schema/fantasy_leagues.sql"),
+    Path("schema/sob_users.sql"),
+    Path("schema/nfl_teams.sql"),
+    Path("schema/nfl_players.sql"),
+    Path("schema/user_teams_rosters.sql"),
+    Path("schema/sob_user_teams.sql"),
 ]
 
 
