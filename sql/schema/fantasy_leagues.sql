@@ -7,7 +7,7 @@ create table if not exists fantasy_leagues(
     roster_size int not null,
     num_teams int not null,
     league_rules int, --fk eventually
-    draft_id int, --fk eventually
+    draft_id bigint, --fk eventually
     created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at     TIMESTAMPTZ NOT NULL DEFAULT now()
 );
