@@ -6,5 +6,6 @@ create table if not exists user_teams_rosters(
     constraint fk_playerid
         foreign key (player_id) references nfl_players(player_id),
     constraint fk_rosterid
-        foreign key (roster_id) references sob_user_teams(user_team_id)
+        foreign key (roster_id) references sob_user_teams(user_team_id),
+    primary key (roster_id, player_id)
 );
