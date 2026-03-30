@@ -113,8 +113,23 @@ def clean_sleeper_user_league(df: pd.DataFrame) -> None:
 
 def clean_sleeper_league(df: pd.DataFrame) -> None:
     try:
-        pass
+        df = df[['league_id', 'owner_id', 'players', 'starters']]
+        df = df.explode('players').rename(columns={'players':'player_id'})
+        df['is_starter'] = df.apply(
+            lambda row: row['player_id'] in row['starters'], axis=1
+        )
+        df = df.drop(columns=['starters']).reset_index(drop=True)
+
     except Exception as e:
+        print(f'Error altering sleeper_league_data dataframe: {e}. File unchanged and script continued. '
+              f'Check file league_[league_id].')
+        pass
+
+    try:
+        if df.to_csv(CSV_DIR / ('SleeperLeague' + str(df['league_id'][0]) + '.csv'), index=False) is None:
+            print('Sleeper league info successfully cleaned and saved.')
+    except Exception as e:
+        print(f'Error saving cleaned sleeper league data: {e}. File not written and script continued.')
         pass
 
 def main():
