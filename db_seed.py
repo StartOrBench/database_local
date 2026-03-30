@@ -113,9 +113,80 @@ def seed_db(conn: psycopg.Connection) -> None:
         conn.rollback()
         raise e
 
+    #SEED USERS
+    try:
+        # Check if users table exists
+        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='sob_users')")
+        if not cur.fetchone()[0]:
+            raise Exception('nfl_players table does not exist. Run schema files first.')
+
+        query = "DELETE FROM sob_users"
+        cur.execute(query)
+        print('Cleared existing sob_user data')
+
+        query = "insert into sob_users (email, first_name, last_name) values ('fake@email.com', 'fake', 'user')"
+        cur.execute(query)
+
+        query = 'SELECT COUNT(*) FROM sob_users'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        print(f'Seeded users with {count} records')
+
+        conn.commit()
+    except Exception as e:
+        print(f'Error seeding users: {e}')
+        conn.rollback()
+        raise e
+
+
+    #SEED USERS' LEAGUES
+    #the user is already logged in to SOB - this simulates them linking their Sleeper account
+    #all of which is done in sleeper_rosters_grab, just need to integrate that
+    sleeper_username = 'zang173'
+    sleeper_id = 996141837163364352
+    df = pd.read_csv(CSV_DIR / 'SleeperUserLeagues.csv')
+    leagues = df['league_id'].tolist()
+
+    try:
+        # Seed user's fantasy leagues
+        query = '''
+                COPY fantasy_leagues (
+                    league_id, season, league_name, roster_size, num_teams, league_rules, draft_id
+                )
+                FROM STDIN WITH CSV HEADER
+                '''
+        with open(CSV_DIR / 'SleeperUserLeagues.csv') as f:
+            with cur.copy(query) as copy:
+                copy.write(f.read())
+
+        query = 'SELECT COUNT(*) FROM fantasy_leagues'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        print(f'Seeded fantasy_leagues with {count} records')
+
+        #get sob user id
+        query = "select user_id from sob_users where email='fake@email.com'"
+        cur.execute(query)
+        sob_id = cur.fetchone()[0]
+
+        for league in leagues:
+            query = "insert into sob_user_teams (sob_user_id, league_id) values (%s, %s)"
+            params = sob_id, league
+            cur.execute(query, params)
+
+        query = 'SELECT COUNT(*) FROM sob_user_teams'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        print(f'Seeded sob_user_teams with {count} records')
+        conn.commit()
+
+    except Exception as e:
+        print(f'Error seeding sob_user_teams: {e}')
+        conn.rollback()
+        raise e
+
     finally:
         cur.close()
-
 def main():
     conn = connect(TARGET_DB)
     seed_db(conn)
