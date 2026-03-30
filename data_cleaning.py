@@ -10,6 +10,7 @@ import pandas as pd
 # ------
 BASE_DIR = Path(__file__).resolve().parent
 CSV_DIR = BASE_DIR / 'csv'
+JSON_DIR = BASE_DIR / 'json'
 
 # ------
 # IMPLEMENTATION
@@ -20,7 +21,11 @@ def load_files():
     return {
         'nfl_teams': pd.read_csv(CSV_DIR / 'AllTeams.csv'),
         'nfl_players': pd.read_csv(CSV_DIR / 'AllPlayers.csv'),
-        'sleeper_players': pd.read_csv(CSV_DIR / 'sleeper_players.csv'),
+        'sleeper_user_leagues': pd.read_json(JSON_DIR / 'user_leagues_response.json'),
+
+        #hard coded. For future dev, get all leagues for a user and loop through them to get rosters,
+        # then clean and save each. For now just one league to test.
+        'sleeper_league_data': pd.read_json(JSON_DIR / 'league_1319076337654202368_rosters_response.json'),
     }
 
 '''
@@ -87,10 +92,37 @@ def clean_players(df: pd.DataFrame) -> None:
         print(f'Error saving cleaned players data: {e}. File not written and script continued.')
         pass
 
+def clean_sleeper_user_league(df: pd.DataFrame) -> None:
+    try:
+        df = df[['league_id', 'season', 'name', 'roster_positions', 'total_rosters', 'scoring_settings', 'draft_id']]
+        df['roster_positions'] = df['roster_positions'].apply(lambda x: len(x) if x is not None else 0)
+        df['scoring_settings'] = 1 #eventually this reads the settings but for now...
+        df = df.rename(columns={'name':'league_name', 'roster_positions':'roster_size', 'total_rosters':'num_teams',
+                                'scoring_settings':'league_rules'})
+    except Exception as e:
+        print(f'Error altering sleeper_user_leagues dataframe: {e}. File unchanged and script continued. '
+              f'Check file user_leagues_response.')
+        pass
+
+    try:
+        if df.to_csv(CSV_DIR / 'SleeperUserLeagues.csv', index=False) is None:
+            print('Sleeper user leagues successfully cleaned and saved.')
+    except Exception as e:
+        print(f'Error saving cleaned sleeper user leagues data: {e}. File not written and script continued.')
+        pass
+
+def clean_sleeper_league(df: pd.DataFrame) -> None:
+    try:
+        pass
+    except Exception as e:
+        pass
+
 def main():
     dataframes = load_files()
     clean_teams(dataframes['nfl_teams'])
     clean_players(dataframes['nfl_players'])
+    clean_sleeper_user_league(dataframes['sleeper_user_leagues'])
+    clean_sleeper_league(dataframes['sleeper_league_data'])
 
 if __name__ == '__main__':
     main()
