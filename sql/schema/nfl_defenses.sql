@@ -1,0 +1,7 @@
+create table if not exists nfl_defenses
+(
+    def_id    uuid primary key default gen_random_uuid(),
+    team_abbr varchar(3) not null,
+    constraint fk_teamabbr
+        foreign key (team_abbr) references nfl_teams(team_key)
+);
