@@ -38,7 +38,7 @@ def connect(dbname: str) -> psycopg.Connection:
 
 #for testing purposes
 def clear_tables(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
-    tables = ['nfl_defenses', 'user_teams_rosters', 'sob_user_teams', 'fantasy_leagues', 'sob_users', 'nfl_players', 'nfl_teams']
+    tables = ['user_teams_rosters', 'nfl_defenses', 'sob_user_teams', 'fantasy_leagues', 'sob_users', 'nfl_players', 'nfl_teams']
     for table in tables:
         try:
             query = sql.SQL('delete from {}').format(sql.Identifier(table))
