@@ -55,7 +55,7 @@ def get_user_leagues(username, season):
 
             # Writes to file what Sleeper returns when getting the leagues they were affiliated with that year. Include
             # information that could be useful like league name, draft id, league scoring settings, etc.
-            with open('user_leagues_response.json', 'w') as write_file:
+            with open('json/user_leagues_response.json', 'w') as write_file:
                 json.dump(user_leagues_json, write_file)
 
             leagues = [
@@ -104,7 +104,7 @@ def pair_players(rosters_response):
 
 def main():
     # uncomment to pull sleeper roster - not necessary until their DB is updated w/ roster updates
-    #get_sleeper_players()
+    get_sleeper_players()
 
     username = input("Username: \n")
     season = input("Season: \n")
