@@ -13,7 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent
 CSV_DIR = BASE_DIR / 'csv'
 
 DB_HOST = os.getenv('PGHOST', 'localhost')
-DB_PORT = int(os.getenv('PGPORT', '5433'))
+DB_PORT = int(os.getenv('PGPORT', '5432'))
 DB_USER = os.getenv('PGUSER', 'postgres')
 DB_PASSWORD = os.getenv('PGPASSWORD', '')
 

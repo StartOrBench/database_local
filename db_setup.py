@@ -20,7 +20,7 @@ DB_USER = os.getenv("PGUSER", "postgres")
 DB_PASSWORD = os.getenv("PGPASSWORD", "postgres")
 
 # Target database to create/use
-TARGET_DB = os.getenv("PGDATABASE", "my_dashboard_v01")
+TARGET_DB = os.getenv("PGDATABASE", "startorbench")
 
 # Where your SQL lives (example folders)
 BASE_DIR = Path(__file__).resolve().parent
@@ -33,10 +33,11 @@ RUN_ORDER: Sequence[Path] = [
     Path("schema/fantasy_leagues.sql"),
     Path("schema/sob_users.sql"),
     Path("schema/nfl_teams.sql"),
-    Path("schema/nfl_players.sql"),
-    Path("schema/user_teams_rosters.sql"),
-    Path("schema/sob_user_teams.sql"),
+    Path("schema/nfl_players.sql"),  
     Path("schema/nfl_defenses.sql"),
+    Path("schema/sob_user_teams.sql"),
+    Path("schema/user_teams_rosters.sql")
+  
 ]
 
 
