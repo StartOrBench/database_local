@@ -36,31 +36,43 @@ def connect(dbname: str) -> psycopg.Connection:
         print(f'Error connecting to database {dbname}: {e}')
         raise
 
-def seed_db(conn: psycopg.Connection) -> None:
-    cur = conn.cursor()
+#for testing purposes
+def clear_tables(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
+    tables = ['nfl_defenses', 'user_teams_rosters', 'sob_user_teams', 'fantasy_leagues', 'sob_users', 'nfl_players', 'nfl_teams']
+    for table in tables:
+        try:
+            query = sql.SQL('delete from {}').format(sql.Identifier(table))
+            cur.execute(query)
+            conn.commit()
+            print(f'Cleared table {table}')
+        except Exception as e:
+            print(f'Error clearing table {table}: {e}')
+            conn.rollback()
+            raise e
 
-    #SEED NFL TEAMS
+def seed_db(cur: psycopg.Connection.cursor, conn: psycopg.Connection) -> None:
+    seed_nflteams(cur, conn)
+    seed_nflplayers(cur, conn)
+    seed_sobusers(cur, conn) #queries for user creation/login here
+    seed_userleagues_rosters(cur, conn) #user linking their third party leagues, seeding league and roster
+
+def seed_nflteams(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
     try:
         # Check if nfl_teams table exists
         cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='nfl_teams')")
         if not cur.fetchone()[0]:
             raise Exception('nfl_teams table does not exist. Run schema files first.')
 
-        # Clear existing data
-        query = 'DELETE FROM nfl_teams'
-        cur.execute(query)
-        print('Cleared existing nfl_teams data')
-
         # Seed nfl_teams
         query = '''
-        COPY nfl_teams (
-            team_key, team_id, city, nickname, full_name, conference, division,
-            bye_week, head_coach, off_coord, def_coord, st_coord,
-            off_scheme, def_scheme, color1, color2, color3, color4,
-            logo_url
-        )
-        FROM STDIN WITH CSV HEADER
-        '''
+            COPY nfl_teams (
+                team_key, team_id, city, nickname, full_name, conference, division,
+                bye_week, head_coach, off_coord, def_coord, st_coord,
+                off_scheme, def_scheme, color1, color2, color3, color4,
+                logo_url
+            )
+            FROM STDIN WITH CSV HEADER
+            '''
         with open(CSV_DIR / 'AllTeams.csv') as f:
             with cur.copy(query) as copy:
                 copy.write(f.read())
@@ -70,34 +82,40 @@ def seed_db(conn: psycopg.Connection) -> None:
         count = cur.fetchone()[0]
         print(f'Seeded nfl_teams with {count} records')
 
-        conn.commit()
+        df = pd.read_csv(CSV_DIR / 'AllTeams.csv')
+        df = df['team_key'].rename('team_abbr')
+
+        query = 'copy nfl_defenses (team_abbr) from stdin with csv header'
+
+        with cur.copy(query) as copy:
+            copy.write(df.to_csv(index=False))
+
+        query = 'SELECT COUNT(*) FROM nfl_defenses'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        print(f'Seeded nfl_defenses with {count} records')
+
     except Exception as e:
-        print(f'Error seeding nfl_teams: {e}')
+        print(f'Error seeding nfl_teams or nfl_defenses: {e}')
         conn.rollback()
         raise e
 
-
-    #SEED NFL PLAYERS
+def seed_nflplayers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
     try:
         # Check if nfl_players table exists
         cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='nfl_players')")
         if not cur.fetchone()[0]:
             raise Exception('nfl_players table does not exist. Run schema files first.')
 
-        # Clear existing data
-        query = 'DELETE FROM nfl_players'
-        cur.execute(query)
-        print('Cleared existing nfl_players data')
-
         # Seed nfl_teams
         query = '''
-        COPY nfl_players (
-            sleeper_id, team_key, number, first_name, last_name, full_name,
-            position, pos_category, active, status, height, weight,
-            birthdate, experience, headshot_url
-        )
-        FROM STDIN WITH CSV HEADER
-        '''
+            COPY nfl_players (
+                sleeper_id, team_key, number, first_name, last_name, full_name,
+                position, pos_category, active, status, height, weight,
+                birthdate, experience, headshot_url
+            )
+            FROM STDIN WITH CSV HEADER
+            '''
         with open(CSV_DIR / 'AllPlayers.csv') as f:
             with cur.copy(query) as copy:
                 copy.write(f.read())
@@ -108,17 +126,152 @@ def seed_db(conn: psycopg.Connection) -> None:
         print(f'Seeded nfl_players with {count} records')
 
         conn.commit()
+
     except Exception as e:
         print(f'Error seeding nfl_players: {e}')
         conn.rollback()
         raise e
 
-    finally:
-        cur.close()
+def seed_sobusers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
+    try:
+        # Check if users table exists
+        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='sob_users')")
+        if not cur.fetchone()[0]:
+            raise Exception('sob_users table does not exist. Run schema files first.')
+
+        query = "insert into sob_users (email, first_name, last_name, username, password) values ('fake@email.com', 'fake', 'user', 'fakeuser', '1234')"
+        cur.execute(query)
+
+        query = 'SELECT COUNT(*) FROM sob_users'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        print(f'Seeded users with {count} records')
+
+        conn.commit()
+
+    except Exception as e:
+        print(f'Error seeding users: {e}')
+        conn.rollback()
+        raise e
+
+def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
+    #user enters this information
+    sleeper_username = 'zang173'
+    sleeper_id = 996141837163364352
+
+    #then we use that to hit Sleeper's API and get all their league info
+    df = pd.read_csv(CSV_DIR / 'SleeperUserLeagues.csv')
+    leagues = df['league_id'].tolist()
+
+    #since they're logged in, we know their username
+    username = 'fakeuser'
+
+    try:
+        '''
+        --- LEAGUES ---
+        '''
+        query = '''
+                    COPY fantasy_leagues (
+                        league_id, season, league_name, roster_size, num_teams, league_rules, draft_id
+                    )
+                    FROM STDIN WITH CSV HEADER
+                    '''
+        with open(CSV_DIR / 'SleeperUserLeagues.csv') as f:
+            with cur.copy(query) as copy:
+                copy.write(f.read())
+
+        query = 'SELECT COUNT(*) FROM fantasy_leagues'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        print(f'Seeded fantasy_leagues with {count} records')
+
+        # get sob user id
+        query = "select user_id from sob_users where username=(%s)"
+        cur.execute(query, (username,))
+        sob_userid = cur.fetchone()[0]
+
+        for league in leagues:
+            query = "insert into sob_user_teams (sob_user_id, league_id) values (%s, %s)"
+            params = sob_userid, league
+            cur.execute(query, params)
+
+        query = 'SELECT COUNT(*) FROM sob_user_teams'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        print(f'Seeded sob_user_teams with {count} records')
+        conn.commit()
+
+        '''
+        --- ROSTERS ---
+        '''
+
+        for league in leagues:
+            user_teamid_query = "select user_team_id from sob_user_teams where sob_user_id=(%s) and league_id=(%s)"
+            params = [sob_userid, league]
+            cur.execute(user_teamid_query, params)
+            team_id = cur.fetchone()[0]
+
+            try:
+                df = pd.read_csv(CSV_DIR / ('SleeperLeague' + str(league) + '.csv'))
+            except FileNotFoundError:
+                continue
+
+            df = df[df['owner_id'] == sleeper_id]  #know this from user linked 3rd party
+            player_ids = df['player_id']
+            player_ids = player_ids[pd.to_numeric(player_ids, errors='coerce').notna()] #limit to players
+            player_ids = player_ids.tolist()
+            user_roster = pd.DataFrame({'roster_id': [team_id] * len(player_ids), 'sleeper_id': player_ids})
+
+            query = "SELECT player_id, sleeper_id FROM nfl_players WHERE sleeper_id = ANY(%s)"
+            cur.execute(query, (player_ids,))
+            link_ids = cur.fetchall()
+
+            #fetch players
+            link_ids = pd.DataFrame(link_ids, columns=['player_id', 'sleeper_id'])
+            user_roster['sleeper_id'] = user_roster['sleeper_id'].astype(int)
+            user_roster = pd.merge(user_roster, link_ids, on='sleeper_id')
+            user_roster = user_roster[['roster_id', 'player_id']]
+
+            #fetch defenses
+            def_keys = df['player_id'].rename('team_abbr')
+            def_keys = [d for d in def_keys if not d.isdigit()]
+            def_keys = pd.DataFrame(def_keys, columns=['team_abbr'])
+
+            query = 'select * from nfl_defenses'
+            cur.execute(query)
+            def_ids = cur.fetchall()
+
+            def_ids = pd.DataFrame(def_ids, columns=['def_id', 'team_abbr'])
+            def_link = pd.merge(def_ids, def_keys, on='team_abbr')
+            user_defs = pd.DataFrame({'roster_id': [team_id] * len(def_link), 'def_id': def_link['def_id']})
+
+            user_roster = pd.concat([user_roster, user_defs], ignore_index=True)
+
+            query = '''
+                            COPY user_teams_rosters (roster_id, player_id, def_id)
+                            FROM STDIN WITH CSV HEADER    
+                            '''
+
+            with cur.copy(query) as copy:
+                copy.write(user_roster.to_csv(index=False))
+
+        query = 'SELECT COUNT(*) FROM user_teams_rosters'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        print(f'Seeded user_teams_rosters with {count} records')
+        conn.commit()
+
+    except Exception as e:
+        print(f'Error seeding sob_user_teams or user_teams_rosters: {e}')
+        conn.rollback()
+        raise e
 
 def main():
     conn = connect(TARGET_DB)
-    seed_db(conn)
+    cur = conn.cursor()
+    clear_tables(cur, conn)
+    seed_db(cur, conn)
+    cur.close()
     conn.close()
 
 if __name__ == '__main__':
