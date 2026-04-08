@@ -13,12 +13,13 @@ PGHOST=localhost
 PGPORT=5432
 PGUSER=postgres
 PGPASSWORD=postgres
-PGDATABASE=my_dashboard_v01
+PGDATABASE=startorbench
 
 
 
 ## running  
 run```python3 db_setup.py```
+run```python3 db_seed.py```
 
 ## Workflow of script 
 makes connection to db -> finds "sql" folder -> manually set a sequence for the scripts to run i.e. db creation first -> schemas with child dependents -> rest of schemas -> local seeds
