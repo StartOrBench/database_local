@@ -1,6 +1,6 @@
 create table if not exists nfl_players(
     player_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    sleeper_id int not null,
+    sleeper_id int,
     team_key varchar(3) not null,
     number int not null,
     first_name varchar(40) not null,
