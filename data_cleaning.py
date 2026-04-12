@@ -27,6 +27,7 @@ def load_files():
         #hard coded. For future dev, get all leagues for a user and loop through them to get rosters,
         # then clean and save each. For now just one league to test.
         'sleeper_league_data': pd.read_json(JSON_DIR / 'league_1180943907843325952_rosters_response.json'),
+        'nfl_weekly_stats': pd.read_csv(CSV_DIR / 'player_stats_21_24.csv'),
     }
 
 '''
@@ -139,12 +140,42 @@ def clean_sleeper_league(df: pd.DataFrame) -> None:
         print(f'Error saving cleaned sleeper league data: {e}. File not written and script continued.')
         pass
 
+def clean_nfl_weekly_stats(df: pd.DataFrame) -> None:
+    try:
+        df = df.drop(columns=['player_name', 'position', 'position_group'])
+        df = df.rename(columns={'recent_team': 'team', 'opponent_team':'opponent'})
+        int_cols = ['season', 'week', 'completions', 'attempts', 'passing_yards', 'passing_tds', 'interceptions',
+                 'sacks', 'sack_yards', 'sack_fumbles', 'sack_fumbles_lost', 'passing_air_yards',
+                 'passing_yards_after_catch', 'passing_first_downs', 'passing_2pt_conversions',
+                 'carries', 'rushing_yards', 'rushing_tds', 'rushing_fumbles', 'rushing_first_downs',
+                 'rushing_2pt_conversions', 'receptions', 'targets', 'receiving_yards', 'receiving_tds',
+                 'receiving_fumbles', 'receiving_fumbles_lost', 'receiving_air_yards', 'receiving_yards_after_catch',
+                 'receiving_first_downs', 'receiving_2pt_conversions', 'special_teams_tds']
+        df[int_cols] = df[int_cols].astype(int)
+
+        float_cols = ['passing_epa', 'pacr', 'dakota', 'rushing_epa', 'receiving_epa', 'racr', 'target_share',
+                 'air_yards_share', 'wopr', 'fantasy_points_ppr']
+        df[float_cols] = df[float_cols].astype(float).round(2)
+
+    except Exception as e:
+        print(f'Error altering weekly stats dataframe: {e}. File unchanged and script continued. '
+              f'Check file player_stats_21_24.csv pulled from nfl_py_fetch.py.')
+        pass
+
+    try:
+        if df.to_csv(CSV_DIR / 'player_stats_21_24.csv', index=False) is None:
+            print('Player weekly stats successfully cleaned and saved.')
+    except Exception as e:
+        print(f'Error saving cleaned player weekly stats data: {e}. File not written and script continued.')
+        pass
+
 def main():
     dataframes = load_files()
     clean_teams(dataframes['nfl_teams'])
     clean_players(dataframes['nfl_players'], dataframes['sleeper_players'])
     clean_sleeper_user_league(dataframes['sleeper_user_leagues'])
     clean_sleeper_league(dataframes['sleeper_league_data'])
+    clean_nfl_weekly_stats(dataframes['nfl_weekly_stats'])
 
 if __name__ == '__main__':
     main()
