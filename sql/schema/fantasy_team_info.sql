@@ -1,4 +1,4 @@
-create table if not exists sob_user_teams
+create table if not exists fantasy_team_info
 (
     user_team_id UUID unique default gen_random_uuid(),
     sob_user_id  uuid not null,

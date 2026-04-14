@@ -13,7 +13,7 @@ BASE_DIR = Path(__file__).resolve().parent
 CSV_DIR = BASE_DIR / 'csv'
 
 DB_HOST = os.getenv('PGHOST', 'localhost')
-DB_PORT = int(os.getenv('PGPORT', '5432'))
+DB_PORT = int(os.getenv('PGPORT', '5433'))
 DB_USER = os.getenv('PGUSER', 'postgres')
 DB_PASSWORD = os.getenv('PGPASSWORD', '')
 
@@ -38,7 +38,7 @@ def connect(dbname: str) -> psycopg.Connection:
 
 #for testing purposes
 def clear_tables(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
-    tables = ['user_teams_rosters', 'nfl_defenses', 'sob_user_teams', 'fantasy_leagues', 'sob_users', 'nfl_players', 'nfl_teams']
+    tables = ['fantasy_rosters', 'nfl_defenses', 'fantasy_team_info', 'fantasy_leagues', 'sob_users', 'nfl_players', 'nfl_teams']
     for table in tables:
         try:
             query = sql.SQL('delete from {}').format(sql.Identifier(table))
@@ -191,14 +191,14 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
         sob_userid = cur.fetchone()[0]
 
         for league in leagues:
-            query = "insert into sob_user_teams (sob_user_id, league_id) values (%s, %s)"
+            query = "insert into fantasy_team_info (sob_user_id, league_id) values (%s, %s)"
             params = sob_userid, league
             cur.execute(query, params)
 
-        query = 'SELECT COUNT(*) FROM sob_user_teams'
+        query = 'SELECT COUNT(*) FROM fantasy_team_info'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded sob_user_teams with {count} records')
+        print(f'Seeded fantasy_team_info with {count} records')
         conn.commit()
 
         '''
@@ -206,7 +206,7 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
         '''
 
         for league in leagues:
-            user_teamid_query = "select user_team_id from sob_user_teams where sob_user_id=(%s) and league_id=(%s)"
+            user_teamid_query = "select user_team_id from fantasy_team_info where sob_user_id=(%s) and league_id=(%s)"
             params = [sob_userid, league]
             cur.execute(user_teamid_query, params)
             team_id = cur.fetchone()[0]
@@ -216,53 +216,66 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
             except FileNotFoundError:
                 continue
 
-            df = df[df['owner_id'] == sleeper_id]  #know this from user linked 3rd party
+            df = df[df['owner_id'] == sleeper_id]
             player_ids = df['player_id']
-            player_ids = player_ids[pd.to_numeric(player_ids, errors='coerce').notna()] #limit to players
-            player_ids = player_ids.tolist()
-            user_roster = pd.DataFrame({'roster_id': [team_id] * len(player_ids), 'sleeper_id': player_ids})
+            starters = df['is_starter']
+
+            numeric_mask = pd.to_numeric(player_ids, errors='coerce').notna()
+            player_ids = player_ids[numeric_mask]
+            player_starters = starters[numeric_mask]
+
+            player_ids_list = player_ids.tolist()
+
+            user_roster = pd.DataFrame({
+                'roster_id': [team_id] * len(player_ids_list),
+                'sleeper_id': player_ids_list,
+                'is_starter': player_starters.tolist()  # ← added here
+            })
 
             query = "SELECT player_id, sleeper_id FROM nfl_players WHERE sleeper_id = ANY(%s)"
-            cur.execute(query, (player_ids,))
+            cur.execute(query, (player_ids_list,))
             link_ids = cur.fetchall()
 
-            #fetch players
             link_ids = pd.DataFrame(link_ids, columns=['player_id', 'sleeper_id'])
             user_roster['sleeper_id'] = user_roster['sleeper_id'].astype(int)
             user_roster = pd.merge(user_roster, link_ids, on='sleeper_id')
-            user_roster = user_roster[['roster_id', 'player_id']]
+            user_roster = user_roster[['roster_id', 'player_id', 'is_starter']]  # ← keep it
 
-            #fetch defenses
-            def_keys = df['player_id'].rename('team_abbr')
-            def_keys = [d for d in def_keys if not d.isdigit()]
-            def_keys = pd.DataFrame(def_keys, columns=['team_abbr'])
+            # Fetch defenses
+            def_mask = ~df['player_id'].apply(lambda x: str(x).isdigit())
+            def_keys = df.loc[def_mask, ['player_id', 'is_starter']].rename(columns={'player_id': 'team_abbr'})
 
-            query = 'select * from nfl_defenses'
+            query = 'SELECT * FROM nfl_defenses'
             cur.execute(query)
             def_ids = cur.fetchall()
 
             def_ids = pd.DataFrame(def_ids, columns=['def_id', 'team_abbr'])
-            def_link = pd.merge(def_ids, def_keys, on='team_abbr')
-            user_defs = pd.DataFrame({'roster_id': [team_id] * len(def_link), 'def_id': def_link['def_id']})
+            def_link = pd.merge(def_ids, def_keys, on='team_abbr')  # is_starter comes along
+            user_defs = pd.DataFrame({
+                'roster_id': [team_id] * len(def_link),
+                'def_id': def_link['def_id'],
+                'is_starter': def_link['is_starter']
+            })
 
             user_roster = pd.concat([user_roster, user_defs], ignore_index=True)
+            user_roster = user_roster[['roster_id', 'player_id', 'def_id', 'is_starter']]
 
             query = '''
-                            COPY user_teams_rosters (roster_id, player_id, def_id)
+                            COPY fantasy_rosters (roster_id, player_id, def_id, is_starter)
                             FROM STDIN WITH CSV HEADER    
                             '''
 
             with cur.copy(query) as copy:
                 copy.write(user_roster.to_csv(index=False))
 
-        query = 'SELECT COUNT(*) FROM user_teams_rosters'
+        query = 'SELECT COUNT(*) FROM fantasy_rosters'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded user_teams_rosters with {count} records')
+        print(f'Seeded fantasy_rosters with {count} records')
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding sob_user_teams or user_teams_rosters: {e}')
+        print(f'Error seeding fantasy_team_info or fantasy_rosters: {e}')
         conn.rollback()
         raise e
 
