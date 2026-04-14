@@ -38,7 +38,8 @@ def connect(dbname: str) -> psycopg.Connection:
 
 #for testing purposes
 def clear_tables(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
-    tables = ['fantasy_rosters', 'nfl_defenses', 'fantasy_team_info', 'fantasy_leagues', 'sob_users', 'nfl_players', 'nfl_teams']
+    tables = ['fantasy_rosters', 'nfl_defenses', 'fantasy_team_info', 'fantasy_leagues', 'sob_users', 'nfl_players',
+              'nfl_teams', 'nfl_player_id_link']
     for table in tables:
         try:
             query = sql.SQL('delete from {}').format(sql.Identifier(table))
@@ -52,6 +53,7 @@ def clear_tables(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
 
 def seed_db(cur: psycopg.Connection.cursor, conn: psycopg.Connection) -> None:
     seed_nflteams(cur, conn)
+    seed_playerids(cur, conn)
     seed_nflplayers(cur, conn)
     seed_sobusers(cur, conn) #queries for user creation/login here
     seed_userleagues_rosters(cur, conn) #user linking their third party leagues, seeding league and roster
@@ -100,6 +102,36 @@ def seed_nflteams(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         conn.rollback()
         raise e
 
+def seed_playerids(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
+    try:
+        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='nfl_player_id_link')")
+        if not cur.fetchone()[0]:
+            raise Exception('nfl_player_id_link table does not exist. Run schema files first.')
+
+        query = '''
+        COPY nfl_player_id_link (
+            nfl_py_id, sleeper_id, sportradar_id, yahoo_id, espn_id, mfl_id, nfl_id,
+            fantasy_data_id, pfr_id, rotowire_id, pff_id
+            )
+            FROM STDIN WITH CSV HEADER
+        '''
+
+        with open(CSV_DIR / 'nfl_player_ids.csv') as f:
+            with cur.copy(query) as copy:
+                copy.write(f.read())
+
+        query = 'SELECT COUNT(*) FROM nfl_player_id_link'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        print(f'Seeded nfl_player_id_link with {count} records')
+
+        conn.commit()
+
+    except Exception as e:
+        print(f'Error seeding nfl_player_id_link: {e}')
+        conn.rollback()
+        raise e
+
 def seed_nflplayers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
     try:
         # Check if nfl_players table exists
@@ -107,18 +139,31 @@ def seed_nflplayers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         if not cur.fetchone()[0]:
             raise Exception('nfl_players table does not exist. Run schema files first.')
 
-        # Seed nfl_teams
+        query = 'select player_id, fantasy_data_id from nfl_player_id_link'
+        cur.execute(query)
+        ids = cur.fetchall()
+        ids = pd.DataFrame(ids, columns=['player_id', 'fantasy_data_id'])
+        ids = ids.set_index('fantasy_data_id')
+
+        player_info = pd.read_csv(CSV_DIR / 'AllPlayers.csv')
+        player_info = player_info.set_index('sportsdataio_id')
+
+        players_info = pd.merge(player_info, ids, right_index=True, left_index=True)
+        players_info = players_info[['player_id', 'team_key', 'number', 'first_name', 'last_name', 'full_name',
+                                     'position', 'pos_category', 'active', 'status', 'height', 'weight',
+                                     'birthdate', 'experience', 'headshot_url']]
+
         query = '''
-            COPY nfl_players (
-                sleeper_id, team_key, number, first_name, last_name, full_name,
+                copy nfl_players (
+                player_id, team_key, number, first_name, last_name, full_name,
                 position, pos_category, active, status, height, weight,
                 birthdate, experience, headshot_url
-            )
-            FROM STDIN WITH CSV HEADER
-            '''
-        with open(CSV_DIR / 'AllPlayers.csv') as f:
-            with cur.copy(query) as copy:
-                copy.write(f.read())
+                )
+                FROM STDIN WITH CSV HEADER
+                '''
+
+        with cur.copy(query) as copy:
+            copy.write(players_info.to_csv(index=False))
 
         query = 'SELECT COUNT(*) FROM nfl_players'
         cur.execute(query)
@@ -250,7 +295,7 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
                 'is_starter': player_starters.tolist()
             })
 
-            query = "SELECT player_id, sleeper_id FROM nfl_players WHERE sleeper_id = ANY(%s)"
+            query = "SELECT player_id, sleeper_id FROM nfl_player_id_link WHERE sleeper_id = ANY(%s)"
             cur.execute(query, (player_ids_list,))
             link_ids = cur.fetchall()
 
