@@ -30,6 +30,7 @@ def load_files():
         'sleeper_league_team_info': pd.read_json(JSON_DIR / 'league_1180943907843325952_team_info.json'),
         'sleeper_league_data': pd.read_json(JSON_DIR / 'league_1180943907843325952_rosters_response.json'),
         'nfl_weekly_stats': pd.read_csv(CSV_DIR / 'player_weekly_stats_21_24.csv'),
+        'nfl_player_ids': pd.read_csv(CSV_DIR / 'nfl_player_ids.csv'),
     }
 
 '''
@@ -74,9 +75,7 @@ def clean_players(df: pd.DataFrame, sleeper_df: pd.DataFrame) -> None:
         sleeper_df['fantasy_data_id'] = sleeper_df['fantasy_data_id'].astype(int)
         df = pd.merge(sleeper_df, df, left_on='fantasy_data_id', right_on='PlayerID', how='inner')
 
-        df = df[(df['Active'] == True) &
-                        (df['PositionCategory'] != 'DEF') &
-                        (~df['FantasyPosition'].isin(['LS', 'OL']))]
+        df = [(df['PositionCategory'] != 'DEF') & (~df['FantasyPosition'].isin(['LS', 'OL']))]
         df['BirthDate'] = (pd.to_datetime(df['BirthDate'])).dt.date
         df['BirthDate'] = df['BirthDate'].fillna('1900-01-01')
         df['Number'] = df['Number'].fillna(-1).astype(int)
@@ -182,6 +181,24 @@ def clean_nfl_weekly_stats(df: pd.DataFrame) -> None:
         print(f'Error saving cleaned player weekly stats data: {e}. File not written and script continued.')
         pass
 
+def clean_player_ids(df: pd.DataFrame) -> None:
+    try:
+        int_cols = ['sleeper_id', 'yahoo_id', 'espn_id', 'nfl_id', 'fantasy_data_id',
+                    'rotowire_id', 'pff_id']
+        df[int_cols] = df[int_cols].fillna(-1).astype(int)
+
+    except Exception as e:
+        print(f'Error altering player ids dataframe: {e}. File unchanged and script continued. '
+              f'Check file nfl_player_ids.')
+        pass
+
+    try:
+        if df.to_csv(CSV_DIR / 'nfl_player_ids.csv', index=False) is None:
+            print('Player ids successfully cleaned and saved.')
+    except Exception as e:
+        print(f'Error saving cleaned player ids data: {e}. File not written and script continued.')
+        pass
+
 def main():
     dataframes = load_files()
     clean_teams(dataframes['nfl_teams'])
@@ -189,6 +206,7 @@ def main():
     clean_sleeper_user_league(dataframes['sleeper_user_leagues'])
     clean_sleeper_league(dataframes['sleeper_league_data'], dataframes['sleeper_league_team_info'])
     clean_nfl_weekly_stats(dataframes['nfl_weekly_stats'])
+    clean_player_ids(dataframes['nfl_player_ids'])
 
 if __name__ == '__main__':
     main()
