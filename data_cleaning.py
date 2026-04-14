@@ -1,6 +1,7 @@
 import os
 from pathlib import Path
 import pandas as pd
+import ast
 
 # TODO:
 # documentation
@@ -26,8 +27,9 @@ def load_files():
 
         #hard coded. For future dev, get all leagues for a user and loop through them to get rosters,
         # then clean and save each. For now just one league to test.
+        'sleeper_league_team_info': pd.read_json(JSON_DIR / 'league_1180943907843325952_team_info.json'),
         'sleeper_league_data': pd.read_json(JSON_DIR / 'league_1180943907843325952_rosters_response.json'),
-        'nfl_weekly_stats': pd.read_csv(CSV_DIR / 'player_stats_21_24.csv'),
+        'nfl_weekly_stats': pd.read_csv(CSV_DIR / 'player_weekly_stats_21_24.csv'),
     }
 
 '''
@@ -119,8 +121,16 @@ def clean_sleeper_user_league(df: pd.DataFrame) -> None:
         print(f'Error saving cleaned sleeper user leagues data: {e}. File not written and script continued.')
         pass
 
-def clean_sleeper_league(df: pd.DataFrame) -> None:
+def clean_sleeper_league(df: pd.DataFrame, df2: pd.DataFrame) -> None:
     try:
+        metadata = (df[['owner_id','settings']].rename(columns={'owner_id':'user_id'})).set_index('user_id')
+        metadata = metadata['settings'].apply(pd.Series)
+        metadata = metadata[['fpts', 'wins', 'losses']]
+        names = df2[['user_id', 'display_name', 'metadata']].set_index(['user_id', 'display_name'])
+        names = names['metadata'].apply(pd.Series)
+        names = names[['team_name']]
+        metadata = pd.merge(metadata, names, left_index=True, right_index=True, how='left')
+
         df = df[['league_id', 'owner_id', 'players', 'starters']]
         df = df.explode('players').rename(columns={'players':'player_id'})
         df['is_starter'] = df.apply(
@@ -134,8 +144,11 @@ def clean_sleeper_league(df: pd.DataFrame) -> None:
         pass
 
     try:
-        if df.to_csv(CSV_DIR / ('SleeperLeague' + str(df['league_id'][0]) + '.csv'), index=False) is None:
-            print('Sleeper league info successfully cleaned and saved.')
+        if df.to_csv(CSV_DIR / ('SleeperLeague' + str(df['league_id'][0]) + 'Rosters.csv'), index=False) is None:
+            print('Sleeper league rosters successfully cleaned and saved.')
+
+            if metadata.to_csv(CSV_DIR / ('SleeperLeague' + str(df['league_id'][0]) + 'TeamInfo.csv'), index=True) is None:
+                print('Sleeper league team info successfully cleaned and saved.')
     except Exception as e:
         print(f'Error saving cleaned sleeper league data: {e}. File not written and script continued.')
         pass
@@ -163,7 +176,7 @@ def clean_nfl_weekly_stats(df: pd.DataFrame) -> None:
         pass
 
     try:
-        if df.to_csv(CSV_DIR / 'player_stats_21_24.csv', index=False) is None:
+        if df.to_csv(CSV_DIR / 'player_weekly_stats_21_24.csv', index=False) is None:
             print('Player weekly stats successfully cleaned and saved.')
     except Exception as e:
         print(f'Error saving cleaned player weekly stats data: {e}. File not written and script continued.')
@@ -174,7 +187,7 @@ def main():
     clean_teams(dataframes['nfl_teams'])
     clean_players(dataframes['nfl_players'], dataframes['sleeper_players'])
     clean_sleeper_user_league(dataframes['sleeper_user_leagues'])
-    clean_sleeper_league(dataframes['sleeper_league_data'])
+    clean_sleeper_league(dataframes['sleeper_league_data'], dataframes['sleeper_league_team_info'])
     clean_nfl_weekly_stats(dataframes['nfl_weekly_stats'])
 
 if __name__ == '__main__':

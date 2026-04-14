@@ -191,9 +191,24 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
         sob_userid = cur.fetchone()[0]
 
         for league in leagues:
-            query = "insert into fantasy_team_info (sob_user_id, league_id) values (%s, %s)"
-            params = sob_userid, league
-            cur.execute(query, params)
+            try:
+                teaminfo = pd.read_csv(CSV_DIR / ('SleeperLeague' + str(league) + 'TeamInfo.csv'))
+                teaminfo = teaminfo[teaminfo['user_id'] == sleeper_id].rename(columns={'fpts': 'tot_points', 'display_name': 'owner_name'})
+                teaminfo['sob_user_id'] = sob_userid
+                teaminfo['league_id'] = league
+                teaminfo = teaminfo[['sob_user_id', 'league_id', 'tot_points', 'wins', 'losses', 'team_name', 'owner_name']]
+
+            except FileNotFoundError:
+                continue
+
+            query = '''
+                    COPY fantasy_team_info (
+                    sob_user_id, league_id, tot_points, wins, losses, team_name, owner_name
+                    )
+                    FROM STDIN WITH CSV HEADER
+                    '''
+            with cur.copy(query) as copy:
+                copy.write(teaminfo.to_csv(index=False))
 
         query = 'SELECT COUNT(*) FROM fantasy_team_info'
         cur.execute(query)
@@ -209,10 +224,13 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
             user_teamid_query = "select user_team_id from fantasy_team_info where sob_user_id=(%s) and league_id=(%s)"
             params = [sob_userid, league]
             cur.execute(user_teamid_query, params)
-            team_id = cur.fetchone()[0]
+            try:
+                team_id = cur.fetchone()[0]
+            except TypeError:
+                continue
 
             try:
-                df = pd.read_csv(CSV_DIR / ('SleeperLeague' + str(league) + '.csv'))
+                df = pd.read_csv(CSV_DIR / ('SleeperLeague' + str(league) + 'Rosters.csv'))
             except FileNotFoundError:
                 continue
 
@@ -229,7 +247,7 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
             user_roster = pd.DataFrame({
                 'roster_id': [team_id] * len(player_ids_list),
                 'sleeper_id': player_ids_list,
-                'is_starter': player_starters.tolist()  # ← added here
+                'is_starter': player_starters.tolist()
             })
 
             query = "SELECT player_id, sleeper_id FROM nfl_players WHERE sleeper_id = ANY(%s)"
@@ -239,9 +257,8 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
             link_ids = pd.DataFrame(link_ids, columns=['player_id', 'sleeper_id'])
             user_roster['sleeper_id'] = user_roster['sleeper_id'].astype(int)
             user_roster = pd.merge(user_roster, link_ids, on='sleeper_id')
-            user_roster = user_roster[['roster_id', 'player_id', 'is_starter']]  # ← keep it
+            user_roster = user_roster[['roster_id', 'player_id', 'is_starter']]
 
-            # Fetch defenses
             def_mask = ~df['player_id'].apply(lambda x: str(x).isdigit())
             def_keys = df.loc[def_mask, ['player_id', 'is_starter']].rename(columns={'player_id': 'team_abbr'})
 
@@ -250,7 +267,7 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
             def_ids = cur.fetchall()
 
             def_ids = pd.DataFrame(def_ids, columns=['def_id', 'team_abbr'])
-            def_link = pd.merge(def_ids, def_keys, on='team_abbr')  # is_starter comes along
+            def_link = pd.merge(def_ids, def_keys, on='team_abbr')
             user_defs = pd.DataFrame({
                 'roster_id': [team_id] * len(def_link),
                 'def_id': def_link['def_id'],

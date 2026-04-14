@@ -24,6 +24,7 @@ base_url = "https://api.sleeper.app/v1"
 user_url = "/user/<username>"
 league_url = "/user/<user_id>/leagues/nfl/<season>"
 league_rosters_url = "/league/<league_id>/rosters"
+user_team_url = "/league/<league_id>/users"
 
 def get_sleeper_players():
     url = "https://api.sleeper.app/v1/players/nfl"
@@ -87,6 +88,14 @@ def get_user_roster(leagues, client):
             with open('league_' + league_id + '_rosters_response.json', 'w') as write_file:
                 json.dump(league_rosters_response, write_file)
 
+            team_info_response = client.get(base_url + user_team_url.replace('<league_id>', league_id),
+                                          timeout=10)
+            team_info_response.raise_for_status()
+            team_info = team_info_response.json()
+
+            with open('league_' + league_id + '_team_info.json', 'w') as write_file:
+                json.dump(team_info, write_file)
+
             #Call to merge tables
             pair_players(league_rosters_response)
 
@@ -104,7 +113,7 @@ def pair_players(rosters_response):
 
 def main():
     # uncomment to pull sleeper roster - not necessary until their DB is updated w/ roster updates
-    get_sleeper_players()
+    # get_sleeper_players()
 
     username = input("Username: \n")
     season = input("Season: \n")
