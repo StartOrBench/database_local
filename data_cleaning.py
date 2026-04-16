@@ -30,6 +30,7 @@ def load_files():
         'sleeper_league_team_info': pd.read_json(JSON_DIR / 'league_1180943907843325952_team_info.json'),
         'sleeper_league_data': pd.read_json(JSON_DIR / 'league_1180943907843325952_rosters_response.json'),
         'nfl_weekly_stats': pd.read_csv(CSV_DIR / 'player_weekly_stats_21_24.csv'),
+        'nfl_season_stats': pd.read_csv(CSV_DIR / 'player_season_stats_15_24.csv'),
     }
 
 '''
@@ -172,7 +173,7 @@ def clean_nfl_weekly_stats(df: pd.DataFrame) -> None:
 
     except Exception as e:
         print(f'Error altering weekly stats dataframe: {e}. File unchanged and script continued. '
-              f'Check file player_stats_21_24.csv pulled from nfl_py_fetch.py.')
+              f'Check file player_weekly_stats_21_24.csv pulled from nfl_py_fetch.py.')
         pass
 
     try:
@@ -182,6 +183,33 @@ def clean_nfl_weekly_stats(df: pd.DataFrame) -> None:
         print(f'Error saving cleaned player weekly stats data: {e}. File not written and script continued.')
         pass
 
+def clean_nfl_season_stats(df: pd.DataFrame) -> None:
+    try:
+        df = df.drop(df.columns[39:41], axis=1)
+        df = df.rename(columns={'target_share.1': 'target_share', 'air_yards_share.1': 'air_yards_share'})
+        int_cols = ['passing_yards', 'interceptions', 'sacks', 'sack_yards', 'passing_air_yards', 'passing_yards_after_catch',
+                    'passing_first_downs', 'rushing_yards', 'rushing_fumbles', 'rushing_fumbles_lost', 'rushing_first_downs',
+                    'receiving_yards', 'receiving_fumbles', 'receiving_air_yards', 'receiving_yards_after_catch', 'receiving_first_downs',
+                    'special_teams_tds']
+        df[int_cols] = df[int_cols].astype(int)
+
+        float_cols = ['passing_epa', 'pacr', 'dakota', 'rushing_epa', 'receiving_epa', 'racr',
+                      'wopr', 'fantasy_points', 'fantasy_points_ppr', 'target_share', 'air_yards_share', 'yac_share',
+                      'receiving_yards_share', 'receiving_first_down_share', 'dom', 'fantasy_ppr_share']
+        df[float_cols] = df[float_cols].astype(float).round(2)
+
+    except Exception as e:
+        print(f'Error altering season stats dataframe: {e}. File unchanged and script continued. '
+              f'Check file player_season_stats_15_24.csv pulled from nfl_py_fetch.py.')
+        pass
+
+    try:
+        if df.to_csv(CSV_DIR / 'player_season_stats_15_24.csv', index=False) is None:
+            print('Player season stats successfully cleaned and saved.')
+    except Exception as e:
+        print(f'Error saving cleaned player season stats data: {e}. File not written and script continued.')
+        pass
+
 def main():
     dataframes = load_files()
     clean_teams(dataframes['nfl_teams'])
@@ -189,6 +217,7 @@ def main():
     clean_sleeper_user_league(dataframes['sleeper_user_leagues'])
     clean_sleeper_league(dataframes['sleeper_league_data'], dataframes['sleeper_league_team_info'])
     clean_nfl_weekly_stats(dataframes['nfl_weekly_stats'])
+    clean_nfl_season_stats(dataframes['nfl_season_stats'])
 
 if __name__ == '__main__':
     main()
