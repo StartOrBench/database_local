@@ -30,6 +30,7 @@ def load_files():
         'sleeper_league_team_info': pd.read_json(JSON_DIR / 'league_1180943907843325952_team_info.json'),
         'sleeper_league_data': pd.read_json(JSON_DIR / 'league_1180943907843325952_rosters_response.json'),
         'nfl_weekly_stats': pd.read_csv(CSV_DIR / 'player_weekly_stats_21_24.csv'),
+        'nfl_player_ids': pd.read_csv(CSV_DIR / 'nfl_player_ids.csv'),
         'nfl_season_stats': pd.read_csv(CSV_DIR / 'player_season_stats_15_24.csv'),
     }
 
@@ -67,29 +68,25 @@ def clean_teams(df: pd.DataFrame) -> None:
         print(f'Error saving cleaned teams data: {e}. File not written and script continued.')
         pass
 
-def clean_players(df: pd.DataFrame, sleeper_df: pd.DataFrame) -> None:
+def clean_players(df: pd.DataFrame) -> None:
     try:
-        #add sleeper IDs
-        sleeper_df = sleeper_df[['player_id', 'fantasy_data_id']]
-        sleeper_df = sleeper_df.dropna(subset=['fantasy_data_id'])
-        sleeper_df['fantasy_data_id'] = sleeper_df['fantasy_data_id'].astype(int)
-        df = pd.merge(sleeper_df, df, left_on='fantasy_data_id', right_on='PlayerID', how='inner')
-
         df = df[(df['Active'] == True) &
-                        (df['PositionCategory'] != 'DEF') &
-                        (~df['FantasyPosition'].isin(['LS', 'OL']))]
+                (df['PositionCategory'] != 'DEF') &
+                (~df['FantasyPosition'].isin(['LS', 'OL']))]
+
         df['BirthDate'] = (pd.to_datetime(df['BirthDate'])).dt.date
         df['BirthDate'] = df['BirthDate'].fillna('1900-01-01')
         df['Number'] = df['Number'].fillna(-1).astype(int)
         df['Experience'] = df['Experience'].astype(int)
         df['UsaTodayHeadshotNoBackgroundUrl'] = df['UsaTodayHeadshotNoBackgroundUrl'].fillna('missing')
         df['FullName'] = df['FirstName'] + ' ' + df['LastName']
-        df = (df[['player_id', 'Team', 'Number', 'FirstName', 'LastName', 'FullName', 'FantasyPosition', 'PositionCategory',
+        df = (df[['PlayerID', 'Team', 'Number', 'FirstName', 'LastName', 'FullName', 'FantasyPosition', 'PositionCategory',
                   'Active', 'Status', 'Height', 'Weight', 'BirthDate', 'Experience', 'UsaTodayHeadshotNoBackgroundUrl']])\
-            .rename(columns={'player_id':'sleeper_id', 'Team':'team_key', 'Number':'number', 'FirstName':'first_name',
+            .rename(columns={'PlayerID':'sportsdataio_id', 'Team':'team_key', 'Number':'number', 'FirstName':'first_name',
                              'LastName':'last_name', 'FullName':'full_name', 'FantasyPosition':'position', 'PositionCategory':'pos_category',
                              'Active':'active', 'Status':'status', 'Height':'height', 'Weight':'weight', 'BirthDate':'birthdate',
                              'Experience':'experience', 'UsaTodayHeadshotNoBackgroundUrl':'headshot_url'})
+
 
     except Exception as e:
         print(f'Error altering nfl_players dataframe: {e}. File unchanged and script continued. '
@@ -210,14 +207,34 @@ def clean_nfl_season_stats(df: pd.DataFrame) -> None:
         print(f'Error saving cleaned player season stats data: {e}. File not written and script continued.')
         pass
 
+def clean_player_ids(df: pd.DataFrame) -> None:
+    try:
+        int_cols = ['sleeper_id', 'yahoo_id', 'espn_id', 'nfl_id', 'fantasy_data_id',
+                    'rotowire_id', 'pff_id']
+        df[int_cols] = df[int_cols].fillna(-1).astype(int)
+        df = df.drop(columns=['name'])
+
+    except Exception as e:
+        print(f'Error altering player ids dataframe: {e}. File unchanged and script continued. '
+              f'Check file nfl_player_ids.')
+        pass
+
+    try:
+        if df.to_csv(CSV_DIR / 'nfl_player_ids.csv', index=False) is None:
+            print('Player ids successfully cleaned and saved.')
+    except Exception as e:
+        print(f'Error saving cleaned player ids data: {e}. File not written and script continued.')
+        pass
+
 def main():
     dataframes = load_files()
     clean_teams(dataframes['nfl_teams'])
-    clean_players(dataframes['nfl_players'], dataframes['sleeper_players'])
+    clean_players(dataframes['nfl_players'])
     clean_sleeper_user_league(dataframes['sleeper_user_leagues'])
     clean_sleeper_league(dataframes['sleeper_league_data'], dataframes['sleeper_league_team_info'])
     clean_nfl_weekly_stats(dataframes['nfl_weekly_stats'])
     clean_nfl_season_stats(dataframes['nfl_season_stats'])
+    clean_player_ids(dataframes['nfl_player_ids'])
 
 if __name__ == '__main__':
     main()

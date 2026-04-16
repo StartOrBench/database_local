@@ -1,6 +1,5 @@
 create table if not exists nfl_players(
-    player_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    sleeper_id int,
+    player_id UUID PRIMARY KEY,
     team_key varchar(3) not null,
     number int not null,
     first_name varchar(40) not null,
@@ -17,6 +16,8 @@ create table if not exists nfl_players(
     headshot_url varchar(200) not null,
     created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+    constraint fk_player_id
+        foreign key(player_id) references nfl_player_id_link(player_id),
     constraint fk_teamkey
         foreign key(team_key) references nfl_teams(team_key)
 );
