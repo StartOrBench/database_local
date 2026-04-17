@@ -16,8 +16,11 @@ create table if not exists nfl_players(
     headshot_url varchar(200) not null,
     created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+
+    -- 
     constraint fk_player_id
         foreign key(player_id) references nfl_player_id_link(player_id),
+
     constraint fk_teamkey
         foreign key(team_key) references nfl_teams(team_key)
 );
