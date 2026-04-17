@@ -12,6 +12,6 @@ create table if not exists fantasy_rosters(
         foreign key (def_id) references nfl_defenses(def_id),
     constraint fk_rosterid
         foreign key (roster_id) references fantasy_team_info(user_team_id),
-    constraint uq_player_def
-        unique (player_id, def_id)
+    constraint uq_roster_player
+        unique (roster_id, player_id)
 );

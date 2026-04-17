@@ -32,14 +32,16 @@ RUN_ORDER: Sequence[Path] = [
     # Tables to be built
     Path("schema/nfl_player_id_link.sql"),
     Path("schema/fantasy_leagues.sql"),
-    Path("schema/sob_users.sql"),
+    Path("schema/users.sql"),
+    Path("schema/roles.sql"),
+    Path("schema/user_roles.sql"),
     Path("schema/nfl_teams.sql"),
     Path("schema/nfl_players.sql"),  
     Path("schema/nfl_defenses.sql"),
     Path("schema/fantasy_team_info.sql"),
     Path("schema/fantasy_rosters.sql"),
-    Path("schema/nfl_players_weekly_stats.sql"),
-    Path("schema/nfl_players_season_stats.sql"),
+    Path("schema/nfl_player_weekly_stats.sql"),
+    Path("schema/nfl_player_season_stats.sql"),
   
 ]
 
@@ -140,6 +142,13 @@ def main() -> int:
 
     # Create DB if needed
     ensure_database_exists(TARGET_DB)
+
+    # Ensure pgcrypto is available for gen_random_uuid()
+    with connect(TARGET_DB) as conn:
+        conn.autocommit = True
+        with conn.cursor() as cur:
+            cur.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto;")
+    print("✓ pgcrypto extension ready")
 
     # Run scripts
     try:

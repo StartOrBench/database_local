@@ -1,4 +1,4 @@
-create table if not exists sob_users
+create table if not exists users
 (
         user_id        UUID PRIMARY KEY DEFAULT gen_random_uuid(),
         email          TEXT NOT NULL,

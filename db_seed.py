@@ -13,9 +13,9 @@ BASE_DIR = Path(__file__).resolve().parent
 CSV_DIR = BASE_DIR / 'csv'
 
 DB_HOST = os.getenv('PGHOST', 'localhost')
-DB_PORT = int(os.getenv('PGPORT', '5433'))
+DB_PORT = int(os.getenv('PGPORT', '5432'))
 DB_USER = os.getenv('PGUSER', 'postgres')
-DB_PASSWORD = os.getenv('PGPASSWORD', '')
+DB_PASSWORD = os.getenv('PGPASSWORD', 'postgres')
 
 # Target database to create/use
 TARGET_DB = os.getenv('PGDATABASE', 'startorbench')
@@ -38,8 +38,9 @@ def connect(dbname: str) -> psycopg.Connection:
 
 #for testing purposes
 def clear_tables(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
-    tables = ['fantasy_rosters', 'nfl_defenses', 'fantasy_team_info', 'fantasy_leagues', 'sob_users', 'nfl_players',
-              'nfl_teams', 'nfl_player_id_link', 'nfl_player_season_stats', 'nfl_player_weekly_stats']
+    tables = ['fantasy_rosters', 'nfl_player_season_stats', 'nfl_player_weekly_stats', 'user_teams_rosters',
+              'nfl_defenses', 'sob_user_teams', 'fantasy_team_info', 'fantasy_leagues', 'users',
+              'nfl_players', 'nfl_teams', 'nfl_player_id_link']
     for table in tables:
         try:
             query = sql.SQL('delete from {}').format(sql.Identifier(table))
@@ -55,7 +56,7 @@ def seed_db(cur: psycopg.Connection.cursor, conn: psycopg.Connection) -> None:
     seed_nflteams(cur, conn)
     seed_playerids(cur, conn)
     seed_nflplayers(cur, conn)
-    seed_sobusers(cur, conn) #queries for user creation/login here
+    seed_users(cur, conn) #queries for user creation/login here
     seed_userleagues_rosters(cur, conn) #user linking their third party leagues, seeding league and roster
     seed_player_stats(cur, conn)
 
@@ -178,17 +179,17 @@ def seed_nflplayers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         conn.rollback()
         raise e
 
-def seed_sobusers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
+def seed_users(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
     try:
         # Check if users table exists
-        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='sob_users')")
+        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='users')")
         if not cur.fetchone()[0]:
-            raise Exception('sob_users table does not exist. Run schema files first.')
+            raise Exception('users table does not exist. Run schema files first.')
 
-        query = "insert into sob_users (email, first_name, last_name, username, password) values ('fake@email.com', 'fake', 'user', 'fakeuser', '1234')"
+        query = "insert into users (email, first_name, last_name, username, password) values ('fake@email.com', 'fake', 'user', 'fakeuser', '1234')"
         cur.execute(query)
 
-        query = 'SELECT COUNT(*) FROM sob_users'
+        query = 'SELECT COUNT(*) FROM users'
         cur.execute(query)
         count = cur.fetchone()[0]
         print(f'Seeded users with {count} records')
@@ -232,24 +233,24 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
         print(f'Seeded fantasy_leagues with {count} records')
 
         # get sob user id
-        query = "select user_id from sob_users where username=(%s)"
+        query = "select user_id from users where username=(%s)"
         cur.execute(query, (username,))
-        sob_userid = cur.fetchone()[0]
+        userid = cur.fetchone()[0]
 
         for league in leagues:
             try:
                 teaminfo = pd.read_csv(CSV_DIR / ('SleeperLeague' + str(league) + 'TeamInfo.csv'))
                 teaminfo = teaminfo[teaminfo['user_id'] == sleeper_id].rename(columns={'fpts': 'tot_points', 'display_name': 'owner_name'})
-                teaminfo['sob_user_id'] = sob_userid
+                teaminfo['user_id'] = userid
                 teaminfo['league_id'] = league
-                teaminfo = teaminfo[['sob_user_id', 'league_id', 'tot_points', 'wins', 'losses', 'team_name', 'owner_name']]
+                teaminfo = teaminfo[['user_id', 'league_id', 'tot_points', 'wins', 'losses', 'team_name', 'owner_name']]
 
             except FileNotFoundError:
                 continue
 
             query = '''
                     COPY fantasy_team_info (
-                    sob_user_id, league_id, tot_points, wins, losses, team_name, owner_name
+                    user_id, league_id, tot_points, wins, losses, team_name, owner_name
                     )
                     FROM STDIN WITH CSV HEADER
                     '''
@@ -267,8 +268,8 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
         '''
 
         for league in leagues:
-            user_teamid_query = "select user_team_id from fantasy_team_info where sob_user_id=(%s) and league_id=(%s)"
-            params = [sob_userid, league]
+            user_teamid_query = "select user_team_id from fantasy_team_info where user_id=(%s) and league_id=(%s)"
+            params = [userid, league]
             cur.execute(user_teamid_query, params)
             try:
                 team_id = cur.fetchone()[0]
@@ -296,7 +297,11 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
                 'is_starter': player_starters.tolist()
             })
 
-            query = "SELECT player_id, sleeper_id FROM nfl_player_id_link WHERE sleeper_id = ANY(%s)"
+            query = """
+                SELECT l.player_id, l.sleeper_id FROM nfl_player_id_link l
+                INNER JOIN nfl_players p ON l.player_id = p.player_id
+                WHERE l.sleeper_id = ANY(%s)
+            """
             cur.execute(query, (player_ids_list,))
             link_ids = cur.fetchall()
 
