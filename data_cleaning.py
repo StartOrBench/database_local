@@ -158,7 +158,7 @@ def clean_nfl_weekly_stats(df: pd.DataFrame) -> None:
         int_cols = ['season', 'week', 'completions', 'attempts', 'passing_yards', 'passing_tds', 'interceptions',
                  'sacks', 'sack_yards', 'sack_fumbles', 'sack_fumbles_lost', 'passing_air_yards',
                  'passing_yards_after_catch', 'passing_first_downs', 'passing_2pt_conversions',
-                 'carries', 'rushing_yards', 'rushing_tds', 'rushing_fumbles', 'rushing_first_downs',
+                 'carries', 'rushing_yards', 'rushing_tds', 'rushing_fumbles', 'rushing_fumbles_lost', 'rushing_first_downs',
                  'rushing_2pt_conversions', 'receptions', 'targets', 'receiving_yards', 'receiving_tds',
                  'receiving_fumbles', 'receiving_fumbles_lost', 'receiving_air_yards', 'receiving_yards_after_catch',
                  'receiving_first_downs', 'receiving_2pt_conversions', 'special_teams_tds']
@@ -187,7 +187,7 @@ def clean_nfl_season_stats(df: pd.DataFrame) -> None:
         int_cols = ['passing_yards', 'interceptions', 'sacks', 'sack_yards', 'passing_air_yards', 'passing_yards_after_catch',
                     'passing_first_downs', 'rushing_yards', 'rushing_fumbles', 'rushing_fumbles_lost', 'rushing_first_downs',
                     'receiving_yards', 'receiving_fumbles', 'receiving_air_yards', 'receiving_yards_after_catch', 'receiving_first_downs',
-                    'special_teams_tds']
+                    'special_teams_tds', 'receiving_fumbles_lost']
         df[int_cols] = df[int_cols].astype(int)
 
         float_cols = ['passing_epa', 'pacr', 'dakota', 'rushing_epa', 'receiving_epa', 'racr',

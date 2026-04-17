@@ -37,7 +37,9 @@ RUN_ORDER: Sequence[Path] = [
     Path("schema/nfl_players.sql"),  
     Path("schema/nfl_defenses.sql"),
     Path("schema/fantasy_team_info.sql"),
-    Path("schema/fantasy_rosters.sql")
+    Path("schema/fantasy_rosters.sql"),
+    Path("schema/nfl_players_weekly_stats.sql"),
+    Path("schema/nfl_players_season_stats.sql"),
   
 ]
 
