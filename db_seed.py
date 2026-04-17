@@ -38,8 +38,9 @@ def connect(dbname: str) -> psycopg.Connection:
 
 #for testing purposes
 def clear_tables(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
-    tables = ['fantasy_rosters', 'nfl_player_season_stats', 'nfl_player_weekly_stats', 'nfl_defenses',
-              'fantasy_team_info', 'fantasy_leagues', 'users', 'nfl_players', 'nfl_teams', 'nfl_player_id_link']
+    tables = ['fantasy_rosters', 'nfl_player_season_stats', 'nfl_player_weekly_stats', 'user_teams_rosters',
+              'nfl_defenses', 'sob_user_teams', 'fantasy_team_info', 'fantasy_leagues', 'users',
+              'nfl_players', 'nfl_teams', 'nfl_player_id_link']
     for table in tables:
         try:
             query = sql.SQL('delete from {}').format(sql.Identifier(table))
@@ -183,8 +184,7 @@ def seed_users(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         # Check if users table exists
         cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='users')")
         if not cur.fetchone()[0]:
-            raise Exception('
-            users table does not exist. Run schema files first.')
+            raise Exception('users table does not exist. Run schema files first.')
 
         query = "insert into users (email, first_name, last_name, username, password) values ('fake@email.com', 'fake', 'user', 'fakeuser', '1234')"
         cur.execute(query)
@@ -297,7 +297,11 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
                 'is_starter': player_starters.tolist()
             })
 
-            query = "SELECT player_id, sleeper_id FROM nfl_player_id_link WHERE sleeper_id = ANY(%s)"
+            query = """
+                SELECT l.player_id, l.sleeper_id FROM nfl_player_id_link l
+                INNER JOIN nfl_players p ON l.player_id = p.player_id
+                WHERE l.sleeper_id = ANY(%s)
+            """
             cur.execute(query, (player_ids_list,))
             link_ids = cur.fetchall()
 
