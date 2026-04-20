@@ -13,9 +13,9 @@ BASE_DIR = Path(__file__).resolve().parent
 CSV_DIR = BASE_DIR / 'csv'
 
 DB_HOST = os.getenv('PGHOST', 'localhost')
-DB_PORT = int(os.getenv('PGPORT', '5433'))
+DB_PORT = int(os.getenv('PGPORT', '5432'))
 DB_USER = os.getenv('PGUSER', 'postgres')
-DB_PASSWORD = os.getenv('PGPASSWORD', '')
+DB_PASSWORD = os.getenv('PGPASSWORD', 'postgres')
 
 # Target database to create/use
 TARGET_DB = os.getenv('PGDATABASE', 'startorbench')
@@ -38,8 +38,9 @@ def connect(dbname: str) -> psycopg.Connection:
 
 #for testing purposes
 def clear_tables(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
-    tables = ['fantasy_rosters', 'nfl_defenses', 'fantasy_team_info', 'fantasy_leagues', 'sob_users', 'nfl_players',
-              'nfl_teams', 'nfl_player_id_link']
+    tables = ['fantasy_rosters', 'nfl_player_season_stats', 'nfl_player_weekly_stats', 'user_teams_rosters',
+              'nfl_defenses', 'sob_user_teams', 'fantasy_team_info', 'fantasy_leagues', 'users',
+              'nfl_players', 'nfl_teams', 'nfl_player_id_link']
     for table in tables:
         try:
             query = sql.SQL('delete from {}').format(sql.Identifier(table))
@@ -55,8 +56,9 @@ def seed_db(cur: psycopg.Connection.cursor, conn: psycopg.Connection) -> None:
     seed_nflteams(cur, conn)
     seed_playerids(cur, conn)
     seed_nflplayers(cur, conn)
-    seed_sobusers(cur, conn) #queries for user creation/login here
+    seed_users(cur, conn) #queries for user creation/login here
     seed_userleagues_rosters(cur, conn) #user linking their third party leagues, seeding league and roster
+    seed_player_stats(cur, conn)
 
 def seed_nflteams(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
     try:
@@ -177,17 +179,17 @@ def seed_nflplayers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         conn.rollback()
         raise e
 
-def seed_sobusers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
+def seed_users(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
     try:
         # Check if users table exists
-        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='sob_users')")
+        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='users')")
         if not cur.fetchone()[0]:
-            raise Exception('sob_users table does not exist. Run schema files first.')
+            raise Exception('users table does not exist. Run schema files first.')
 
-        query = "insert into sob_users (email, first_name, last_name, username, password) values ('fake@email.com', 'fake', 'user', 'fakeuser', '1234')"
+        query = "insert into users (email, first_name, last_name, username, password) values ('fake@email.com', 'fake', 'user', 'fakeuser', '1234')"
         cur.execute(query)
 
-        query = 'SELECT COUNT(*) FROM sob_users'
+        query = 'SELECT COUNT(*) FROM users'
         cur.execute(query)
         count = cur.fetchone()[0]
         print(f'Seeded users with {count} records')
@@ -231,24 +233,24 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
         print(f'Seeded fantasy_leagues with {count} records')
 
         # get sob user id
-        query = "select user_id from sob_users where username=(%s)"
+        query = "select user_id from users where username=(%s)"
         cur.execute(query, (username,))
-        sob_userid = cur.fetchone()[0]
+        userid = cur.fetchone()[0]
 
         for league in leagues:
             try:
                 teaminfo = pd.read_csv(CSV_DIR / ('SleeperLeague' + str(league) + 'TeamInfo.csv'))
                 teaminfo = teaminfo[teaminfo['user_id'] == sleeper_id].rename(columns={'fpts': 'tot_points', 'display_name': 'owner_name'})
-                teaminfo['sob_user_id'] = sob_userid
+                teaminfo['user_id'] = userid
                 teaminfo['league_id'] = league
-                teaminfo = teaminfo[['sob_user_id', 'league_id', 'tot_points', 'wins', 'losses', 'team_name', 'owner_name']]
+                teaminfo = teaminfo[['user_id', 'league_id', 'tot_points', 'wins', 'losses', 'team_name', 'owner_name']]
 
             except FileNotFoundError:
                 continue
 
             query = '''
                     COPY fantasy_team_info (
-                    sob_user_id, league_id, tot_points, wins, losses, team_name, owner_name
+                    user_id, league_id, tot_points, wins, losses, team_name, owner_name
                     )
                     FROM STDIN WITH CSV HEADER
                     '''
@@ -266,8 +268,8 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
         '''
 
         for league in leagues:
-            user_teamid_query = "select user_team_id from fantasy_team_info where sob_user_id=(%s) and league_id=(%s)"
-            params = [sob_userid, league]
+            user_teamid_query = "select user_team_id from fantasy_team_info where user_id=(%s) and league_id=(%s)"
+            params = [userid, league]
             cur.execute(user_teamid_query, params)
             try:
                 team_id = cur.fetchone()[0]
@@ -295,7 +297,11 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
                 'is_starter': player_starters.tolist()
             })
 
-            query = "SELECT player_id, sleeper_id FROM nfl_player_id_link WHERE sleeper_id = ANY(%s)"
+            query = """
+                SELECT l.player_id, l.sleeper_id FROM nfl_player_id_link l
+                INNER JOIN nfl_players p ON l.player_id = p.player_id
+                WHERE l.sleeper_id = ANY(%s)
+            """
             cur.execute(query, (player_ids_list,))
             link_ids = cur.fetchall()
 
@@ -338,6 +344,86 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
 
     except Exception as e:
         print(f'Error seeding fantasy_team_info or fantasy_rosters: {e}')
+        conn.rollback()
+        raise e
+
+def seed_player_stats(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
+    try:
+        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='nfl_player_weekly_stats')")
+        if not cur.fetchone()[0]:
+            raise Exception('nfl_player_weekly_stats table does not exist. Run schema files first.')
+
+        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='nfl_player_season_stats')")
+        if not cur.fetchone()[0]:
+            raise Exception('nfl_player_season_stats table does not exist. Run schema files first.')
+
+        query = 'select player_id, nfl_py_id from nfl_player_id_link'
+        cur.execute(query)
+        ids = cur.fetchall()
+        ids = pd.DataFrame(ids, columns=['player_id', 'nfl_py_id'])
+
+        weekly_stats = pd.read_csv(CSV_DIR / 'player_weekly_stats_21_24.csv')
+        season_stats = pd.read_csv(CSV_DIR / 'player_season_stats_15_24.csv')
+
+        weekly_stats = pd.merge(ids, weekly_stats, left_on='nfl_py_id', right_on='nfl_py_id').drop('nfl_py_id', axis=1)
+        season_stats = pd.merge(ids, season_stats, left_on='nfl_py_id', right_on='player_id').drop('player_id_y', axis=1)
+        season_stats = season_stats.rename(columns={'player_id_x':'player_id'})
+
+        query = 'select player_id from nfl_players'
+        cur.execute(query)
+        ids = cur.fetchall()
+        ids = pd.DataFrame(ids, columns=['player_id'])
+
+        weekly_stats = pd.merge(ids, weekly_stats, on='player_id')
+        season_stats = pd.merge(ids, season_stats, on='player_id').drop('nfl_py_id', axis=1)
+
+        weekly_query = '''
+        COPY nfl_player_weekly_stats (
+            player_id,team,season,week,season_type,opponent,completions,attempts,passing_yards,passing_tds,
+            interceptions,sacks,sack_yards,sack_fumbles,sack_fumbles_lost,passing_air_yards,passing_yards_after_catch,
+            passing_first_downs,passing_epa,passing_2pt_conversions,pacr,dakota,carries,rushing_yards,rushing_tds,
+            rushing_fumbles,rushing_fumbles_lost,rushing_first_downs,rushing_epa,rushing_2pt_conversions,receptions,
+            targets,receiving_yards,receiving_tds,receiving_fumbles,receiving_fumbles_lost,receiving_air_yards,
+            receiving_yards_after_catch,receiving_first_downs,receiving_epa,receiving_2pt_conversions,racr,
+            target_share,air_yards_share,wopr,special_teams_tds,fantasy_points,fantasy_points_ppr
+            )
+            from stdin with csv header
+        '''
+
+        with cur.copy(weekly_query) as copy:
+            copy.write(weekly_stats.to_csv(index=False))
+
+        season_query = '''
+        COPY nfl_player_season_stats (
+            player_id,season,games,completions,attempts,passing_yards,passing_tds,interceptions,sacks,sack_yards,sack_fumbles,
+            sack_fumbles_lost,passing_air_yards,passing_yards_after_catch,passing_first_downs,passing_epa,
+            passing_2pt_conversions,pacr,dakota,carries,rushing_yards,rushing_tds,rushing_fumbles,rushing_fumbles_lost,
+            rushing_first_downs,rushing_epa,rushing_2pt_conversions,receptions,targets,receiving_yards,receiving_tds,
+            receiving_fumbles,receiving_fumbles_lost,receiving_air_yards,receiving_yards_after_catch,receiving_first_downs,
+            receiving_epa,receiving_2pt_conversions,racr,wopr,special_teams_tds,fantasy_points,fantasy_points_ppr,
+            target_share,air_yards_share,yac_share,receiving_yards_share,receiving_tds_share,receiving_first_down_share,
+            dom,fantasy_ppr_share
+            )
+            from stdin with csv header
+        '''
+
+        with cur.copy(season_query) as copy:
+            copy.write(season_stats.to_csv(index=False))
+
+        query = 'SELECT COUNT(*) FROM nfl_player_weekly_stats'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        print(f'Seeded nfl_player_weekly_stats with {count} records')
+
+        query = 'SELECT COUNT(*) FROM nfl_player_season_stats'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        print(f'Seeded nfl_player_season_stats with {count} records')
+
+        conn.commit()
+
+    except Exception as e:
+        print(f'Error seeding nfl_player_week_stats or nfl_player_season_stats: {e}')
         conn.rollback()
         raise e
 

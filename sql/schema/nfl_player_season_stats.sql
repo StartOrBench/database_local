@@ -1,10 +1,9 @@
 create table if not exists nfl_player_season_stats
 (
-    player_id UUID primary key,
+    player_id UUID,
     team text,
     season int,
-    season_type text,
-    opponent text,
+    games int,
     completions int,
     attempts int,
     passing_yards int,
@@ -41,12 +40,18 @@ create table if not exists nfl_player_season_stats
     receiving_epa numeric,
     receiving_2pt_conversions int,
     racr numeric,
-    target_share numeric,
-    air_yards_share numeric,
     wopr numeric,
     special_teams_tds int,
     fantasy_points numeric,
     fantasy_points_ppr numeric,
+    target_share numeric,
+    air_yards_share numeric,
+    yac_share numeric,
+    receiving_yards_share numeric,
+    receiving_tds_share numeric,
+    receiving_first_down_share numeric,
+    dom numeric,
+    fantasy_ppr_share numeric,
     foreign key (player_id) references nfl_players (player_id),
-    unique (player_id, season, week)
+    primary key (player_id, season)
 )

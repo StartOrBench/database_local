@@ -18,7 +18,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 16301,CHI,8,Cairo,Santos,Cairo Santos,K,ST,True,Active,"5'8""",173,1991-11-12,15,http://cdn.imagn.com/api/download/?imageID=26984269
 16470,LAR,17,Davante,Adams,Davante Adams,WR,OFF,True,Active,"6'1""",204,1992-12-24,15,http://cdn.imagn.com/api/download/?imageID=27039979
 16497,DET,5,Teddy,Bridgewater,Teddy Bridgewater,QB,OFF,True,Active,"6'2""",210,1992-11-10,14,http://cdn.imagn.com/api/download/?imageID=27692518
-16597,SF,-1,Mike,Evans,Mike Evans,WR,OFF,True,Active,"6'5""",231,1993-08-21,15,http://cdn.imagn.com/api/download/?imageID=26977532
+16597,SF,5,Mike,Evans,Mike Evans,WR,OFF,True,Active,"6'5""",231,1993-08-21,15,http://cdn.imagn.com/api/download/?imageID=26977532
 16762,NYG,19,Jameis,Winston,Jameis Winston,QB,OFF,True,Active,"6'4""",231,1994-01-06,14,http://cdn.imagn.com/api/download/?imageID=26989621
 16763,WAS,8,Marcus,Mariota,Marcus Mariota,QB,OFF,True,Active,"6'4""",222,1993-10-30,14,http://cdn.imagn.com/api/download/?imageID=27200937
 16790,LV,-1,Phillip,Dorsett,Phillip Dorsett,WR,OFF,True,Active,"5'10""",185,1993-01-05,10,http://cdn.imagn.com/api/download/?imageID=16596359
@@ -36,10 +36,10 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 18032,LAR,89,Tyler,Higbee,Tyler Higbee,TE,OFF,True,Active,"6'6""",253,1993-01-01,13,http://cdn.imagn.com/api/download/?imageID=26998337
 18047,SF,5,Demarcus,Robinson,Demarcus Robinson,WR,OFF,True,Active,"6'1""",203,1994-09-21,13,http://cdn.imagn.com/api/download/?imageID=27313302
 18055,DAL,4,Dak,Prescott,Dak Prescott,QB,OFF,True,Active,"6'2""",238,1993-07-29,13,http://cdn.imagn.com/api/download/?imageID=27692582
-18118,NYG,-1,Brandon,Allen,Brandon Allen,QB,OFF,True,Active,"6'2""",209,1992-09-05,12,http://cdn.imagn.com/api/download/?imageID=26975612
+18118,NYG,12,Brandon,Allen,Brandon Allen,QB,OFF,True,Active,"6'2""",209,1992-09-05,12,http://cdn.imagn.com/api/download/?imageID=26975612
 18144,TB,9,Riley,Dixon,Riley Dixon,P,ST,True,Active,"6'4""",221,1993-08-24,13,http://cdn.imagn.com/api/download/?imageID=26977445
 18215,HOU,15,Ka'imi,Fairbairn,Ka'imi Fairbairn,K,ST,True,Active,"6'0""",183,1994-01-29,13,http://cdn.imagn.com/api/download/?imageID=27435957
-18422,CHI,-1,Kalif,Raymond,Kalif Raymond,WR,OFF,True,Active,"5'8""",180,1994-08-08,12,http://cdn.imagn.com/api/download/?imageID=26996787
+18422,CHI,14,Kalif,Raymond,Kalif Raymond,WR,OFF,True,Active,"5'8""",180,1994-08-08,12,http://cdn.imagn.com/api/download/?imageID=26996787
 18478,DEN,3,Wil,Lutz,Wil Lutz,K,ST,True,Active,"5'11""",184,1994-07-07,13,http://cdn.imagn.com/api/download/?imageID=26996901
 18811,TEN,10,Mitchell,Trubisky,Mitchell Trubisky,QB,OFF,True,Active,"6'3""",222,1994-08-20,10,http://cdn.imagn.com/api/download/?imageID=27094014
 18857,CLE,4,Deshaun,Watson,Deshaun Watson,QB,OFF,True,Active,"6'3""",223,1995-09-14,12,http://cdn.imagn.com/api/download/?imageID=27005163
@@ -66,7 +66,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 19209,NYG,45,Patrick,Ricard,Patrick Ricard,RB,OFF,True,Active,"6'3""",300,1994-05-27,12,http://cdn.imagn.com/api/download/?imageID=26976428
 19318,ARI,17,Kendrick,Bourne,Kendrick Bourne,WR,OFF,True,Active,"6'1""",205,1995-08-04,12,http://cdn.imagn.com/api/download/?imageID=27313318
 19330,JAX,14,Nick,Mullens,Nick Mullens,QB,OFF,True,Active,"6'0""",210,1995-03-21,11,http://cdn.imagn.com/api/download/?imageID=27429997
-19552,PIT,-1,Cameron,Johnston,Cameron Johnston,P,ST,True,Active,"5'11""",194,1992-02-24,10,http://cdn.imagn.com/api/download/?imageID=24142783
+19552,PIT,19,Cameron,Johnston,Cameron Johnston,P,ST,True,Active,"5'11""",194,1992-02-24,10,http://cdn.imagn.com/api/download/?imageID=24142783
 19766,PHI,26,Saquon,Barkley,Saquon Barkley,RB,OFF,True,Active,"6'0""",233,1997-02-09,10,http://cdn.imagn.com/api/download/?imageID=26984403
 19781,BAL,8,Lamar,Jackson,Lamar Jackson,QB,OFF,True,Active,"6'2""",205,1997-01-07,10,http://cdn.imagn.com/api/download/?imageID=26976366
 19790,TB,6,Baker,Mayfield,Baker Mayfield,QB,OFF,True,Active,"6'1""",215,1995-04-14,10,http://cdn.imagn.com/api/download/?imageID=27431899
@@ -75,7 +75,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 19802,TEN,0,Calvin,Ridley,Calvin Ridley,WR,OFF,True,Active,"6'1""",190,1994-12-20,11,http://cdn.imagn.com/api/download/?imageID=26975710
 19803,BAL,89,Mark,Andrews,Mark Andrews,TE,OFF,True,Active,"6'5""",250,1995-09-06,10,http://cdn.imagn.com/api/download/?imageID=27431946
 19812,SEA,14,Sam,Darnold,Sam Darnold,QB,OFF,True,Active,"6'3""",225,1997-06-05,10,http://cdn.imagn.com/api/download/?imageID=27517746
-19815,SF,-1,Christian,Kirk,Christian Kirk,WR,OFF,True,Active,"5'11""",200,1996-11-18,10,http://cdn.imagn.com/api/download/?imageID=27004176
+19815,SF,3,Christian,Kirk,Christian Kirk,WR,OFF,True,Active,"5'11""",200,1996-11-18,10,http://cdn.imagn.com/api/download/?imageID=27004176
 19844,BUF,2,DJ,Moore,DJ Moore,WR,OFF,True,Active,"6'0""",213,1997-04-14,10,http://cdn.imagn.com/api/download/?imageID=26984157
 19850,PIT,2,Mason,Rudolph,Mason Rudolph,QB,OFF,True,Active,"6'5""",235,1995-07-17,10,http://cdn.imagn.com/api/download/?imageID=26982027
 19853,CIN,88,Mike,Gesicki,Mike Gesicki,TE,OFF,True,Active,"6'6""",245,1995-10-03,10,http://cdn.imagn.com/api/download/?imageID=26990045
@@ -102,7 +102,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 20805,MIN,87,T.J.,Hockenson,T.J. Hockenson,TE,OFF,True,Active,"6'5""",248,1997-07-03,11,http://cdn.imagn.com/api/download/?imageID=27005750
 20810,PIT,-1,Travis,Homer,Travis Homer,RB,OFF,True,Active,"5'10""",211,1998-08-07,11,http://cdn.imagn.com/api/download/?imageID=26990496
 20816,DEN,5,Lil'Jordan,Humphrey,Lil'Jordan Humphrey,WR,OFF,True,Active,"6'4""",225,1998-04-19,10,missing
-20819,LAC,-1,Alec,Ingold,Alec Ingold,RB,OFF,True,Active,"6'1""",232,1996-07-09,11,http://cdn.imagn.com/api/download/?imageID=27000578
+20819,LAC,49,Alec,Ingold,Alec Ingold,RB,OFF,True,Active,"6'1""",232,1996-07-09,11,http://cdn.imagn.com/api/download/?imageID=27000578
 20824,GB,8,Josh,Jacobs,Josh Jacobs,RB,OFF,True,Active,"5'10""",223,1998-02-11,11,http://cdn.imagn.com/api/download/?imageID=27429969
 20837,BUF,26,Ty,Johnson,Ty Johnson,RB,OFF,True,Active,"5'10""",210,1997-09-17,11,http://cdn.imagn.com/api/download/?imageID=27094008
 20841,IND,-1,Daniel,Jones,Daniel Jones,QB,OFF,True,Active,"6'5""",230,1997-05-27,11,http://cdn.imagn.com/api/download/?imageID=27435961
@@ -197,7 +197,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 22490,JAX,16,Trevor,Lawrence,Trevor Lawrence,QB,OFF,True,Active,"6'6""",220,1999-10-06,8,http://cdn.imagn.com/api/download/?imageID=27040586
 22492,KC,-1,Justin,Fields,Justin Fields,QB,OFF,True,Active,"6'3""",227,1999-03-05,8,http://cdn.imagn.com/api/download/?imageID=26984974
 22493,LAC,-1,Trey,Lance,Trey Lance,QB,OFF,True,Active,"6'4""",226,2000-05-09,8,http://cdn.imagn.com/api/download/?imageID=26997626
-22495,NO,-1,Zach,Wilson,Zach Wilson,QB,OFF,True,Active,"6'2""",214,1999-08-03,7,http://cdn.imagn.com/api/download/?imageID=27102099
+22495,NO,4,Zach,Wilson,Zach Wilson,QB,OFF,True,Active,"6'2""",214,1999-08-03,7,http://cdn.imagn.com/api/download/?imageID=27102099
 22496,SF,10,Mac,Jones,Mac Jones,QB,OFF,True,Active,"6'3""",220,1998-09-05,8,http://cdn.imagn.com/api/download/?imageID=27313294
 22498,CAR,-1,Feleipe,Franks,Feleipe Franks,TE,OFF,True,Active,"6'6""",241,1997-12-22,5,http://cdn.imagn.com/api/download/?imageID=26975830
 22501,CAR,-1,Kenny,Pickett,Kenny Pickett,QB,OFF,True,Active,"6'3""",220,1998-06-06,7,http://cdn.imagn.com/api/download/?imageID=26995063
@@ -233,7 +233,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 22613,BUF,5,Joshua,Palmer,Joshua Palmer,WR,OFF,True,Active,"6'1""",210,1999-09-22,8,http://cdn.imagn.com/api/download/?imageID=26977185
 22623,BAL,7,Rashod,Bateman,Rashod Bateman,WR,OFF,True,Active,"6'1""",193,1999-11-29,8,http://cdn.imagn.com/api/download/?imageID=26976320
 22627,NO,11,Ronnie,Bell,Ronnie Bell,WR,OFF,True,Active,"6'0""",192,2000-01-28,4,http://cdn.imagn.com/api/download/?imageID=24627081
-22637,PIT,-1,Brandon,Smith,Brandon Smith,WR,OFF,True,Active,"6'1""",218,1998-12-10,1,http://cdn.imagn.com/api/download/?imageID=27102711
+22637,PIT,87,Brandon,Smith,Brandon Smith,WR,OFF,True,Active,"6'1""",218,1998-12-10,1,http://cdn.imagn.com/api/download/?imageID=27102711
 22645,ARI,-1,Simi,Fehoko,Simi Fehoko,WR,OFF,True,Active,"6'4""",225,1997-11-05,8,http://cdn.imagn.com/api/download/?imageID=27313443
 22657,WAS,87,John,Bates,John Bates,TE,OFF,True,Active,"6'6""",256,1997-11-06,8,http://cdn.imagn.com/api/download/?imageID=26983226
 22661,CLE,89,Jack,Stoll,Jack Stoll,TE,OFF,True,Active,"6'4""",247,1998-01-28,8,http://cdn.imagn.com/api/download/?imageID=21319477
@@ -259,7 +259,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 23131,LAC,-1,DJ,Uiagalelei,DJ Uiagalelei,QB,OFF,True,Active,"6'4""",252,2001-04-17,1,http://cdn.imagn.com/api/download/?imageID=27040751
 23132,CAR,9,Bryce,Young,Bryce Young,QB,OFF,True,Active,"5'10""",204,2001-07-25,5,http://cdn.imagn.com/api/download/?imageID=27435917
 23134,TB,88,Cade,Otton,Cade Otton,TE,OFF,True,Active,"6'5""",247,1999-04-15,7,http://cdn.imagn.com/api/download/?imageID=26977719
-23135,LAC,-1,Charlie,Kolar,Charlie Kolar,TE,OFF,True,Active,"6'6""",265,1999-02-10,7,http://cdn.imagn.com/api/download/?imageID=27431923
+23135,LAC,88,Charlie,Kolar,Charlie Kolar,TE,OFF,True,Active,"6'6""",265,1999-02-10,7,http://cdn.imagn.com/api/download/?imageID=27431923
 23136,PIT,80,Darnell,Washington,Darnell Washington,TE,OFF,True,Active,"6'7""",264,2001-08-17,5,http://cdn.imagn.com/api/download/?imageID=26982154
 23138,DAL,87,Jake,Ferguson,Jake Ferguson,TE,OFF,True,Active,"6'5""",244,1999-01-18,7,http://cdn.imagn.com/api/download/?imageID=26993076
 23140,LV,87,Michael,Mayer,Michael Mayer,TE,OFF,True,Active,"6'4""",256,2001-07-06,5,http://cdn.imagn.com/api/download/?imageID=27320386
@@ -283,7 +283,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 23173,SEA,26,Zach,Charbonnet,Zach Charbonnet,RB,OFF,True,Active,"6'1""",214,2001-01-08,5,missing
 23177,CLE,8,Dillon,Gabriel,Dillon Gabriel,QB,OFF,True,Active,"5'11""",205,2000-12-28,3,http://cdn.imagn.com/api/download/?imageID=26989785
 23182,ARI,19,Kedon,Slovis,Kedon Slovis,QB,OFF,True,Active,"6'2""",223,2001-04-11,3,http://cdn.imagn.com/api/download/?imageID=27518225
-23185,DAL,-1,Sam,Howell,Sam Howell,QB,OFF,True,Active,"6'1""",220,2000-09-16,7,http://cdn.imagn.com/api/download/?imageID=27694465
+23185,DAL,13,Sam,Howell,Sam Howell,QB,OFF,True,Active,"6'1""",220,2000-09-16,7,http://cdn.imagn.com/api/download/?imageID=27694465
 23186,NO,2,Spencer,Rattler,Spencer Rattler,QB,OFF,True,Active,"6'0""",211,2000-09-28,4,http://cdn.imagn.com/api/download/?imageID=26992806
 23187,NO,6,Tyler,Shough,Tyler Shough,QB,OFF,True,Active,"6'5""",219,1999-09-28,3,http://cdn.imagn.com/api/download/?imageID=27694490
 23189,ATL,7,Bijan,Robinson,Bijan Robinson,RB,OFF,True,Active,"5'11""",215,2002-01-30,5,http://cdn.imagn.com/api/download/?imageID=26976152
@@ -313,7 +313,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 23242,ATL,9,Michael,Penix Jr.,Michael Penix Jr.,QB,OFF,True,Active,"6'3""",220,2000-05-08,4,http://cdn.imagn.com/api/download/?imageID=27435915
 23245,NE,32,TreVeyon,Henderson,TreVeyon Henderson,RB,OFF,True,Active,"5'10""",202,2002-10-22,3,http://cdn.imagn.com/api/download/?imageID=27551652
 23247,BUF,4,James,Cook,James Cook,RB,OFF,True,Active,"5'11""",190,1999-09-25,7,missing
-23249,KC,-1,Jake,Haener,Jake Haener,QB,OFF,True,Active,"6'1""",200,1999-03-10,5,http://cdn.imagn.com/api/download/?imageID=26992494
+23249,KC,14,Jake,Haener,Jake Haener,QB,OFF,True,Active,"6'1""",200,1999-03-10,5,http://cdn.imagn.com/api/download/?imageID=26992494
 23250,ARI,22,Tyler,Allgeier,Tyler Allgeier,RB,OFF,True,Active,"5'10""",225,2000-04-15,7,http://cdn.imagn.com/api/download/?imageID=27094823
 23251,ARI,85,Trey,McBride,Trey McBride,TE,OFF,True,Active,"6'4""",246,1999-11-22,7,http://cdn.imagn.com/api/download/?imageID=27694512
 23253,PHI,13,Dontayvion,Wicks,Dontayvion Wicks,WR,OFF,True,Active,"6'1""",206,2001-06-16,5,http://cdn.imagn.com/api/download/?imageID=27046716
@@ -401,7 +401,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 24194,TB,44,Sean,Tucker,Sean Tucker,RB,OFF,True,Active,"5'10""",205,2001-10-25,5,http://cdn.imagn.com/api/download/?imageID=26977782
 24204,NO,34,Evan,Hull,Evan Hull,RB,OFF,True,Active,"5'10""",209,2000-10-26,4,missing
 24211,MIA,45,Zack,Kuntz,Zack Kuntz,TE,OFF,True,Active,"6'8""",251,1999-06-06,1,missing
-24214,LAC,-1,Keaton,Mitchell,Keaton Mitchell,RB,OFF,True,Active,"5'8""",190,2002-01-17,5,http://cdn.imagn.com/api/download/?imageID=27431912
+24214,LAC,34,Keaton,Mitchell,Keaton Mitchell,RB,OFF,True,Active,"5'8""",190,2002-01-17,5,http://cdn.imagn.com/api/download/?imageID=27431912
 24215,PIT,-1,Lew,Nichols,Lew Nichols,RB,OFF,True,Active,"5'10""",220,2001-08-16,1,missing
 24217,NO,10,Trey,Palmer,Trey Palmer,WR,OFF,True,Active,"6'1""",190,2001-04-02,5,http://cdn.imagn.com/api/download/?imageID=26992780
 24220,LAR,-1,Tyler,Scott,Tyler Scott,WR,OFF,True,Active,"5'11""",185,2001-10-12,4,missing
@@ -425,7 +425,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 24345,KC,-1,Jason,Brownlee,Jason Brownlee,WR,OFF,True,Active,"6'3""",202,1999-01-30,4,http://cdn.imagn.com/api/download/?imageID=26993540
 24347,HOU,19,Xavier,Hutchinson,Xavier Hutchinson,WR,OFF,True,Active,"6'3""",210,2000-06-01,5,http://cdn.imagn.com/api/download/?imageID=27004169
 24348,CLE,19,Cedric,Tillman,Cedric Tillman,WR,OFF,True,Active,"6'3""",215,2000-04-19,5,http://cdn.imagn.com/api/download/?imageID=26989948
-24349,PIT,-1,A.T.,Perry,A.T. Perry,WR,OFF,True,Active,"6'5""",205,1999-10-26,3,http://cdn.imagn.com/api/download/?imageID=24145713
+24349,PIT,27,A.T.,Perry,A.T. Perry,WR,OFF,True,Active,"6'5""",205,1999-10-26,3,http://cdn.imagn.com/api/download/?imageID=24145713
 24350,LV,12,Aidan,O'Connell,Aidan O'Connell,QB,OFF,True,Active,"6'3""",206,1998-09-01,5,http://cdn.imagn.com/api/download/?imageID=26995054
 24351,LAR,13,Stetson,Bennett IV,Stetson Bennett IV,QB,OFF,True,Active,"5'11""",192,1997-10-28,4,missing
 24354,CLE,86,Blake,Whiteheart,Blake Whiteheart,TE,OFF,True,Active,"6'4""",250,2000-03-22,5,http://cdn.imagn.com/api/download/?imageID=26989958
@@ -455,7 +455,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 24575,CLE,25,Andre,Szmyt,Andre Szmyt,K,ST,True,Active,"6'0""",200,1998-09-26,3,http://cdn.imagn.com/api/download/?imageID=27046627
 24595,MIN,36,Zavier,Scott,Zavier Scott,RB,OFF,True,Active,"6'1""",221,1999-07-17,3,missing
 24598,HOU,-1,Jared,Wayne,Jared Wayne,WR,OFF,True,Active,"6'3""",210,2000-10-07,1,missing
-24609,KC,-1,Emari,Demercado,Emari Demercado,RB,OFF,True,Active,"5'9""",215,1999-01-20,4,http://cdn.imagn.com/api/download/?imageID=27313517
+24609,KC,25,Emari,Demercado,Emari Demercado,RB,OFF,True,Active,"5'9""",215,1999-01-20,4,http://cdn.imagn.com/api/download/?imageID=27313517
 24625,NE,16,Tommy,DeVito,Tommy DeVito,QB,OFF,True,Active,"6'2""",210,1998-08-07,5,http://cdn.imagn.com/api/download/?imageID=27006196
 24686,DEN,45,Nate,Adkins,Nate Adkins,TE,OFF,True,Active,"6'3""",252,1999-07-09,5,http://cdn.imagn.com/api/download/?imageID=26996833
 24706,TB,-1,Owen,Wright,Owen Wright,RB,OFF,True,Active,"5'9""",217,1999-02-28,4,http://cdn.imagn.com/api/download/?imageID=24052465
@@ -574,7 +574,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 25455,BAL,82,Dayton,Wade,Dayton Wade,WR,OFF,True,Active,"5'9""",184,2000-09-08,3,http://cdn.imagn.com/api/download/?imageID=26991452
 25459,CIN,18,Xavier,Johnson,Xavier Johnson,WR,OFF,True,Active,"6'1""",204,1999-05-11,1,missing
 25486,CLE,82,Brenden,Bates,Brenden Bates,TE,OFF,True,Active,"6'5""",255,1999-10-17,4,http://cdn.imagn.com/api/download/?imageID=24143923
-25504,PIT,-1,Cole,Burgess,Cole Burgess,WR,OFF,True,Active,"6'1""",198,2000-02-11,1,missing
+25504,PIT,85,Cole,Burgess,Cole Burgess,WR,OFF,True,Active,"6'1""",198,2000-02-11,1,missing
 25513,CIN,85,Cam,Grandy,Cam Grandy,TE,OFF,True,Active,"6'5""",253,1999-11-19,4,missing
 25529,SF,-1,Hayden,Rucci,Hayden Rucci,TE,OFF,True,Active,"6'5""",247,2001-01-27,1,missing
 25567,GB,-1,Messiah,Swinson,Messiah Swinson,TE,OFF,True,Active,"6'7""",259,2000-04-20,1,missing
@@ -606,7 +606,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 25901,JAX,-1,Ja'Quinden,Jackson,Ja'Quinden Jackson,RB,OFF,True,Active,"6'2""",233,2001-09-12,1,missing
 25903,SF,29,Jordan,James,Jordan James,RB,OFF,True,Active,"5'9""",208,2004-03-29,3,missing
 25904,TEN,31,Kalel,Mullings,Kalel Mullings,RB,OFF,True,Active,"6'2""",226,2002-10-04,3,missing
-25905,KC,-1,Andrew,Armstrong,Andrew Armstrong,WR,OFF,True,Active,"6'4""",210,2000-10-31,1,missing
+25905,KC,84,Andrew,Armstrong,Andrew Armstrong,WR,OFF,True,Active,"6'4""",210,2000-10-31,1,missing
 25911,KC,11,Jalen,Royals,Jalen Royals,WR,OFF,True,Active,"6'0""",195,2003-02-18,3,missing
 25912,NE,18,Kyle,Williams,Kyle Williams,WR,OFF,True,Active,"5'11""",190,2002-11-13,3,http://cdn.imagn.com/api/download/?imageID=27006811
 25913,NYJ,-1,Jamaal,Pritchett,Jamaal Pritchett,WR,OFF,True,Active,"5'8""",175,2003-06-10,1,missing
@@ -621,7 +621,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 25934,TB,15,Tez,Johnson,Tez Johnson,WR,OFF,True,Active,"5'10""",165,2002-05-18,3,http://cdn.imagn.com/api/download/?imageID=26977621
 25936,NYJ,84,Mac,Dalena,Mac Dalena,WR,OFF,True,Active,"5'11""",180,2001-10-04,1,missing
 25937,WAS,-1,Nick,Nash,Nick Nash,WR,OFF,True,Active,"6'3""",195,1999-07-08,1,missing
-25940,KC,-1,Shunderrick,Powell,Shunderrick Powell,RB,OFF,True,Active,"5'7""",183,2002-05-16,1,missing
+25940,KC,34,Shunderrick,Powell,Shunderrick Powell,RB,OFF,True,Active,"5'7""",183,2002-05-16,1,missing
 25942,HOU,4,Woody,Marks,Woody Marks,RB,OFF,True,Active,"5'10""",208,2000-12-29,3,missing
 25944,DEN,12,RJ,Harvey,RJ Harvey,RB,OFF,True,Active,"5'8""",205,2001-02-04,3,missing
 25946,CLE,10,Quinshon,Judkins,Quinshon Judkins,RB,OFF,True,Active,"5'11""",221,2003-10-29,3,http://cdn.imagn.com/api/download/?imageID=27551649
@@ -717,7 +717,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 26374,BUF,89,Stephen,Gosnell,Stephen Gosnell,WR,OFF,True,Active,"6'2""",198,2001-10-22,1,missing
 26375,CHI,83,JP,Richardson,JP Richardson,WR,OFF,True,Active,"5'11""",192,2002-03-23,1,missing
 26394,CIN,12,Ke'Shawn,Williams,Ke'Shawn Williams,WR,OFF,True,Active,"5'9""",189,2001-12-27,3,missing
-26395,PIT,-1,JJ,Galbreath,JJ Galbreath,TE,OFF,True,Active,"6'4""",240,2001-08-05,1,missing
+26395,PIT,45,JJ,Galbreath,JJ Galbreath,TE,OFF,True,Active,"6'4""",240,2001-08-05,1,missing
 26396,BUF,83,Keleki,Latu,Keleki Latu,TE,OFF,True,Active,"6'7""",244,2002-08-13,1,missing
 26403,NYG,87,Courtney,Jackson,Courtney Jackson,WR,OFF,True,Active,"5'11""",179,2001-03-13,1,missing
 26411,ARI,26,Bryson,Green,Bryson Green,WR,OFF,True,Active,"6'1""",210,2002-12-30,1,missing
@@ -729,7 +729,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 26463,JAX,-1,Patrick,Herbert,Patrick Herbert,TE,OFF,True,Active,"6'5""",255,2000-10-18,1,http://cdn.imagn.com/api/download/?imageID=27040569
 26465,IND,-1,Eli,Pancol,Eli Pancol,WR,OFF,True,Active,"6'3""",205,2000-07-07,1,missing
 26475,CAR,45,Bryce,Pierre,Bryce Pierre,TE,OFF,True,Active,"6'5""",255,2001-01-25,1,missing
-26476,CHI,20,Jahdae,Walker,Jahdae Walker,WR,OFF,True,Active,"6'3""",206,2002-07-05,3,missing
+26476,CHI,9,Jahdae,Walker,Jahdae Walker,WR,OFF,True,Active,"6'3""",206,2002-07-05,3,missing
 26479,DET,-1,Kye,Robichaux,Kye Robichaux,RB,OFF,True,Active,"6'0""",213,2002-10-06,3,missing
 26484,KC,-1,Tre,Watson,Tre Watson,TE,OFF,True,Active,"6'5""",250,2002-10-12,1,missing
 26493,LAC,-1,Amar,Johnson,Amar Johnson,RB,OFF,True,Active,"5'10""",205,2003-01-31,1,missing
