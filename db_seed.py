@@ -13,9 +13,9 @@ BASE_DIR = Path(__file__).resolve().parent
 CSV_DIR = BASE_DIR / 'csv'
 
 DB_HOST = os.getenv('PGHOST', 'localhost')
-DB_PORT = int(os.getenv('PGPORT', '5432'))
+DB_PORT = int(os.getenv('PGPORT', '5433'))
 DB_USER = os.getenv('PGUSER', 'postgres')
-DB_PASSWORD = os.getenv('PGPASSWORD', 'postgres')
+DB_PASSWORD = os.getenv('PGPASSWORD', '')
 
 # Target database to create/use
 TARGET_DB = os.getenv('PGDATABASE', 'startorbench')
@@ -38,9 +38,10 @@ def connect(dbname: str) -> psycopg.Connection:
 
 #for testing purposes
 def clear_tables(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
-    tables = ['fantasy_rosters', 'nfl_player_season_stats', 'nfl_player_weekly_stats', 'user_teams_rosters',
-              'nfl_defenses', 'sob_user_teams', 'fantasy_team_info', 'fantasy_leagues', 'users',
-              'nfl_players', 'nfl_teams', 'nfl_player_id_link']
+    tables = ['fantasy_rosters', 'nfl_player_season_stats', 'nfl_player_weekly_stats',
+              'nfl_defenses', 'fantasy_team_info', 'fantasy_leagues', 'users',
+              'nfl_players', 'nfl_teams', 'nfl_player_id_link', 'roles', 'user_roles',
+              'nfl_player_projected_stats']
     for table in tables:
         try:
             query = sql.SQL('delete from {}').format(sql.Identifier(table))

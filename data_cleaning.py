@@ -182,8 +182,6 @@ def clean_nfl_weekly_stats(df: pd.DataFrame) -> None:
 
 def clean_nfl_season_stats(df: pd.DataFrame) -> None:
     try:
-        df = df.drop(df.columns[39:41], axis=1)
-        df = df.rename(columns={'target_share.1': 'target_share', 'air_yards_share.1': 'air_yards_share'})
         int_cols = ['passing_yards', 'interceptions', 'sacks', 'sack_yards', 'passing_air_yards', 'passing_yards_after_catch',
                     'passing_first_downs', 'rushing_yards', 'rushing_fumbles', 'rushing_fumbles_lost', 'rushing_first_downs',
                     'receiving_yards', 'receiving_fumbles', 'receiving_air_yards', 'receiving_yards_after_catch', 'receiving_first_downs',
