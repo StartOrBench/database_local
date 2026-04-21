@@ -35,6 +35,7 @@ weekly25 = weekly25[['player_id', 'player_name', 'position', 'position_group',
 weekly25 = weekly25.rename({'player_id': 'nfl_py_id', 'team': 'recent_team', 'passing_interceptions': 'interceptions',
                             'sacks_suffered':'sacks', 'sack_yards_lost': 'sack_yards'})
 weekly25 = weekly25.to_pandas()
+weekly25 = weekly25[weekly25['week'] < 15]
 
 #IDS
 player_ids = nfl.import_ids()
