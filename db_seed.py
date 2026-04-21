@@ -60,6 +60,7 @@ def seed_db(cur: psycopg.Connection.cursor, conn: psycopg.Connection) -> None:
     seed_users(cur, conn) #queries for user creation/login here
     seed_userleagues_rosters(cur, conn) #user linking their third party leagues, seeding league and roster
     seed_player_stats(cur, conn)
+    seed_projections(cur, conn)
 
 def seed_nflteams(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
     try:
@@ -428,6 +429,51 @@ def seed_player_stats(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         conn.rollback()
         raise e
 
+def seed_projections(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
+    try:
+        query = '''
+                SELECT
+                w.player_id,
+                w.season,
+                w.week,
+                w.fantasy_points_ppr AS actual_points,
+                avg.proj_points
+                FROM nfl_player_weekly_stats w
+                    JOIN (
+                    SELECT player_id, ROUND(AVG(fantasy_points_ppr), 2) AS proj_points
+                    FROM nfl_player_weekly_stats
+                    WHERE season = 2025
+                    GROUP BY player_id
+                    ) avg ON w.player_id = avg.player_id
+                WHERE w.season = 2025
+                AND w.week = 14;
+                '''
+        cur.execute(query)
+        projections = cur.fetchall()
+        projections = pd.DataFrame(projections)
+        projections.columns = ['player_id', 'season', 'week', 'actual_points', 'proj_points']
+
+        query = '''
+        COPY nfl_player_projected_stats (
+        player_id, season, week, actual_points, proj_points
+        )
+        from stdin with csv header
+        '''
+
+        with cur.copy(query) as copy:
+            copy.write(projections.to_csv(index=False))
+
+        query = 'SELECT COUNT(*) FROM nfl_player_projected_stats'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        print(f'Seeded nfl_player_projected_stats with {count} records')
+
+        conn.commit()
+
+    except Exception as e:
+        print(f'Error seeding nfl_player_projected_stats: {e}')
+        conn.rollback()
+        raise e
 def main():
     conn = connect(TARGET_DB)
     cur = conn.cursor()
