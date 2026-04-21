@@ -107,6 +107,8 @@ def clean_sleeper_user_league(df: pd.DataFrame) -> None:
         df['scoring_settings'] = 1 #eventually this reads the settings but for now...
         df = df.rename(columns={'name':'league_name', 'roster_positions':'roster_size', 'total_rosters':'num_teams',
                                 'scoring_settings':'league_rules'})
+        df['current_week'] = 14
+
     except Exception as e:
         print(f'Error altering sleeper_user_leagues dataframe: {e}. File unchanged and script continued. '
               f'Check file user_leagues_response.')
@@ -182,8 +184,6 @@ def clean_nfl_weekly_stats(df: pd.DataFrame) -> None:
 
 def clean_nfl_season_stats(df: pd.DataFrame) -> None:
     try:
-        df = df.drop(df.columns[39:41], axis=1)
-        df = df.rename(columns={'target_share.1': 'target_share', 'air_yards_share.1': 'air_yards_share'})
         int_cols = ['passing_yards', 'interceptions', 'sacks', 'sack_yards', 'passing_air_yards', 'passing_yards_after_catch',
                     'passing_first_downs', 'rushing_yards', 'rushing_fumbles', 'rushing_fumbles_lost', 'rushing_first_downs',
                     'receiving_yards', 'receiving_fumbles', 'receiving_air_yards', 'receiving_yards_after_catch', 'receiving_first_downs',
