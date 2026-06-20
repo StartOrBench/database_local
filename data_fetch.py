@@ -1,4 +1,33 @@
 import nflreadpy as nfl
+import os
+import requests
+import pandas as pd
+
+API_KEY = os.getenv("API_KEY")
+SDIO_LINKS = {
+    'AllPlayers': f'https://api.sportsdata.io/v3/nfl/scores/json/PlayersByAvailable?key={API_KEY}',
+    'AllTeams': f'https://api.sportsdata.io/v3/nfl/scores/json/AllTeams?key={API_KEY}',
+}
+headers = {
+    "Ocp-Apim-Subscription-Key": API_KEY
+}
+def write_team_player_info():
+    for desc, url in SDIO_LINKS.items():
+        r = requests.get(url, headers=headers, timeout=30)
+        print("status:", r.status_code)
+        r.raise_for_status()
+
+        data = r.json()  # SportsDataIO returns list[dict]
+
+        if not data:
+            print(f"No data returned for {desc}")
+            continue
+
+        df = pd.json_normalize(data)
+
+        out_file = f"csv/{desc}.csv"
+        df.to_csv(out_file, index=False)
+        print(f"Wrote {len(df)} rows to {out_file}")
 
 # Week + season level player data for 2010 - 2025
 def write_player_stats():
@@ -25,7 +54,9 @@ def write_team_info():
 # Most recent week's rosters
 def write_team_rosters():
     nfl.load_rosters().write_csv('csv/rosters.csv')
+
 def main():
+    write_team_player_info()
     write_player_stats()
     write_team_stats()
     write_player_ids()
