@@ -2,7 +2,7 @@ import requests
 import pandas as pd
 import os
 
-API_KEY = '6d8e052014ff477387a094f796d1c754'
+API_KEY = os.getenv("API_KEY")
 DESCRIPTION = "AllPlayers"
 URL = f"https://api.sportsdata.io/v3/nfl/scores/json/PlayersByAvailable?key={API_KEY}"
 
@@ -27,7 +27,6 @@ def main():
     df.to_csv(out_file, index=False)
 
     print(f"Wrote {len(df)} rows to {out_file}")
-    print(df.head())
 
 if __name__ == "__main__":
     main()
