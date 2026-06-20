@@ -2,7 +2,7 @@ import requests
 import pandas as pd
 import os
 
-API_KEY = os.getenv('API_KEY', '')
+API_KEY = '6d8e052014ff477387a094f796d1c754'
 DESCRIPTION = "AllPlayers"
 URL = f"https://api.sportsdata.io/v3/nfl/scores/json/PlayersByAvailable?key={API_KEY}"
 

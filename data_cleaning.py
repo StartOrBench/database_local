@@ -17,6 +17,91 @@ JSON_DIR = BASE_DIR / 'json'
 # IMPLEMENTATION
 # ------
 
+def clean_player_ids(df: pd.DataFrame) -> None:
+    try:
+        df = df[['mfl_id', 'sportradar_id', 'fantasypros_id', 'gsis_id', 'pff_id', 'sleeper_id', 'nfl_id', 'espn_id',
+                 'yahoo_id', 'cbs_id', 'pfr_id', 'cfbref_id', 'rotowire_id', 'rotoworld_id', 'stats_id', 'fantasy_data_id']]
+        int_cols = ['mfl_id', 'fantasypros_id', 'pff_id', 'sleeper_id', 'nfl_id', 'espn_id', 'yahoo_id',
+                    'cbs_id', 'rotowire_id', 'rotoworld_id', 'stats_id', 'fantasy_data_id']
+        df[int_cols] = df[int_cols].astype('Int64')
+
+    except Exception as e:
+        print(f'Error altering player ids dataframe: {e}. File unchanged and script continued. '
+              f'Check file playerids.csv pulled from data_fetch.py')
+        pass
+
+    try:
+        if df.to_csv(CSV_DIR / 'playerids.csv', index=False) is None:
+            print('Player ids successfully cleaned and saved.')
+    except Exception as e:
+        print(f'Error saving cleaned player ids data: {e}. File not written and script continued.')
+        pass
+
+def clean_teams(df_nflpy: pd.DataFrame, df_sdio: pd.DataFrame) -> None:
+    try:
+        df_sdio = (df_sdio[['Key','TeamID','City','Name','FullName','Conference','Division','ByeWeek',
+                  'HeadCoach','OffensiveCoordinator','DefensiveCoordinator','SpecialTeamsCoach',
+                  'OffensiveScheme','DefensiveScheme','PrimaryColor','SecondaryColor','TertiaryColor',
+                  'QuaternaryColor']]
+              .rename(columns={'Key':'team_key','TeamID':'team_id','City':'city','Name':'nickname',
+                               'FullName':'full_name', 'Conference':'conference','Division':'division',
+                               'ByeWeek':'bye_week', 'HeadCoach':'head_coach','OffensiveCoordinator':'off_coord',
+                               'DefensiveCoordinator':'def_coord','SpecialTeamsCoach':'st_coord',
+                               'OffensiveScheme':'off_scheme','DefensiveScheme':'def_scheme', 'PrimaryColor':'color1',
+                               'SecondaryColor':'color2', 'TertiaryColor':'color3','QuaternaryColor':'color4'})
+              .fillna({'head_coach': '', 'off_coord': '', 'def_coord': '', 'st_coord': '', 'color3': '', 'color4': ''}))
+        df_nflpy = df_nflpy[['team_abbr', 'team_logo_espn', 'team_wordmark']]
+        df = ((df_sdio.merge(df_nflpy, left_on='team_key', right_on='team_abbr')
+              .drop(['team_abbr', 'team_id'], axis=1))
+              .rename(columns={'team_logo_espn':'logo_url', 'team_workmark':'workmark_url'}))
+
+    except Exception as e:
+        print(f'Error altering nfl_teams dataframe: {e}. File unchanged and script continued.'
+              f'Check if AllTeams.csv has been recently pulled from SportsDataIO via fetch_and_save.py')
+        pass
+
+    try:
+        if df.to_csv(CSV_DIR / 'AllTeams.csv', index=False) is None:
+            print('NFL Teams successfully cleaned and saved.')
+    except Exception as e:
+        print(f'Error saving cleaned teams data: {e}. File not written and script continued.')
+        pass
+
+def clean_players(df_nflpy: pd.DataFrame, df_sdio: pd.DataFrame, df_ids: pd.DataFrame) -> None:
+    try:
+        df_sdio['BirthDate'] = (pd.to_datetime(df_sdio['BirthDate'])).dt.date
+        df_sdio['BirthDate'] = df_sdio['BirthDate'].fillna('1900-01-01')
+        df_sdio['Number'] = df_sdio['Number'].astype('Int64')
+        df_sdio['Experience'] = df_sdio['Experience'].astype('Int64')
+        df_sdio['FullName'] = df_sdio['FirstName'] + ' ' + df_sdio['LastName']
+        df_sdio = (df_sdio[['PlayerID', 'Team', 'Number', 'FirstName', 'LastName', 'FullName', 'FantasyPosition', 'PositionCategory',
+                  'Active', 'Status', 'Height', 'Weight', 'BirthDate', 'Experience']])\
+            .rename(columns={'PlayerID':'sportsdataio_id', 'Team':'team_key', 'Number':'number', 'FirstName':'first_name',
+                             'LastName':'last_name', 'FullName':'full_name', 'FantasyPosition':'position', 'PositionCategory':'pos_category',
+                             'Active':'active', 'Status':'status', 'Height':'height', 'Weight':'weight', 'BirthDate':'birthdate',
+                             'Experience':'experience'})
+
+        df_nflpy = df_nflpy[['gsis_id', 'headshot', 'college_name', 'draft_year', 'draft_round', 'draft_pick', 'draft_team']]
+        df_nflpy['college_name'] = df_nflpy['college_name'].str.split(';').str[0].str.strip()
+        int_cols = ['draft_year', 'draft_round', 'draft_pick']
+        df_nflpy[int_cols] = df_nflpy[int_cols].astype('Int64')
+
+        df = (df_sdio.merge(df_ids[['gsis_id', 'fantasy_data_id']], left_on='sportsdataio_id', right_on='fantasy_data_id')
+              .merge(df_nflpy, on='gsis_id')
+              .drop(['gsis_id', 'fantasy_data_id'], axis=1))
+
+    except Exception as e:
+        print(f'Error altering nfl_players dataframe: {e}. File unchanged and script continued. '
+              f'Check if AllPlayers.csv has been recently pulled from SportsDataIO via fetch_and_save.py')
+        pass
+
+    try:
+        if df.to_csv(CSV_DIR / 'AllPlayers.csv', index=False) is None:
+            print('NFL Players successfully cleaned and saved.')
+    except Exception as e:
+        print(f'Error saving cleaned players data: {e}. File not written and script continued.')
+        pass
+
 #Load files to be cleaned
 def load_files():
     return {
@@ -33,72 +118,6 @@ def load_files():
         'nfl_player_ids': pd.read_csv(CSV_DIR / 'nfl_player_ids.csv'),
         'nfl_season_stats': pd.read_csv(CSV_DIR / 'player_season_stats_15_24.csv'),
     }
-
-'''
-Clean teams data and replace CSV with cleaned version. Selects columns, renames to match DB, fills nulls.
-Values with null are replaced with an empty string to ease handling in frontend - some coaches and colors are null.
-
-Assumes fetch_and_save_py has recently pulled from SportsDataIO and saved to CSV.
-:param df: DataFrame containing raw teams data loaded from CSV
-'''
-def clean_teams(df: pd.DataFrame) -> None:
-    try:
-        df = (df[['Key','TeamID','City','Name','FullName','Conference','Division','ByeWeek',
-                  'HeadCoach','OffensiveCoordinator','DefensiveCoordinator','SpecialTeamsCoach',
-                  'OffensiveScheme','DefensiveScheme','PrimaryColor','SecondaryColor','TertiaryColor',
-                  'QuaternaryColor','WikipediaLogoUrl']]
-              .rename(columns={'Key':'team_key','TeamID':'team_id','City':'city','Name':'nickname',
-                               'FullName':'full_name', 'Conference':'conference','Division':'division',
-                               'ByeWeek':'bye_week', 'HeadCoach':'head_coach','OffensiveCoordinator':'off_coord',
-                               'DefensiveCoordinator':'def_coord','SpecialTeamsCoach':'st_coord',
-                               'OffensiveScheme':'off_scheme','DefensiveScheme':'def_scheme', 'PrimaryColor':'color1',
-                               'SecondaryColor':'color2', 'TertiaryColor':'color3','QuaternaryColor':'color4',
-                               'WikipediaLogoUrl':'logo_url'})
-              .fillna({'head_coach': '', 'off_coord': '', 'def_coord': '', 'st_coord': '', 'color3': '', 'color4': ''}))
-
-    except Exception as e:
-        print(f'Error altering nfl_teams dataframe: {e}. File unchanged and script continued.'
-              f'Check if AllTeams.csv has been recently pulled from SportsDataIO via fetch_and_save.py')
-        pass
-
-    try:
-        if df.to_csv(CSV_DIR / 'AllTeams.csv', index=False) is None:
-            print('NFL Teams successfully cleaned and saved.')
-    except Exception as e:
-        print(f'Error saving cleaned teams data: {e}. File not written and script continued.')
-        pass
-
-def clean_players(df: pd.DataFrame) -> None:
-    try:
-        df = df[(df['Active'] == True) &
-                (df['PositionCategory'] != 'DEF') &
-                (~df['FantasyPosition'].isin(['LS', 'OL']))]
-
-        df['BirthDate'] = (pd.to_datetime(df['BirthDate'])).dt.date
-        df['BirthDate'] = df['BirthDate'].fillna('1900-01-01')
-        df['Number'] = df['Number'].fillna(-1).astype(int)
-        df['Experience'] = df['Experience'].astype(int)
-        df['UsaTodayHeadshotNoBackgroundUrl'] = df['UsaTodayHeadshotNoBackgroundUrl'].fillna('missing')
-        df['FullName'] = df['FirstName'] + ' ' + df['LastName']
-        df = (df[['PlayerID', 'Team', 'Number', 'FirstName', 'LastName', 'FullName', 'FantasyPosition', 'PositionCategory',
-                  'Active', 'Status', 'Height', 'Weight', 'BirthDate', 'Experience', 'UsaTodayHeadshotNoBackgroundUrl']])\
-            .rename(columns={'PlayerID':'sportsdataio_id', 'Team':'team_key', 'Number':'number', 'FirstName':'first_name',
-                             'LastName':'last_name', 'FullName':'full_name', 'FantasyPosition':'position', 'PositionCategory':'pos_category',
-                             'Active':'active', 'Status':'status', 'Height':'height', 'Weight':'weight', 'BirthDate':'birthdate',
-                             'Experience':'experience', 'UsaTodayHeadshotNoBackgroundUrl':'headshot_url'})
-
-
-    except Exception as e:
-        print(f'Error altering nfl_players dataframe: {e}. File unchanged and script continued. '
-              f'Check if AllPlayers.csv has been recently pulled from SportsDataIO via fetch_and_save.py')
-        pass
-
-    try:
-        if df.to_csv(CSV_DIR / 'AllPlayers.csv', index=False) is None:
-            print('NFL Players successfully cleaned and saved.')
-    except Exception as e:
-        print(f'Error saving cleaned players data: {e}. File not written and script continued.')
-        pass
 
 def clean_sleeper_user_league(df: pd.DataFrame) -> None:
     try:
@@ -207,34 +226,16 @@ def clean_nfl_season_stats(df: pd.DataFrame) -> None:
         print(f'Error saving cleaned player season stats data: {e}. File not written and script continued.')
         pass
 
-def clean_player_ids(df: pd.DataFrame) -> None:
-    try:
-        int_cols = ['sleeper_id', 'yahoo_id', 'espn_id', 'nfl_id', 'fantasy_data_id',
-                    'rotowire_id', 'pff_id']
-        df[int_cols] = df[int_cols].fillna(-1).astype(int)
-        df = df.drop(columns=['name'])
-
-    except Exception as e:
-        print(f'Error altering player ids dataframe: {e}. File unchanged and script continued. '
-              f'Check file nfl_player_ids.')
-        pass
-
-    try:
-        if df.to_csv(CSV_DIR / 'nfl_player_ids.csv', index=False) is None:
-            print('Player ids successfully cleaned and saved.')
-    except Exception as e:
-        print(f'Error saving cleaned player ids data: {e}. File not written and script continued.')
-        pass
 
 def main():
-    dataframes = load_files()
-    clean_teams(dataframes['nfl_teams'])
-    clean_players(dataframes['nfl_players'])
-    clean_sleeper_user_league(dataframes['sleeper_user_leagues'])
-    clean_sleeper_league(dataframes['sleeper_league_data'], dataframes['sleeper_league_team_info'])
-    clean_nfl_weekly_stats(dataframes['nfl_weekly_stats'])
-    clean_nfl_season_stats(dataframes['nfl_season_stats'])
-    clean_player_ids(dataframes['nfl_player_ids'])
+    #dataframes = load_files()
+    clean_player_ids(pd.read_csv(CSV_DIR / 'playerids.csv'))
+    clean_teams(pd.read_csv(CSV_DIR / 'team_info.csv'), pd.read_csv(CSV_DIR / 'AllTeams.csv'))
+    clean_players(pd.read_csv(CSV_DIR / 'player_info.csv'), pd.read_csv(CSV_DIR / 'AllPlayers.csv'), pd.read_csv(CSV_DIR / 'playerids.csv'))
+    # clean_sleeper_user_league(dataframes['sleeper_user_leagues'])
+    # clean_sleeper_league(dataframes['sleeper_league_data'], dataframes['sleeper_league_team_info'])
+    # clean_nfl_weekly_stats(dataframes['nfl_weekly_stats'])
+    # clean_nfl_season_stats(dataframes['nfl_season_stats'])
 
 if __name__ == '__main__':
     main()
