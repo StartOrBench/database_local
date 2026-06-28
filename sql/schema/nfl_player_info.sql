@@ -24,5 +24,5 @@ create table if not exists nfl_player_info(
     constraint fk_player_id
         foreign key(player_id) references nfl_player_id_link(player_id),
     constraint fk_teamkey
-        foreign key(team_key) references nfl_teams(team_key)
+        foreign key(team_key) references nfl_team_info(team_key)
 );

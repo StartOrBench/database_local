@@ -23,7 +23,7 @@ DB_PASSWORD = os.getenv('PGPASSWORD')
 TARGET_DB = os.getenv('PGDATABASE')
 
 # Where your SQL lives (example folders)
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 SQL_DIR = BASE_DIR / "sql"
 
 # Define EXACT execution order manually.
