@@ -21,6 +21,8 @@ TABLES = [
     'nfl_defenses',
     'nfl_player_id_link',
     'nfl_team_info',
+    'nfl_team_weekly_stats',
+    'nfl_team_seasonal_stats',
     'user_roles',
     'users',
     'roles',
