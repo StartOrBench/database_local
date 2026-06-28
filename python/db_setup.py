@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
+from dotenv import load_dotenv
 
 import os
 import sys
@@ -14,13 +15,12 @@ from psycopg import sql
 # CONFIG (edit these)
 # ----------------------------
 
-DB_HOST = os.getenv("PGHOST", "localhost")
-DB_PORT = int(os.getenv("PGPORT", "5432"))
-DB_USER = os.getenv("PGUSER", "postgres")
-DB_PASSWORD = os.getenv("PGPASSWORD", "postgres")
-
-# Target database to create/use
-TARGET_DB = os.getenv("PGDATABASE", "startorbench")
+load_dotenv()
+DB_HOST = os.getenv('PGHOST')
+DB_PORT = int(os.getenv('PGPORT'))
+DB_USER = os.getenv('PGUSER')
+DB_PASSWORD = os.getenv('PGPASSWORD')
+TARGET_DB = os.getenv('PGDATABASE')
 
 # Where your SQL lives (example folders)
 BASE_DIR = Path(__file__).resolve().parent

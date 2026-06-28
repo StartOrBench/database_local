@@ -1,12 +1,14 @@
 import os
+from dotenv import load_dotenv
 import psycopg
 from psycopg import sql
 
-DB_HOST = os.getenv('PGHOST', 'localhost')
-DB_PORT = int(os.getenv('PGPORT', '5432'))
-DB_USER = os.getenv('PGUSER', 'postgres')
-DB_PASSWORD = os.getenv('PGPASSWORD', 'postgres')
-TARGET_DB = os.getenv('PGDATABASE', 'startorbench')
+load_dotenv()
+DB_HOST = os.getenv('PGHOST')
+DB_PORT = int(os.getenv('PGPORT'))
+DB_USER = os.getenv('PGUSER')
+DB_PASSWORD = os.getenv('PGPASSWORD')
+TARGET_DB = os.getenv('PGDATABASE')
 
 TABLES = [
     'fantasy_rosters',
