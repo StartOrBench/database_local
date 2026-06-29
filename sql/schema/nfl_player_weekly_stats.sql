@@ -66,7 +66,7 @@ create table if not exists nfl_player_weekly_stats
     fumble_recovery_yards_own int,
     fumble_recovery_opp int,
     fumble_recovery_yards_opp int,
-    fubmle_recovery_tds int,
+    fumble_recovery_tds int,
     penalties int,
     penalty_yards int,
     punt_returns int,
@@ -105,7 +105,5 @@ create table if not exists nfl_player_weekly_stats
     fantasy_points numeric,
     fantasy_points_ppr numeric,
     foreign key (player_id) references nfl_player_info (player_id),
-    primary key (player_id, season, week),
-    foreign key (team) references nfl_team_info (team_key),
-    foreign key (opponent_team) references nfl_team_info (team_key)
+    primary key (player_id, season, week)
 )

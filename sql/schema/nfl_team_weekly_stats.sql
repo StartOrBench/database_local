@@ -97,6 +97,5 @@ create table if not exists nfl_team_weekly_stats (
     pat_blocked int,
     pat_pct numeric,
     primary key (team_id, season, week),
-    foreign key (team_id) references nfl_team_info (team_id),
-    foreign key (opponent_team) references nfl_team_info (team_key)
+    foreign key (team_id) references nfl_team_info (team_id)
 )

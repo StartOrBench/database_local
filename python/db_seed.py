@@ -3,22 +3,22 @@ import pandas as pd
 import os
 import psycopg
 from psycopg import sql
+from dotenv import load_dotenv
 
 #Assumes DB exists locally!
 
 # ------
 # CONFIG
 # ------
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 CSV_DIR = BASE_DIR / 'csv'
 
-DB_HOST = os.getenv('PGHOST', 'localhost')
-DB_PORT = int(os.getenv('PGPORT', '5432'))
-DB_USER = os.getenv('PGUSER', 'postgres')
-DB_PASSWORD = os.getenv('PGPASSWORD', '')
-
-# Target database to create/use
-TARGET_DB = os.getenv('PGDATABASE', 'startorbench')
+load_dotenv()
+DB_HOST = os.getenv('PGHOST')
+DB_PORT = int(os.getenv('PGPORT'))
+DB_USER = os.getenv('PGUSER')
+DB_PASSWORD = os.getenv('PGPASSWORD')
+TARGET_DB = os.getenv('PGDATABASE')
 
 # ------
 # IMPLEMENTATION
@@ -36,22 +36,22 @@ def connect(dbname: str) -> psycopg.Connection:
         print(f'Error connecting to database {dbname}: {e}')
         raise
 
-#for testing purposes
-def clear_tables(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
-    tables = ['fantasy_rosters', 'nfl_player_season_stats', 'nfl_player_weekly_stats',
-              'nfl_defenses', 'fantasy_team_info', 'fantasy_leagues', 'users',
-              'nfl_players', 'nfl_teams', 'nfl_player_id_link', 'roles', 'user_roles',
-              'nfl_player_projected_stats']
-    for table in tables:
-        try:
-            query = sql.SQL('delete from {}').format(sql.Identifier(table))
-            cur.execute(query)
-            conn.commit()
-            print(f'Cleared table {table}')
-        except Exception as e:
-            print(f'Error clearing table {table}: {e}')
-            conn.rollback()
-            raise e
+# #for testing purposes
+# def clear_tables(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
+#     tables = ['fantasy_rosters', 'nfl_player_season_stats', 'nfl_player_weekly_stats',
+#               'nfl_defenses', 'fantasy_team_info', 'fantasy_leagues', 'users',
+#               'nfl_players', 'nfl_teams', 'nfl_player_id_link', 'roles', 'user_roles',
+#               'nfl_player_projected_stats']
+#     for table in tables:
+#         try:
+#             query = sql.SQL('delete from {}').format(sql.Identifier(table))
+#             cur.execute(query)
+#             conn.commit()
+#             print(f'Cleared table {table}')
+#         except Exception as e:
+#             print(f'Error clearing table {table}: {e}')
+#             conn.rollback()
+#             raise e
 
 def seed_db(cur: psycopg.Connection.cursor, conn: psycopg.Connection) -> None:
     seed_nflteams(cur, conn)
@@ -65,17 +65,17 @@ def seed_db(cur: psycopg.Connection.cursor, conn: psycopg.Connection) -> None:
 def seed_nflteams(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
     try:
         # Check if nfl_teams table exists
-        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='nfl_teams')")
+        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='nfl_team_info')")
         if not cur.fetchone()[0]:
-            raise Exception('nfl_teams table does not exist. Run schema files first.')
+            raise Exception('nfl_team_info table does not exist. Run schema files first.')
 
         # Seed nfl_teams
         query = '''
-            COPY nfl_teams (
-                team_key, team_id, city, nickname, full_name, conference, division,
-                bye_week, head_coach, off_coord, def_coord, st_coord,
-                off_scheme, def_scheme, color1, color2, color3, color4,
-                logo_url
+            COPY nfl_team_info (
+                team_key,city,nickname,full_name,conference,
+                division,bye_week,head_coach,off_coord,def_coord,
+                st_coord,off_scheme,def_scheme,color1,color2,color3,
+                color4,logo_url,wordmark_url
             )
             FROM STDIN WITH CSV HEADER
             '''
@@ -83,10 +83,10 @@ def seed_nflteams(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
             with cur.copy(query) as copy:
                 copy.write(f.read())
 
-        query = 'SELECT COUNT(*) FROM nfl_teams'
+        query = 'SELECT COUNT(*) FROM nfl_team_info'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded nfl_teams with {count} records')
+        print(f'Seeded nfl_team_info with {count} records')
 
         df = pd.read_csv(CSV_DIR / 'AllTeams.csv')
         df = df['team_key'].rename('team_abbr')
@@ -114,13 +114,14 @@ def seed_playerids(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
 
         query = '''
         COPY nfl_player_id_link (
-            nfl_py_id, sleeper_id, sportradar_id, yahoo_id, espn_id, mfl_id, nfl_id,
-            fantasy_data_id, pfr_id, rotowire_id, pff_id
+            mfl_id,sportradar_id,fantasypros_id,gsis_id,pff_id,sleeper_id,
+            nfl_id,espn_id,yahoo_id,cbs_id,pfr_id,cfbref_id,rotowire_id,rotoworld_id,
+            stats_id,fantasy_data_id
             )
             FROM STDIN WITH CSV HEADER
         '''
 
-        with open(CSV_DIR / 'nfl_player_ids.csv') as f:
+        with open(CSV_DIR / 'playerids.csv') as f:
             with cur.copy(query) as copy:
                 copy.write(f.read())
 
@@ -139,9 +140,9 @@ def seed_playerids(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
 def seed_nflplayers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
     try:
         # Check if nfl_players table exists
-        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='nfl_players')")
+        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='nfl_player_info')")
         if not cur.fetchone()[0]:
-            raise Exception('nfl_players table does not exist. Run schema files first.')
+            raise Exception('nfl_player_info table does not exist. Run schema files first.')
 
         query = 'select player_id, fantasy_data_id from nfl_player_id_link'
         cur.execute(query)
@@ -149,19 +150,22 @@ def seed_nflplayers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         ids = pd.DataFrame(ids, columns=['player_id', 'fantasy_data_id'])
         ids = ids.set_index('fantasy_data_id')
 
-        player_info = pd.read_csv(CSV_DIR / 'AllPlayers.csv')
+        player_info = pd.read_csv(CSV_DIR / 'AllPlayers.csv', dtype={
+            'number': 'Int64', 'weight': 'Int64', 'experience': 'Int64',
+            'draft_year': 'Int64', 'draft_round': 'Int64', 'draft_pick': 'Int64',
+        })
         player_info = player_info.set_index('sportsdataio_id')
 
         players_info = pd.merge(player_info, ids, right_index=True, left_index=True)
-        players_info = players_info[['player_id', 'team_key', 'number', 'first_name', 'last_name', 'full_name',
-                                     'position', 'pos_category', 'active', 'status', 'height', 'weight',
-                                     'birthdate', 'experience', 'headshot_url']]
+        players_info = players_info[['player_id', 'team_key', 'number','first_name','last_name','full_name','position','pos_category',
+                                     'active','status','height','weight','birthdate','experience','headshot','college_name','draft_year',
+                                     'draft_round','draft_pick','draft_team']]
 
         query = '''
-                copy nfl_players (
-                player_id, team_key, number, first_name, last_name, full_name,
-                position, pos_category, active, status, height, weight,
-                birthdate, experience, headshot_url
+                copy nfl_player_info (
+                player_id,team_key,number,first_name,last_name,full_name,position,pos_category,active,
+                status,height,weight,birthdate,experience,headshot_url,college,draft_yr,draft_rd,
+                draft_pick,draft_team
                 )
                 FROM STDIN WITH CSV HEADER
                 '''
@@ -169,15 +173,15 @@ def seed_nflplayers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         with cur.copy(query) as copy:
             copy.write(players_info.to_csv(index=False))
 
-        query = 'SELECT COUNT(*) FROM nfl_players'
+        query = 'SELECT COUNT(*) FROM nfl_player_info'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded nfl_players with {count} records')
+        print(f'Seeded nfl_player_info with {count} records')
 
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding nfl_players: {e}')
+        print(f'Error seeding nfl_player_info: {e}')
         conn.rollback()
         raise e
 
@@ -301,7 +305,7 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
 
             query = """
                 SELECT l.player_id, l.sleeper_id FROM nfl_player_id_link l
-                INNER JOIN nfl_players p ON l.player_id = p.player_id
+                INNER JOIN nfl_player_info p ON l.player_id = p.player_id
                 WHERE l.sleeper_id = ANY(%s)
             """
             cur.execute(query, (player_ids_list,))
@@ -359,35 +363,38 @@ def seed_player_stats(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         if not cur.fetchone()[0]:
             raise Exception('nfl_player_season_stats table does not exist. Run schema files first.')
 
-        query = 'select player_id, nfl_py_id from nfl_player_id_link'
+        query = 'select player_id, gsis_id from nfl_player_id_link'
         cur.execute(query)
-        ids = cur.fetchall()
-        ids = pd.DataFrame(ids, columns=['player_id', 'nfl_py_id'])
+        ids = pd.DataFrame(cur.fetchall(), columns=['player_id', 'gsis_id'])
 
-        weekly_stats = pd.read_csv(CSV_DIR / 'player_weekly_stats_21_24.csv')
-        season_stats = pd.read_csv(CSV_DIR / 'player_season_stats_15_24.csv')
+        weekly_stats = pd.read_csv(CSV_DIR / 'player_weekly_stats.csv').rename(columns={'player_id': 'gsis_id'})
+        season_stats = pd.read_csv(CSV_DIR / 'player_seasonal_stats.csv').rename(columns={'player_id': 'gsis_id'})
 
-        weekly_stats = pd.merge(ids, weekly_stats, left_on='nfl_py_id', right_on='nfl_py_id').drop('nfl_py_id', axis=1)
-        season_stats = pd.merge(ids, season_stats, left_on='nfl_py_id', right_on='player_id').drop('player_id_y', axis=1)
-        season_stats = season_stats.rename(columns={'player_id_x':'player_id'})
+        weekly_stats = ids.merge(weekly_stats, on='gsis_id').drop(columns='gsis_id')
+        season_stats = ids.merge(season_stats, on='gsis_id').drop(columns='gsis_id')
 
-        query = 'select player_id from nfl_players'
+        query = 'select player_id from nfl_player_info'
         cur.execute(query)
-        ids = cur.fetchall()
-        ids = pd.DataFrame(ids, columns=['player_id'])
+        player_ids = pd.DataFrame(cur.fetchall(), columns=['player_id'])
 
-        weekly_stats = pd.merge(ids, weekly_stats, on='player_id')
-        season_stats = pd.merge(ids, season_stats, on='player_id').drop('nfl_py_id', axis=1)
+        weekly_stats = player_ids.merge(weekly_stats, on='player_id')
+        season_stats = player_ids.merge(season_stats, on='player_id')
 
         weekly_query = '''
         COPY nfl_player_weekly_stats (
-            player_id,team,season,week,season_type,opponent,completions,attempts,passing_yards,passing_tds,
-            interceptions,sacks,sack_yards,sack_fumbles,sack_fumbles_lost,passing_air_yards,passing_yards_after_catch,
-            passing_first_downs,passing_epa,passing_2pt_conversions,pacr,dakota,carries,rushing_yards,rushing_tds,
-            rushing_fumbles,rushing_fumbles_lost,rushing_first_downs,rushing_epa,rushing_2pt_conversions,receptions,
-            targets,receiving_yards,receiving_tds,receiving_fumbles,receiving_fumbles_lost,receiving_air_yards,
-            receiving_yards_after_catch,receiving_first_downs,receiving_epa,receiving_2pt_conversions,racr,
-            target_share,air_yards_share,wopr,special_teams_tds,fantasy_points,fantasy_points_ppr
+            player_id,season,week,season_type,team,opponent_team,completions,attempts,passing_yards,passing_tds,passing_interceptions,
+            sacks_suffered,sack_yards_lost,sack_fumbles,sack_fumbles_lost,passing_air_yards,passing_yards_after_catch,passing_first_downs,
+            passing_epa,passing_cpoe,passing_2pt_conversions,pacr,carries,rushing_yards,rushing_tds,rushing_fumbles,rushing_fumbles_lost,
+            rushing_first_downs,rushing_epa,rushing_2pt_conversions,receptions,targets,receiving_yards,receiving_tds,receiving_fumbles,
+            receiving_fumbles_lost,receiving_air_yards,receiving_yards_after_catch,receiving_first_downs,receiving_epa,receiving_2pt_conversions,
+            racr,target_share,air_yards_share,wopr,special_teams_tds,def_tackles_solo,def_tackles_with_assist,def_tackle_assists,
+            def_tackles_for_loss,def_tackles_for_loss_yards,def_fumbles_forced,def_sacks,def_sack_yards,def_qb_hits,def_interceptions,
+            def_interception_yards,def_pass_defended,def_tds,def_fumbles,def_safeties,misc_yards,fumble_recovery_own,fumble_recovery_yards_own,
+            fumble_recovery_opp,fumble_recovery_yards_opp,fumble_recovery_tds,penalties,penalty_yards,punt_returns,punt_return_yards,
+            kickoff_returns,kickoff_return_yards,fg_made,fg_att,fg_missed,fg_blocked,fg_long,fg_pct,fg_made_0_19,fg_made_20_29,
+            fg_made_30_39,fg_made_40_49,fg_made_50_59,fg_made_60_,fg_missed_0_19,fg_missed_20_29,fg_missed_30_39,fg_missed_40_49,
+            fg_missed_50_59,fg_missed_60_,fg_made_list,fg_missed_list,fg_blocked_list,fg_made_distance,fg_missed_distance,
+            fg_blocked_distance,pat_made,pat_att,pat_missed,pat_blocked,pat_pct,fantasy_points,fantasy_points_ppr
             )
             from stdin with csv header
         '''
@@ -397,14 +404,19 @@ def seed_player_stats(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
 
         season_query = '''
         COPY nfl_player_season_stats (
-            player_id,season,games,completions,attempts,passing_yards,passing_tds,interceptions,sacks,sack_yards,sack_fumbles,
-            sack_fumbles_lost,passing_air_yards,passing_yards_after_catch,passing_first_downs,passing_epa,
-            passing_2pt_conversions,pacr,dakota,carries,rushing_yards,rushing_tds,rushing_fumbles,rushing_fumbles_lost,
-            rushing_first_downs,rushing_epa,rushing_2pt_conversions,receptions,targets,receiving_yards,receiving_tds,
-            receiving_fumbles,receiving_fumbles_lost,receiving_air_yards,receiving_yards_after_catch,receiving_first_downs,
-            receiving_epa,receiving_2pt_conversions,racr,wopr,special_teams_tds,fantasy_points,fantasy_points_ppr,
-            target_share,air_yards_share,yac_share,receiving_yards_share,receiving_tds_share,receiving_first_down_share,
-            dom,fantasy_ppr_share
+            player_id,season,season_type,team,games,completions,attempts,passing_yards,passing_tds,passing_interceptions,sacks_suffered,
+            sack_yards_lost,sack_fumbles,sack_fumbles_lost,passing_air_yards,passing_yards_after_catch,passing_first_downs,passing_epa,
+            passing_cpoe,passing_2pt_conversions,pacr,carries,rushing_yards,rushing_tds,rushing_fumbles,rushing_fumbles_lost,rushing_first_downs,
+            rushing_epa,rushing_2pt_conversions,receptions,targets,receiving_yards,receiving_tds,receiving_fumbles,receiving_fumbles_lost,
+            receiving_air_yards,receiving_yards_after_catch,receiving_first_downs,receiving_epa,receiving_2pt_conversions,racr,target_share,
+            air_yards_share,wopr,special_teams_tds,def_tackles_solo,def_tackles_with_assist,def_tackle_assists,def_tackles_for_loss,
+            def_tackles_for_loss_yards,def_fumbles_forced,def_sacks,def_sack_yards,def_qb_hits,def_interceptions,def_interception_yards,
+            def_pass_defended,def_tds,def_fumbles,def_safeties,misc_yards,fumble_recovery_own,fumble_recovery_yards_own,fumble_recovery_opp,
+            fumble_recovery_yards_opp,fumble_recovery_tds,penalties,penalty_yards,punt_returns,punt_return_yards,kickoff_returns,
+            kickoff_return_yards,fg_made,fg_att,fg_missed,fg_blocked,fg_long,fg_pct,fg_made_0_19,fg_made_20_29,fg_made_30_39,fg_made_40_49,
+            fg_made_50_59,fg_made_60_,fg_missed_0_19,fg_missed_20_29,fg_missed_30_39,fg_missed_40_49,fg_missed_50_59,fg_missed_60_,fg_made_list,
+            fg_missed_list,fg_blocked_list,fg_made_distance,fg_missed_distance,fg_blocked_distance,pat_made,pat_att,pat_missed,pat_blocked,
+            pat_pct,fantasy_points,fantasy_points_ppr
             )
             from stdin with csv header
         '''
@@ -477,7 +489,7 @@ def seed_projections(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
 def main():
     conn = connect(TARGET_DB)
     cur = conn.cursor()
-    clear_tables(cur, conn)
+    #clear_tables(cur, conn)
     seed_db(cur, conn)
     cur.close()
     conn.close()
