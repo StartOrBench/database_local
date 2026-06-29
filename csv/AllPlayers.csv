@@ -2379,7 +2379,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 24934,NYJ,0,Braelon,Allen,Braelon Allen,RB,OFF,True,Active,"6'1""",235,2004-01-20,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pdaa8u0x2qepyklabdr3",Wisconsin,2024,4,134,NYJ
 24935,NE,93,Leonard,Taylor III,Leonard Taylor III,DL,DEF,True,Active,"6'3""",305,2002-05-29,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qfnjnvom3evftnkgwcqg",Miami,,,,
 24939,PHI,34,Carson,Steele,Carson Steele,RB,OFF,True,Active,"6'0""",228,2002-10-21,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fafuydt7skhufescqhxv",UCLA,,,,
-24940,DET,6,Terrion,Arnold,Terrion Arnold,DB,DEF,True,Active,"6'0""",195,2003-03-22,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/h3rbtalyoblh2szat9qc",Alabama,2024,1,24,DET
+24940,,,Terrion,Arnold,Terrion Arnold,DB,DEF,False,Inactive,"6'0""",195,2003-03-22,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/h3rbtalyoblh2szat9qc",Alabama,2024,1,24,DET
 24941,BUF,24,Cole,Bishop,Cole Bishop,DB,DEF,True,Active,"6'2""",206,2002-10-24,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xvpwenwn8smwotkdso3a",Utah,2024,2,60,BUF
 24942,CHI,94,Austin,Booker,Austin Booker,DL,DEF,True,Active,"6'6""",245,2002-12-14,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gxs1vf40thpixmxwdvmc",Kansas,2024,5,144,CHI
 24943,LV,89,Brock,Bowers,Brock Bowers,TE,OFF,True,Active,"6'4""",235,2002-12-13,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/uzp2ffi0lomamxofsrhy",Georgia,2024,1,13,LV

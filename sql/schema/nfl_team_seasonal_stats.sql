@@ -58,7 +58,7 @@ create table if not exists nfl_team_seasonal_stats (
     fumble_recovery_yards_own int,
     fumble_recovery_opp int,
     fumble_recovery_yards_opp int,
-    fubmle_recovery_tds int,
+    fumble_recovery_tds int,
     penalties int,
     penalty_yards int,
     timeouts int,

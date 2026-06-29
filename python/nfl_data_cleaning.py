@@ -27,9 +27,9 @@ def clean_player_ids(df: pd.DataFrame) -> None:
         df = df[~(df['fantasy_data_id'].duplicated(keep='first') & df['fantasy_data_id'].notna())]
 
     except Exception as e:
-        print(f'Error altering player ids dataframe: {e}. File unchanged and script continued. '
+        print(f'Error altering player ids dataframe: {e}. File not written and script continued. '
               f'Check file playerids.csv pulled from data_fetch.py')
-        pass
+        return
 
     try:
         if df.to_csv(CSV_DIR / 'playerids.csv', index=False) is None:
@@ -195,8 +195,8 @@ def clean_nfl_team_weekly_stats(df: pd.DataFrame):
                  'carries', 'rushing_yards', 'rushing_tds', 'rushing_fumbles', 'rushing_fumbles_lost', 'rushing_first_downs',
                  'rushing_2pt_conversions', 'receptions', 'targets', 'receiving_yards', 'receiving_tds',
                  'receiving_fumbles', 'receiving_fumbles_lost', 'receiving_air_yards', 'receiving_yards_after_catch',
-                 'receiving_first_downs', 'receiving_2pt_conversions', 'special_teams_tds', 'def_sack_yards', 'timeouts']
-        df[int_cols] = df[int_cols].astype(int)
+                 'receiving_first_downs', 'receiving_2pt_conversions', 'special_teams_tds', 'def_sack_yards', 'timeouts', 'fg_long']
+        df[int_cols] = df[int_cols].fillna(0).astype(int)
 
         float_cols = ['passing_epa', 'passing_cpoe', 'rushing_epa', 'receiving_epa','def_sacks','fg_pct', 'pat_pct']
         df[float_cols] = df[float_cols].astype(float).round(2)
@@ -215,7 +215,7 @@ def clean_nfl_team_weekly_stats(df: pd.DataFrame):
 
 def clean_nfl_team_seasonal_stats(df: pd.DataFrame):
     try:
-        df = df.drop(columns=['gwfg_made', 'gwfg_att', 'gwfg_missed', 'gwfg_blocked'])
+        df = df.drop(columns=['gwfg_made', 'gwfg_att', 'gwfg_missed', 'gwfg_blocked', 'gwfg_distance_list'])
         int_cols = ['season', 'completions', 'attempts', 'passing_yards', 'passing_tds', 'passing_interceptions',
                  'sacks_suffered', 'sack_yards_lost', 'sack_fumbles', 'sack_fumbles_lost', 'passing_air_yards',
                  'passing_yards_after_catch', 'passing_first_downs', 'passing_2pt_conversions',
@@ -223,7 +223,7 @@ def clean_nfl_team_seasonal_stats(df: pd.DataFrame):
                  'rushing_2pt_conversions', 'receptions', 'targets', 'receiving_yards', 'receiving_tds',
                  'receiving_fumbles', 'receiving_fumbles_lost', 'receiving_air_yards', 'receiving_yards_after_catch',
                  'receiving_first_downs', 'receiving_2pt_conversions', 'special_teams_tds', 'def_sack_yards', 'timeouts']
-        df[int_cols] = df[int_cols].astype(int)
+        df[int_cols] = df[int_cols].fillna(0).astype(int)
 
         float_cols = ['passing_epa', 'passing_cpoe', 'rushing_epa', 'receiving_epa','def_sacks', 'fg_pct', 'pat_pct']
         df[float_cols] = df[float_cols].astype(float).round(2)
