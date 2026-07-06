@@ -6,6 +6,6 @@ create table if not exists nfl_player_projected_stats
     actual_points numeric,
     proj_points numeric,
 
-    foreign key (player_id) references nfl_players(player_id),
+    foreign key (player_id) references nfl_player_info(player_id),
     primary key (player_id, season, week)
 )

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 from __future__ import annotations
+from dotenv import load_dotenv
 
 import os
 import sys
@@ -14,16 +15,15 @@ from psycopg import sql
 # CONFIG (edit these)
 # ----------------------------
 
-DB_HOST = os.getenv("PGHOST", "localhost")
-DB_PORT = int(os.getenv("PGPORT", "5432"))
-DB_USER = os.getenv("PGUSER", "postgres")
-DB_PASSWORD = os.getenv("PGPASSWORD", "postgres")
-
-# Target database to create/use
-TARGET_DB = os.getenv("PGDATABASE", "startorbench")
+load_dotenv()
+DB_HOST = os.getenv('PGHOST')
+DB_PORT = int(os.getenv('PGPORT'))
+DB_USER = os.getenv('PGUSER')
+DB_PASSWORD = os.getenv('PGPASSWORD')
+TARGET_DB = os.getenv('PGDATABASE')
 
 # Where your SQL lives (example folders)
-BASE_DIR = Path(__file__).resolve().parent
+BASE_DIR = Path(__file__).resolve().parent.parent
 SQL_DIR = BASE_DIR / "sql"
 
 # Define EXACT execution order manually.
@@ -35,15 +35,16 @@ RUN_ORDER: Sequence[Path] = [
     Path("schema/users.sql"),
     Path("schema/roles.sql"),
     Path("schema/user_roles.sql"),
-    Path("schema/nfl_teams.sql"),
-    Path("schema/nfl_players.sql"),  
+    Path("schema/nfl_team_info.sql"),
+    Path("schema/nfl_player_info.sql"),
     Path("schema/nfl_defenses.sql"),
     Path("schema/fantasy_team_info.sql"),
     Path("schema/fantasy_rosters.sql"),
     Path("schema/nfl_player_weekly_stats.sql"),
     Path("schema/nfl_player_season_stats.sql"),
     Path("schema/nfl_player_projected_stats.sql"),
-  
+    Path("schema/nfl_team_weekly_stats.sql"),
+    Path("schema/nfl_team_seasonal_stats.sql"),
 ]
 
 

@@ -1,12 +1,14 @@
 import os
+from dotenv import load_dotenv
 import psycopg
 from psycopg import sql
 
-DB_HOST = os.getenv('PGHOST', 'localhost')
-DB_PORT = int(os.getenv('PGPORT', '5432'))
-DB_USER = os.getenv('PGUSER', 'postgres')
-DB_PASSWORD = os.getenv('PGPASSWORD', 'postgres')
-TARGET_DB = os.getenv('PGDATABASE', 'startorbench')
+load_dotenv()
+DB_HOST = os.getenv('PGHOST')
+DB_PORT = int(os.getenv('PGPORT'))
+DB_USER = os.getenv('PGUSER')
+DB_PASSWORD = os.getenv('PGPASSWORD')
+TARGET_DB = os.getenv('PGDATABASE')
 
 TABLES = [
     'fantasy_rosters',
@@ -15,10 +17,12 @@ TABLES = [
     'nfl_player_season_stats',
     'nfl_player_weekly_stats',
     'nfl_player_projected_stats',
-    'nfl_players',
+    'nfl_player_info',
     'nfl_defenses',
     'nfl_player_id_link',
-    'nfl_teams',
+    'nfl_team_info',
+    'nfl_team_weekly_stats',
+    'nfl_team_seasonal_stats',
     'user_roles',
     'users',
     'roles',

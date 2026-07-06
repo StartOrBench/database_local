@@ -56,7 +56,7 @@ def get_user_leagues(username, season):
 
             # Writes to file what Sleeper returns when getting the leagues they were affiliated with that year. Include
             # information that could be useful like league name, draft id, league scoring settings, etc.
-            with open('json/user_leagues_response.json', 'w') as write_file:
+            with open('../json/user_leagues_response.json', 'w') as write_file:
                 json.dump(user_leagues_json, write_file)
 
             leagues = [
