@@ -198,7 +198,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 16491,,,Richard,Rodgers,Richard Rodgers,TE,OFF,False,Inactive,"6'4""",257,1992-01-22,10,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/l9zei9dkcmbml3q1nshk",California,2014,3,98,GB
 16492,,,Joe,Thomas,Joe Thomas,LB,DEF,False,Inactive,"6'1""",227,1991-05-06,10,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/ojdlnhgj7zlucpucacrq",South Carolina State,,,,
 16496,,,Anthony,Barr,Anthony Barr,LB,DEF,False,Inactive,"6'5""",257,1992-03-18,12,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/qmdqkyi8gt67bvqtafxi",UCLA,2014,1,9,MIN
-16497,DET,5,Teddy,Bridgewater,Teddy Bridgewater,QB,OFF,True,Active,"6'2""",212,1992-11-10,14,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wggyfg1dgyiwcgxafoen",Louisville,2014,1,32,MIN
+16497,DET,5,Teddy,Bridgewater,Teddy Bridgewater,QB,OFF,True,Active,"6'2""",217,1992-11-10,14,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wggyfg1dgyiwcgxafoen",Louisville,2014,1,32,MIN
 16510,,,Jerick,McKinnon,Jerick McKinnon,RB,OFF,False,Inactive,"5'9""",209,1992-05-03,13,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/yezxe2j778cndbhkxwez",Georgia Southern,2014,3,96,MIN
 16568,,,Brandin,Cooks,Brandin Cooks,WR,OFF,False,Inactive,"5'10""",189,1993-09-25,15,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/krz3gv9jjs92arlctvqf",Oregon State,2014,1,20,NO
 16593,,,Cameron,Brate,Cameron Brate,TE,OFF,False,Inactive,"6'5""",245,1991-07-03,10,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/jhioqec65qy4z7s6w9a6",Harvard,,,,
@@ -599,7 +599,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 19066,,,Jayon,Brown,Jayon Brown,LB,DEF,False,Inactive,"6'0""",226,1995-02-26,10,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/dwpeyjcsc4gclpbl1abb",UCLA,2017,5,155,TEN
 19067,,,Jeremy,Sprinkle,Jeremy Sprinkle,TE,OFF,False,Inactive,"6'5""",252,1994-08-10,8,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/cncqiyqmj7ohm5k70bog",Arkansas,2017,5,154,WAS
 19069,,,Rudy,Ford,Rudy Ford,DB,DEF,False,Inactive,"6'0""",200,1994-11-01,11,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/lcxikptlx1eo7hom7hcu",Auburn,2017,6,208,ARI
-19070,DET,36,Chuck,Clark,Chuck Clark,DB,DEF,True,Active,"6'0""",205,1995-04-19,12,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/yv3fcxrrkt1c0tavgpq7",Virginia Tech,2017,6,186,BAL
+19070,DET,36,Chuck,Clark,Chuck Clark,DB,DEF,True,Active,"6'0""",210,1995-04-19,12,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/yv3fcxrrkt1c0tavgpq7",Virginia Tech,2017,6,186,BAL
 19071,,,Tanner,Vallejo,Tanner Vallejo,LB,DEF,False,Inactive,"6'1""",230,1994-12-16,10,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/yuami4bsadm32py6yhlr",Boise State,2017,6,195,BUF
 19072,,,Alex,Armah,Alex Armah,RB,OFF,False,Inactive,"6'1""",255,1994-05-17,8,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/pvbqmdwlukehpxovupsg",West Georgia,2017,6,192,CAR
 19073,KC,7,Harrison,Butker,Harrison Butker,K,ST,True,Active,"6'4""",205,1995-07-14,12,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ove4pmnrtqtuyta6rrlc",Georgia Tech,2017,7,233,CAR
@@ -702,7 +702,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 19823,,,Royce,Freeman,Royce Freeman,RB,OFF,False,Inactive,"6'0""",238,1996-02-24,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qs4e1hiqj9xymlqk6yas",Oregon,2018,3,71,DEN
 19827,BAL,0,Roquan,Smith,Roquan Smith,LB,DEF,True,Active,"6'1""",235,1997-04-08,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ru4idxsvmhlpiwx6za9a",Georgia,2018,1,8,CHI
 19828,,,Sony,Michel,Sony Michel,RB,OFF,False,Inactive,"5'11""",215,1995-02-17,8,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/eydtwcqcaegkuwivq0ln",Georgia,2018,1,31,NE
-19829,NYJ,29,Minkah,Fitzpatrick,Minkah Fitzpatrick,DB,DEF,True,Active,"6'1""",202,1996-11-17,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/umy9w1ayh5lnhjc10mmq",Alabama,2018,1,11,MIA
+19829,NYJ,29,Minkah,Fitzpatrick,Minkah Fitzpatrick,DB,DEF,True,Active,"6'1""",202,1996-11-17,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jo8jwipvxqzkmjcymrop",Alabama,2018,1,11,MIA
 19830,CLE,21,Denzel,Ward,Denzel Ward,DB,DEF,True,Active,"5'11""",190,1997-04-28,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mmp5gacrbeeolrsgg5wm",Ohio State,2018,1,4,CLE
 19832,BUF,9,Bradley,Chubb,Bradley Chubb,LB,DEF,True,Active,"6'4""",268,1996-06-24,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/u0hpsvirbf0ksqqrr4of",N.C. State,2018,1,5,DEN
 19834,TB,50,Vita,Vea,Vita Vea,DL,DEF,True,Active,"6'4""",347,1995-02-05,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/enh7ieutevvqmvrn13ob",Washington,2018,1,12,TB
@@ -815,7 +815,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 19985,PIT,69,Sebastian,Joseph-Day,Sebastian Joseph-Day,DL,DEF,True,Active,"6'4""",310,1995-03-21,11,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/clutt16odnru2dvidv9w",Rutgers,2018,6,195,LA
 19986,,,Micah,Kiser,Micah Kiser,LB,DEF,False,Inactive,"6'0""",244,1995-01-25,8,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/ex1nv0jhbsg8qnf91fwc",Virginia,2018,5,147,LA
 19987,,,Ogbo,Okoronkwo,Ogbo Okoronkwo,LB,DEF,False,Inactive,"6'2""",253,1995-04-24,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qbhwpvb59fmyguz8ttg0",Oklahoma,2018,5,160,LA
-19988,DET,83,Tyler,Conklin,Tyler Conklin,TE,OFF,True,Active,"6'3""",248,1995-07-30,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/knjuzxnzsfjxwcjxp5en",Central Michigan,2018,5,157,MIN
+19988,DET,83,Tyler,Conklin,Tyler Conklin,TE,OFF,True,Active,"6'3""",245,1995-07-30,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/knjuzxnzsfjxwcjxp5en",Central Michigan,2018,5,157,MIN
 19989,,,Daniel,Carlson,Daniel Carlson,K,ST,False,Inactive,"6'5""",215,1995-01-23,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gsvj7rtvqwbwdeho8whf",Auburn,2018,5,167,MIN
 19990,,,Christian,Sam,Christian Sam,LB,DEF,False,Inactive,"6'2""",240,1996-06-07,4,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/fazi336naqmfoqbsvobq",Arizona State,2018,6,178,NE
 19993,,,Folorunso,Fatukasi,Folorunso Fatukasi,DL,DEF,False,Inactive,"6'4""",318,1995-03-04,11,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ttcdigwndhyvmhvgof25",Connecticut,2018,6,180,NYJ
@@ -1158,7 +1158,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 21054,CHI,12,Devin,Bush,Devin Bush,LB,DEF,True,Active,"5'11""",234,1998-07-18,11,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pgpf5oeyel2jgsz2luaq",Michigan,2019,1,10,PIT
 21056,DEN,30,Hakeem,Butler,Hakeem Butler,WR,OFF,True,Active,"6'5""",227,1996-05-16,3,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/oghggusz6f5y52yoslzi",Iowa State,2019,4,103,ARI
 21064,PIT,35,Jamel,Dean,Jamel Dean,DB,DEF,True,Active,"6'1""",206,1996-10-15,11,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/s0k1zs9nyl2cqsjwf5cs",Auburn,2019,3,94,TB
-21071,DET,8,Greg,Dortch,Greg Dortch,WR,OFF,True,Active,"5'7""",180,1998-05-29,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jt4lbkjxkkrw3f644sft",Wake Forest,,,,
+21071,DET,8,Greg,Dortch,Greg Dortch,WR,OFF,True,Active,"5'7""",183,1998-05-29,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jt4lbkjxkkrw3f644sft",Wake Forest,,,,
 21072,,,Keelan,Doss,Keelan Doss,WR,OFF,False,Inactive,"6'3""",215,1996-03-21,4,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/w1y0ujmc2ycaxfpysv0u",UC Davis,,,,
 21077,,,Diontae,Johnson,Diontae Johnson,WR,OFF,False,Inactive,"5'10""",183,1996-07-05,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/rjtil6ilydmwoy0btlt7",Toledo,2019,3,66,PIT
 21078,,,Jeff,Smith,Jeff Smith,WR,OFF,False,Inactive,"6'1""",195,1997-04-21,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/nrlg2m2ohbrp0duq1g3b",Boston College,,,,
@@ -1220,7 +1220,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 21277,,,David,Blough,David Blough,QB,OFF,False,Inactive,"6'1""",207,1995-07-31,7,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/enumsdgbnfykd6znzeck",Purdue,,,,
 21278,CHI,88,Stephen,Carlson,Stephen Carlson,TE,OFF,True,Active,"6'4""",248,1996-12-12,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/bemwxcsmifolkdnv1uir",Princeton,,,,
 21279,,,Jamie,Gillan,Jamie Gillan,P,ST,False,Inactive,"6'1""",207,1997-07-04,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kxwddoiqqghc1kxaajco",University of Arkansas at Pine Bluff,,,,
-21281,ARI,27,Andrew,Wingard,Andrew Wingard,DB,DEF,True,Active,"6'0""",200,1996-12-05,11,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vumoaka528nab6au7caj",Wyoming,,,,
+21281,ARI,27,Andrew,Wingard,Andrew Wingard,DB,DEF,True,Active,"6'0""",205,1996-12-05,11,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vumoaka528nab6au7caj",Wyoming,,,,
 21294,,,Alex,Bachman,Alex Bachman,WR,OFF,False,Inactive,"6'0""",190,1996-05-29,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xebxem8tzjm0yyygaklg",Wake Forest,,,,
 21295,,,Nsimba,Webster,Nsimba Webster,WR,OFF,False,Inactive,"5'10""",180,1996-01-27,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ufvxs5eu8ltqoeaogyoo",Eastern Washington,,,,
 21298,,,Marquise,Copeland,Marquise Copeland,DL,DEF,False,Inactive,"6'2""",287,1997-05-09,5,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/ldtwwdjwltsbch8evaqy",Cincinnati,,,,
@@ -1420,10 +1420,10 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 21904,,,La'Darius,Hamilton,La'Darius Hamilton,LB,DEF,False,Inactive,"6'2""",261,1998-01-18,4,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/reertkarzxaguz8w1mux",North Texas,,,,
 21906,CHI,52,Jonathan,Garvin,Jonathan Garvin,DL,DEF,True,Active,"6'4""",257,1999-07-28,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ncbzavmy4ewcxisvqvwq",Miami,2020,7,242,GB
 21907,PHI,53,Zack,Baun,Zack Baun,LB,DEF,True,Active,"6'3""",225,1996-12-30,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lxfptgyjuuwmvxrwr3m4",Wisconsin,2020,3,74,NO
-21909,DET,98,D.J.,Wonnum,D.J. Wonnum,DL,DEF,True,Active,"6'5""",258,1997-10-31,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/i4vqp3hdkbfiakcdmnmo",South Carolina,2020,4,117,MIN
+21909,DET,98,D.J.,Wonnum,D.J. Wonnum,DL,DEF,True,Active,"6'5""",262,1997-10-31,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/i4vqp3hdkbfiakcdmnmo",South Carolina,2020,4,117,MIN
 21910,,,Jabari,Zuniga,Jabari Zuniga,DL,DEF,False,Inactive,"6'3""",264,1997-08-14,4,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/kwwf0l0vd74wyxcnacwk",Florida,2020,3,79,NYJ
 21911,,,Markus,Bailey,Markus Bailey,LB,DEF,False,Inactive,"6'1""",235,1997-03-07,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/etenzo5wtbuoiz2z5tbb",Purdue,2020,7,215,CIN
-21913,DET,35,Joe,Bachie,Joe Bachie,LB,DEF,True,Active,"6'2""",235,1998-02-26,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jystq5jdj84wi0pwqzbi",Michigan State,,,,
+21913,DET,35,Joe,Bachie,Joe Bachie,LB,DEF,True,Active,"6'2""",238,1998-02-26,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jystq5jdj84wi0pwqzbi",Michigan State,,,,
 21914,,,Shaun,Bradley,Shaun Bradley,LB,DEF,False,Inactive,"6'1""",240,1997-04-08,7,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/occegf1e0klknrk466oz",Temple,2020,6,196,PHI
 21918,CLE,9,Grant,Delpit,Grant Delpit,DB,DEF,True,Active,"6'3""",208,1998-09-20,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vfp5ffmtbfgobosxlxjj",LSU,2020,2,44,CLE
 21921,LV,11,Jeremy,Chinn,Jeremy Chinn,DB,DEF,True,Active,"6'3""",220,1998-02-26,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qdvollzto5i4xs6q9gov",Southern Illinois,2020,2,64,CAR
@@ -1549,7 +1549,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 22190,,,Tyler,Hall,Tyler Hall,DB,DEF,False,Inactive,"5'10""",190,1998-10-31,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/meyai4iv2fxkclmmccwc",Wyoming,,,,
 22196,,,Aaron,Crawford,Aaron Crawford,DL,DEF,False,Inactive,"6'1""",319,1997-11-04,3,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/qn55mnmerkmfvl660yiu",North Carolina,,,,
 22199,GB,54,Kristian,Welch,Kristian Welch,LB,DEF,True,Active,"6'3""",240,1998-05-24,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ctdrib67gqytr9v2bnpn",Iowa,,,,
-22202,DET,30,Khalil,Dorsey,Khalil Dorsey,DB,DEF,True,Active,"5'8""",188,1998-03-31,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wmeizkmh4vdsbkf4uclw",Northern Arizona,,,,
+22202,DET,30,Khalil,Dorsey,Khalil Dorsey,DB,DEF,True,Active,"5'8""",190,1998-03-31,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wmeizkmh4vdsbkf4uclw",Northern Arizona,,,,
 22205,,,Antonio,Williams,Antonio Williams,RB,OFF,False,Inactive,"5'11""",215,1997-10-22,3,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/lrv5bhws8lzbwqernv6s",North Carolina,,,,
 22206,NE,44,Reggie,Gilliam,Reggie Gilliam,RB,OFF,True,Active,"6'1""",255,1997-08-20,10,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/nizwldzesen1vg31inu1",Toledo,,,,
 22211,,,Josh,Thomas,Josh Thomas,DB,DEF,False,Inactive,"6'0""",205,1996-11-19,3,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/tlssuiqrpvwimm5fzwfm",Appalachian State,,,,
@@ -1591,7 +1591,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 22327,,,J.J.,Koski,J.J. Koski,WR,OFF,False,Inactive,"6'1""",195,1996-12-27,3,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/bs9joz6ljl29xmpjimjg",Cal Poly (San Luis Obispo),,,,
 22329,,,Eric,Banks,Eric Banks,DL,DEF,False,Inactive,"6'5""",274,1998-01-30,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/bh2nmfqo5vys96ni7eft",Texas-San Antonio,,,,
 22330,BUF,55,Michael,Hoecht,Michael Hoecht,LB,DEF,True,Active,"6'4""",264,1997-10-05,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zpg40jv0kwikhxtmcfsi",Brown,,,,
-22332,ARI,92,Jonah,Williams,Jonah Williams,DL,DEF,True,Active,"6'5""",275,1995-08-17,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/d5yxodbic254mvmcqvel",Weber State,2019,1,11,CIN
+22332,ARI,92,Jonah,Williams,Jonah Williams,DL,DEF,True,Active,"6'5""",280,1995-08-17,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/d5yxodbic254mvmcqvel",Weber State,2019,1,11,CIN
 22334,TB,52,Christian,Rozeboom,Christian Rozeboom,LB,DEF,True,Active,"6'2""",230,1997-01-30,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kobbnik0wg5amqr1imnr",South Dakota State,,,,
 22335,,,JuJu,Hughes,JuJu Hughes,DB,DEF,False,Inactive,"5'11""",191,1998-07-19,5,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/nhb13pdrmatkyoouvyqk",Fresno State,,,,
 22339,,,Kirk,Merritt,Kirk Merritt,WR,OFF,False,Inactive,"6'1""",214,1997-01-05,4,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/lrixuukk1wxvulscykqs",Arkansas State,,,,
@@ -1654,7 +1654,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 22556,LAC,32,Jaret,Patterson,Jaret Patterson,RB,OFF,True,Active,"5'8""",195,1999-12-23,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/n1rttxv1rhvjagyjgxvk",Buffalo,,,,
 22558,DAL,33,Javonte,Williams,Javonte Williams,RB,OFF,True,Active,"5'10""",222,2000-04-25,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hwzske22c4wrlf27qrih",North Carolina,2021,2,35,DEN
 22560,,,Keaontay,Ingram,Keaontay Ingram,RB,OFF,False,Inactive,"6'0""",220,1999-10-26,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fa4if2wnlgsmjmkcnxke",USC,2022,6,201,ARI
-22562,TB,1,Kenneth,Gainwell,Kenneth Gainwell,RB,OFF,True,Active,"5'9""",200,1999-03-14,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/f74x1ywy7oo5kq81vblh",Memphis,2021,5,150,PHI
+22562,TB,1,Kenny,Gainwell,Kenny Gainwell,RB,OFF,True,Active,"5'9""",200,1999-03-14,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/f74x1ywy7oo5kq81vblh",Memphis,2021,5,150,PHI
 22563,,,Khalil,Herbert,Khalil Herbert,RB,OFF,False,Inactive,"5'9""",212,1998-04-21,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gjwksf9ygntjmtceeerh",Virginia Tech,2021,6,217,CHI
 22564,CIN,1,Ja'Marr,Chase,Ja'Marr Chase,WR,OFF,True,Active,"6'0""",205,2000-03-01,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qya3dtjb5kgofcuj2tuw",LSU,2021,1,5,CIN
 22565,NO,12,Chris,Olave,Chris Olave,WR,OFF,True,Active,"6'0""",187,2000-06-27,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vrrmyvpvujynckag9jop",Ohio State,2022,1,11,NO
@@ -1664,7 +1664,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 22587,DET,14,Amon-Ra,St. Brown,Amon-Ra St. Brown,WR,OFF,True,Active,"6'0""",202,1999-10-24,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fd8nwhm6pvxfyzphzl6i",USC,2021,4,112,DET
 22590,PIT,15,Ben,Skowronek,Ben Skowronek,WR,OFF,True,Active,"6'3""",224,1997-06-27,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/drojmh3dbpuagobvilzv",Notre Dame,2021,7,249,LA
 22592,PHI,19,Elijah,Moore,Elijah Moore,WR,OFF,True,Active,"5'10""",178,2000-03-27,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hglegw8qqnvb8fghc8cq",Mississippi,2021,2,34,NYJ
-22595,ARI,9,Ihmir,Smith-Marsette,Ihmir Smith-Marsette,WR,OFF,True,Active,"6'1""",185,1999-08-29,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zv9y5bc8lsnvobjdm15p",Iowa,2021,5,157,MIN
+22595,ARI,9,Ihmir,Smith-Marsette,Ihmir Smith-Marsette,WR,OFF,True,Active,"6'1""",200,1999-08-29,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zv9y5bc8lsnvobjdm15p",Iowa,2021,5,157,MIN
 22597,MIA,1,Jalen,Tolbert,Jalen Tolbert,WR,OFF,True,Active,"6'1""",195,1999-02-27,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pif5ffxlibkfp90k1sj4",South Alabama,2022,3,88,DAL
 22598,DEN,17,Jaylen,Waddle,Jaylen Waddle,WR,OFF,True,Active,"5'10""",185,1998-11-25,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/dsxd2zcqm42wsv4ewtfc",Alabama,2021,1,6,MIA
 22602,MIA,4,Tutu,Atwell,Tutu Atwell,WR,OFF,True,Active,"5'9""",165,1999-10-07,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/twlslcaa7c2wblveaafu",Louisville,2021,2,57,LA
@@ -1716,11 +1716,11 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 22759,PIT,50,Jamin,Davis,Jamin Davis,LB,DEF,True,Active,"6'4""",234,1998-12-12,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/opdsr5ttchmbpuyw4vgf",Kentucky,2021,1,19,WAS
 22760,NYG,24,Ar'Darius,Washington,Ar'Darius Washington,DB,DEF,True,Active,"5'8""",180,1999-11-02,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ptjh8ufk5zfpdc0yrpeq",TCU,,,,
 22761,SF,49,Garret,Wallow,Garret Wallow,LB,DEF,True,Active,"6'2""",230,1999-01-25,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jf7xnestp0wmq0lbezxs",TCU,2021,5,170,HOU
-22763,PHI,,Shaun,Wade,Shaun Wade,DB,DEF,True,Active,"6'1""",196,1998-09-16,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/z9vpeejmakfufwijb9gv",Ohio State,2021,5,160,BAL
+22763,PHI,,Shaun,Wade,Shaun Wade,DB,DEF,True,Active,"6'1""",191,1998-09-16,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/z9vpeejmakfufwijb9gv",Ohio State,2021,5,160,BAL
 22767,ATL,0,Divine,Deablo,Divine Deablo,LB,DEF,True,Active,"6'3""",223,1998-08-17,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/btw2sohcblkqvpsrctio",Virginia Tech,2021,3,80,LV
-22772,DET,92,Payton,Turner,Payton Turner,DL,DEF,True,Active,"6'6""",275,1999-01-07,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lh1skysdf0gyqhkasque",Houston,2021,1,28,NO
+22772,DET,92,Payton,Turner,Payton Turner,DL,DEF,True,Active,"6'6""",272,1999-01-07,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lh1skysdf0gyqhkasque",Houston,2021,1,28,NO
 22773,,,Marlon,Tuipulotu,Marlon Tuipulotu,DL,DEF,False,Inactive,"6'2""",307,1999-05-31,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ho9eokvcqvge4qdld2ie",USC,2021,6,189,PHI
-22774,DET,57,Jay,Tufele,Jay Tufele,DL,DEF,True,Active,"6'3""",305,1999-07-25,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/w0b0txntjiv6diob9u5k",USC,2021,4,106,JAX
+22774,DET,57,Jay,Tufele,Jay Tufele,DL,DEF,True,Active,"6'3""",320,1999-07-25,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/w0b0txntjiv6diob9u5k",USC,2021,4,106,JAX
 22775,,,Joe,Tryon-Shoyinka,Joe Tryon-Shoyinka,LB,DEF,False,Inactive,"6'5""",259,1999-04-30,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/it6wkxysejicc83azqkd",Washington,2021,1,32,TB
 22778,KC,92,Khyiris,Tonga,Khyiris Tonga,DL,DEF,True,Active,"6'2""",335,1996-07-07,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/sd2nd0xkekkuf2hrlcjq",BYU,2021,7,250,CHI
 22780,HOU,72,Tommy,Togiai,Tommy Togiai,DL,DEF,True,Active,"6'2""",296,1999-09-19,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vq1st1d5nifz8aze1aix",Ohio State,2021,4,132,CLE
@@ -1731,12 +1731,12 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 22786,LV,5,Eric,Stokes,Eric Stokes,DB,DEF,True,Active,"6'1""",193,1999-03-01,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/utosvktgajhtqd2px9xp",Georgia,2021,1,29,GB
 22787,GB,21,Benjamin,St-Juste,Benjamin St-Juste,DB,DEF,True,Active,"6'3""",200,1997-09-08,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mad9dx5zee70kec6lpan",Minnesota,2021,3,74,WAS
 22788,,,Victor,Dimukeje,Victor Dimukeje,LB,DEF,False,Inactive,"6'2""",262,1999-11-18,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/timanef1mpwuc1cqmptm",Duke,2021,6,210,ARI
-22796,DAL,49,Charles,Snowden,Charles Snowden,DL,DEF,True,Active,"6'6""",250,1998-03-27,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lwfjnx5rgx1hanfqfnl7",Virginia,,,,
+22796,DAL,49,Charles,Snowden,Charles Snowden,LB,DEF,True,Active,"6'7""",240,1998-03-27,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lwfjnx5rgx1hanfqfnl7",Virginia,,,,
 22803,CIN,98,T.J.,Slaton Jr.,T.J. Slaton Jr.,DL,DEF,True,Active,"6'5""",340,1997-10-03,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/oktzavt6whxgvr6ukmhl",Florida,2021,5,173,GB
 22804,NYJ,44,Jamien,Sherwood,Jamien Sherwood,LB,DEF,True,Active,"6'2""",216,2000-01-12,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fvyykbueuzcivau5d9qq",Auburn,2021,5,146,NYJ
 22807,PIT,22,Asante,Samuel Jr.,Asante Samuel Jr.,DB,DEF,True,Active,"5'10""",180,1999-10-03,8,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/hrnnoumk2vtrx9yhqs6n",Florida State,2021,2,47,LAC
 22808,PIT,26,Brandin,Echols,Brandin Echols,DB,DEF,True,Active,"5'10""",179,1997-10-16,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ckxgtnxueibsimypf1qt",Kentucky,2021,6,200,NYJ
-22811,CHI,43,Tony,Fields II,Tony Fields II,LB,DEF,True,Active,"6'0""",222,1999-06-18,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/dwjp5xpbs6yiekcfjxkx",West Virginia,2021,5,153,CLE
+22811,CHI,43,Tony,Fields II,Tony Fields II,LB,DEF,True,Active,"6'1""",220,1999-06-18,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/dwjp5xpbs6yiekcfjxkx",West Virginia,2021,5,153,CLE
 22815,SF,29,Darrick,Forrest,Darrick Forrest,DB,DEF,True,Injured Reserve,"5'11""",200,1999-05-22,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/t1k57hvbictnyjh65ygx",Cincinnati,2021,5,163,WAS
 22820,NYG,57,Chauncey,Golston,Chauncey Golston,DL,DEF,True,Active,"6'5""",277,1998-02-10,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/sxmy7rxufyanqn2mpsba",Iowa,2021,3,84,DAL
 22822,PHI,77,Ta'Quon,Graham,Ta'Quon Graham,DL,DEF,True,Active,"6'4""",294,1998-12-01,8,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/guxpxgrm0ulryqybspna",Texas,2021,5,148,ATL
@@ -1842,7 +1842,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 23193,PHI,8,Tank,Bigsby,Tank Bigsby,RB,OFF,True,Active,"5'11""",215,2001-08-30,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/nin8aexyipca7g7u7f4a",Auburn,2023,3,88,JAX
 23195,NYG,20,Eric,Gray,Eric Gray,RB,OFF,True,Active,"5'10""",211,1999-11-04,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ijjxwxv1ccyowzhpuw2k",Oklahoma,2023,5,172,NYG
 23196,SEA,36,George,Holani,George Holani,RB,OFF,True,Active,"5'11""",210,1999-12-16,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/nadkmkb2sqgjhbkpirkg",Boise State,,,,
-23199,SF,,Sincere,McCormick,Sincere McCormick,RB,OFF,True,Active,"5'8""",204,2000-09-10,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/u2ynn4otkwexx4s4z24k",Texas-San Antonio,,,,
+23199,SF,35,Sincere,McCormick,Sincere McCormick,RB,OFF,True,Active,"5'8""",204,2000-09-10,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/u2ynn4otkwexx4s4z24k",Texas-San Antonio,,,,
 23200,DET,0,Jahmyr,Gibbs,Jahmyr Gibbs,RB,OFF,True,Active,"5'9""",202,2002-03-20,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hjxk3judytgsxkqiilre",Alabama,2023,1,12,DET
 23205,WAS,34,Jerome,Ford,Jerome Ford,RB,OFF,True,Active,"5'10""",210,1999-09-12,7,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/djggmwo5v8osoboiseo2",Cincinnati,2022,5,156,CLE
 23211,GB,32,MarShawn,Lloyd,MarShawn Lloyd,RB,OFF,True,Active,"5'9""",220,2001-01-05,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ufhthbjqbgb6mggscdc9",USC,2024,3,88,GB
@@ -1856,7 +1856,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 23231,DEN,28,Tyler,Badie,Tyler Badie,RB,OFF,True,Active,"5'8""",197,2000-02-07,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ger5eiktec0vzmrxjnaw",Missouri,2022,6,196,BAL
 23232,IND,14,Alec,Pierce,Alec Pierce,WR,OFF,True,Active,"6'3""",211,2000-05-02,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zeghrjc8rir3r3zi6det",Cincinnati,2022,2,53,IND
 23233,GB,11,Jayden,Reed,Jayden Reed,WR,OFF,True,Active,"5'11""",187,2000-04-28,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/blh2tfg9qjthqo2g6ot4",Michigan State,2023,2,50,GB
-23234,DET,1,Jameson,Williams,Jameson Williams,WR,OFF,True,Active,"6'1""",182,2001-03-26,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gpjarmglg1jhwq5wr1uu",Alabama,2022,1,12,DET
+23234,DET,1,Jameson,Williams,Jameson Williams,WR,OFF,True,Active,"6'1""",184,2001-03-26,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gpjarmglg1jhwq5wr1uu",Alabama,2022,1,12,DET
 23235,WAS,5,Jayden,Daniels,Jayden Daniels,QB,OFF,True,Active,"6'4""",210,2000-12-18,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vrdweg39v1ay4zoc0lgp",LSU,2024,1,2,WAS
 23237,JAX,24,Chris,Rodriguez Jr.,Chris Rodriguez Jr.,RB,OFF,True,Active,"5'11""",224,2000-09-26,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/z5nbh1nza9je683o17h1",Kentucky,2023,6,193,WAS
 23239,HOU,7,C.J.,Stroud,C.J. Stroud,QB,OFF,True,Active,"6'3""",218,2001-10-03,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tt4zrtxlhifaljhj0rn7",Ohio State,2023,1,2,HOU
@@ -1916,7 +1916,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 23367,DEN,29,Ja'Quan,McMillian,Ja'Quan McMillian,DB,DEF,True,Active,"5'10""",183,2000-06-04,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kpgabuesfqci0swbrkem",East Carolina,,,,
 23368,LV,9,Jalen,Nailor,Jalen Nailor,WR,OFF,True,Active,"6'0""",190,1999-03-02,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/sdsx2pttiiwbfpyuuwiz",Michigan State,2022,6,191,MIN
 23369,MIA,50,David,Ojabo,David Ojabo,DL,DEF,True,Active,"6'4""",252,2000-05-17,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zhwq0frk3h6ni3uw4btp",Michigan,2022,2,45,BAL
-23371,DET,10,Isiah,Pacheco,Isiah Pacheco,RB,OFF,True,Active,"5'10""",216,1999-03-02,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tqshteijt4xhgk2ei9sx",Rutgers,2022,7,251,KC
+23371,DET,10,Isiah,Pacheco,Isiah Pacheco,RB,OFF,True,Active,"5'10""",210,1999-03-02,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tqshteijt4xhgk2ei9sx",Rutgers,2022,7,251,KC
 23375,ARI,90,Zach,Carter,Zach Carter,DL,DEF,True,Active,"6'4""",301,1999-04-07,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/f64doat4n78solyaa7xv",Florida,2022,3,95,CIN
 23376,GB,95,Devonte,Wyatt,Devonte Wyatt,DL,DEF,True,Active,"6'3""",304,1998-03-31,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/p1oupvtm9kcm0wpuhape",Georgia,2022,1,28,GB
 23379,KC,57,Tyreke,Smith,Tyreke Smith,DL,DEF,True,Active,"6'3""",255,2000-02-14,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ax8zb9twn9ku6g0ozmmv",Ohio State,2022,5,158,SEA
@@ -1952,7 +1952,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 23433,,,Damarri,Mathis,Damarri Mathis,DB,DEF,False,Inactive,"5'11""",195,1999-04-12,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cdikr2r1oljvhnzrfr9p",Pittsburgh,2022,4,115,DEN
 23437,CAR,55,Devin,Lloyd,Devin Lloyd,LB,DEF,True,Active,"6'3""",235,1998-09-30,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/f4iyy3k80fzfzsgavxon",Utah,2022,1,27,JAX
 23438,NE,49,Chad,Muma,Chad Muma,LB,DEF,True,Active,"6'3""",239,1999-08-18,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wwf5gmaohjdyvpigwu5e",Wyoming,2022,3,70,JAX
-23442,DET,11,Damone,Clark,Damone Clark,LB,DEF,True,Active,"6'2""",245,2000-06-28,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gmsr31hk1blgplqqkzml",LSU,2022,5,176,DAL
+23442,DET,11,Damone,Clark,Damone Clark,LB,DEF,True,Active,"6'2""",240,2000-06-28,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gmsr31hk1blgplqqkzml",LSU,2022,5,176,DAL
 23444,LV,7,Quay,Walker,Quay Walker,LB,DEF,True,Active,"6'4""",240,2000-05-08,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/dkqnq4ccxwrr7u34aqrz",Georgia,2022,1,22,GB
 23445,ATL,55,Channing,Tindall,Channing Tindall,LB,DEF,True,Active,"6'2""",236,2000-03-28,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/iop376y4dj0sxvhznh3f",Georgia,2022,3,102,MIA
 23446,CHI,48,D'Marco,Jackson,D'Marco Jackson,LB,DEF,True,Active,"6'1""",233,1998-07-20,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/bwbialh78nao9svr8jqn",Appalachian State,2022,5,161,NO
@@ -1961,7 +1961,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 23459,DAL,15,Derion,Kendrick,Derion Kendrick,DB,DEF,True,Active,"6'0""",205,2000-08-24,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jqmngrtmkviwleea8i40",Georgia,2022,6,212,LA
 23460,DET,21,Roger,McCreary,Roger McCreary,DB,DEF,True,Active,"5'11""",190,2000-02-10,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ntg1yix4ehhorke1zxkb",Auburn,2022,2,35,TEN
 23461,,,JT,Woods,JT Woods,DB,DEF,False,Inactive,"6'2""",193,2000-06-10,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/c9yj9oh5pdja14fvmoub",Baylor,2022,3,79,LAC
-23467,NO,85,Jalen,Moreno-Cropper,Jalen Moreno-Cropper,WR,OFF,True,Active,"5'11""",180,2001-05-03,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/key7qkukzlgva9oz7k2r",Fresno State,,,,
+23467,NO,85,Jalen,Moreno-Cropper,Jalen Moreno-Cropper,WR,OFF,True,Active,"6'0""",172,2001-05-03,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/key7qkukzlgva9oz7k2r",Fresno State,,,,
 23468,,,Michael,Woods II,Michael Woods II,WR,OFF,False,Inactive,"6'1""",204,2000-03-19,5,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/qlps63mn8jfsvqgf7cub",Oklahoma,2022,6,202,CLE
 23469,KC,2,Tyquan,Thornton,Tyquan Thornton,WR,OFF,True,Active,"6'2""",185,2000-08-07,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/bjqzuempyiwxe0hl7e5a",Baylor,2022,2,50,NE
 23471,CIN,27,Jordan,Battle,Jordan Battle,DB,DEF,True,Active,"6'1""",215,2000-12-14,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cqndmjyignuar0ekntsy",Alabama,2023,3,95,CIN
@@ -2027,7 +2027,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 23612,DEN,91,Matt,Henningsen,Matt Henningsen,DL,DEF,True,Active,"6'3""",291,1999-07-09,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/rvb3an0xk8hsda8xytra",Wisconsin,2022,6,206,DEN
 23614,,,John,FitzPatrick,John FitzPatrick,TE,OFF,False,Inactive,"6'7""",262,2000-03-09,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kopyksw2p51nivtldayc",Georgia,2022,6,213,ATL
 23615,CIN,26,Ja'Sir,Taylor,Ja'Sir Taylor,DB,DEF,True,Active,"5'11""",185,1999-01-08,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/usnlevporxzqj27zhgwu",Wake Forest,2022,6,214,LAC
-23617,DAL,41,James,Houston,James Houston,LB,DEF,True,Active,"6'1""",248,1998-11-16,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wrqp1yxxj1diweafto22",Jackson State University,2022,6,217,DET
+23617,DAL,53,James,Houston,James Houston,LB,DEF,True,Active,"6'1""",248,1998-11-16,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wrqp1yxxj1diweafto22",Jackson State University,2022,6,217,DET
 23618,TB,41,Ko,Kieft,Ko Kieft,TE,OFF,True,Active,"6'5""",265,1998-01-20,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ibtxauqcq4tjq4xsgf6a",Minnesota,2022,6,218,TB
 23619,MIA,53,Cameron,Goode,Cameron Goode,DL,DEF,True,Active,"6'3""",245,1998-04-15,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/y9nbijy8p3twagggyodh",California,2022,7,224,MIA
 23620,,,Mark,Robinson,Mark Robinson,LB,DEF,False,Inactive,"5'11""",235,1999-08-14,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/l7u61ekvlhzwchpxcdbo",Mississippi,2022,7,225,PIT
@@ -2046,7 +2046,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 23646,HOU,33,Jake,Hummel,Jake Hummel,LB,DEF,True,Active,"6'1""",229,1999-01-04,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/yeqyn79axqsyvi7iqcpl",Iowa State,,,,
 23650,DEN,85,Lucas,Krull,Lucas Krull,TE,OFF,True,Active,"6'6""",260,1998-07-11,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/eolvpkk5jjmipuqmf5v6",Pittsburgh,,,,
 23656,CHI,39,Josh,Blackwell,Josh Blackwell,DB,DEF,True,Active,"5'11""",179,1999-04-05,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cigs4edcf8auxzzv5klc",Duke,,,,
-23659,DET,17,Tay,Martin,Tay Martin,WR,OFF,True,Active,"6'3""",185,1997-12-14,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lw5fyir7yjme4qxrrxfy",Oklahoma State,,,,
+23659,DET,17,Tay,Martin,Tay Martin,WR,OFF,True,Active,"6'3""",186,1997-12-14,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lw5fyir7yjme4qxrrxfy",Oklahoma State,,,,
 23660,LV,50,Segun,Olubi,Segun Olubi,LB,DEF,True,Active,"6'2""",220,1999-11-01,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/llpctz5sjgveunckp3pe",San Diego State,,,,
 23661,NE,33,Mike,Brown,Mike Brown,DB,DEF,True,Active,"6'1""",218,1999-04-07,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ztb9tdt5ihd7gmjyspbz",Miami (Ohio),,,,
 23662,SF,88,Jake,Tonges,Jake Tonges,TE,OFF,True,Active,"6'4""",240,1999-07-08,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/uztcdowl4wig2uhy1qxh",California,,,,
@@ -2223,7 +2223,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 24271,IND,29,Mekhi,Blackmon,Mekhi Blackmon,DB,DEF,True,Active,"5'11""",178,1999-03-18,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/uo4d3xkm63u1elamfvxw",USC,2023,3,102,MIN
 24272,WAS,53,D.J.,Johnson,D.J. Johnson,DL,DEF,True,Active,"6'4""",260,1998-10-21,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/msiycion6qjuafdstc2z",Oregon,2023,3,80,CAR
 24273,ARI,54,Eku,Leota,Eku Leota,LB,DEF,True,Active,"6'4""",257,1999-05-11,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/omtbxuvxr6jedl4ukduv",Auburn,,,,
-24274,DET,93,Tyler,Lacy,Tyler Lacy,DL,DEF,True,Active,"6'4""",279,1999-11-10,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/t11eflx8jvobxmnssg22",Oklahoma State,2023,4,130,JAX
+24274,DET,93,Tyler,Lacy,Tyler Lacy,DL,DEF,True,Active,"6'4""",300,1999-11-10,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/t11eflx8jvobxmnssg22",Oklahoma State,2023,4,130,JAX
 24275,BAL,95,Tavius,Robinson,Tavius Robinson,LB,DEF,True,Active,"6'6""",262,1999-01-03,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jmwnobonw2ieerdw5ynd",Mississippi,2023,4,124,BAL
 24276,NYJ,9,Will,McDonald IV,Will McDonald IV,DL,DEF,True,Active,"6'4""",245,1999-06-04,5,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/nw8aiicw9bjhxaqwbeo9",Iowa State,2023,1,15,NYJ
 24277,TB,0,Yaya,Diaby,Yaya Diaby,LB,DEF,True,Active,"6'4""",270,1999-05-30,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wccyapm2qdoidjmfveos",Louisville,2023,3,82,TB
@@ -2235,7 +2235,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 24283,PIT,95,Keeanu,Benton,Keeanu Benton,DL,DEF,True,Active,"6'4""",309,2001-07-17,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xhauoqvtf8w00rv8wtwv",Wisconsin,2023,2,49,PIT
 24285,DAL,53,Dee,Winters,Dee Winters,LB,DEF,True,Active,"5'11""",227,2000-10-17,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/uq6qbsrwlkhnu7lsrejj",TCU,2023,6,216,SF
 24288,DAL,86,Luke,Schoonmaker,Luke Schoonmaker,TE,OFF,True,Active,"6'5""",250,1998-09-28,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mjaidpltef1ctqwrk5o5",Michigan,2023,2,58,DAL
-24292,ARI,33,Trey,Benson,Trey Benson,RB,OFF,True,Active,"6'0""",220,2002-07-23,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/x2bxb0fd54ffwwdu5scz",Florida State,2024,3,66,ARI
+24292,ARI,33,Trey,Benson,Trey Benson,RB,OFF,True,Active,"6'0""",225,2002-07-23,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/x2bxb0fd54ffwwdu5scz",Florida State,2024,3,66,ARI
 24296,CAR,87,Brycen,Tremayne,Brycen Tremayne,WR,OFF,True,Active,"6'4""",212,1999-11-18,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mpjkirsgrx6qavqrdum6",Stanford,,,,
 24304,MIA,37,Carlos,Washington Jr.,Carlos Washington Jr.,RB,OFF,True,Active,"5'11""",210,1998-12-26,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/aix958ky1les5lj9uffs",Southeastern Louisiana,,,,
 24309,SEA,27,Emanuel,Wilson,Emanuel Wilson,RB,OFF,True,Active,"5'10""",226,1999-05-08,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/xni9gnwmhdex7h1ey3jq",Fort Valley State College,,,,
@@ -2278,7 +2278,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 24422,,,Ochaun,Mathis,Ochaun Mathis,LB,DEF,False,Inactive,"6'5""",260,1999-01-08,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wk5nybgfppan8k2tai2c",Nebraska,2023,6,189,LA
 24423,WAS,16,Jake,Moody,Jake Moody,K,ST,True,Active,"6'1""",210,1999-11-23,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wkqqi3zfucoti8g5ncob",Michigan,2023,3,99,SF
 24425,NYG,33,Caleb,Murphy,Caleb Murphy,LB,DEF,True,Active,"6'3""",254,1999-12-15,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qenmdl6vsivdtjpj9mvk",Ferris State,,,,
-24426,ARI,79,PJ,Mustipher,PJ Mustipher,DL,DEF,True,Active,"6'4""",320,1999-11-10,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/z6ege6sbkke2esr7vx0u",Penn State,,,,
+24426,ARI,79,PJ,Mustipher,PJ Mustipher,DL,DEF,True,Active,"6'4""",330,1999-11-10,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/z6ege6sbkke2esr7vx0u",Penn State,,,,
 24427,PHI,97,Moro,Ojomo,Moro Ojomo,DL,DEF,True,Active,"6'3""",292,2001-08-15,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/bbiomvn996iwm4ckkzio",Texas,2023,7,249,PHI
 24429,,,Anfernee,Orji,Anfernee Orji,LB,DEF,False,Inactive,"6'2""",230,2000-10-06,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lbogbl26m6kwp1ljbrog",Vanderbilt,,,,
 24430,CHI,30,Gervarrius,Owens,Gervarrius Owens,DB,DEF,True,Active,"6'0""",200,1999-10-14,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/c6ftowfm8bhcipydmtni",Houston,2023,7,254,NYG
@@ -2326,7 +2326,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 24516,SF,50,Andrew,Farmer,Andrew Farmer,DL,DEF,True,Active,"6'4""",250,2000-04-19,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/yhtbla5k72ipuqg7kfne",Lane College,,,,
 24518,TEN,44,Mohamoud,Diabate,Mohamoud Diabate,LB,DEF,True,Active,"6'4""",225,2001-05-18,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/clvmbgcxk6mw8gqdzyxa",Utah,,,,
 24525,SEA,30,AJ,Finley,AJ Finley,DB,DEF,True,Active,"6'2""",202,2001-09-14,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zc71zmnbxjzpnaunxawc",Mississippi,,,,
-24530,DET,39,Jake,Bates,Jake Bates,K,ST,True,Active,"5'10""",202,1999-03-03,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/heh3zqyv3tqapnpnzgoj",Arkansas,,,,
+24530,DET,39,Jake,Bates,Jake Bates,K,ST,True,Active,"5'10""",205,1999-03-03,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/heh3zqyv3tqapnpnzgoj",Arkansas,,,,
 24533,MIA,89,Ben,Sims,Ben Sims,TE,OFF,True,Active,"6'5""",250,2000-05-16,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ew1gt7xokysjzgksmzfq",Baylor,,,,
 24552,MIN,25,Kahlef,Hailassie,Kahlef Hailassie,DB,DEF,True,Active,"6'1""",195,2000-11-09,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/le2icrrvczzvuzc9tdqh",Western Kentucky,,,,
 24575,CLE,25,Andre,Szmyt,Andre Szmyt,K,ST,True,Active,"6'0""",200,1998-09-26,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tkah6glpysuyq2a54gts",Syracuse,,,,
@@ -2341,12 +2341,12 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 24644,BUF,45,Ben,VanSumeren,Ben VanSumeren,RB,OFF,True,Active,"6'2""",250,2000-05-05,7,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/nkj6hhniksfdsoan2jnm",Michigan State,,,,
 24645,PIT,38,D'Shawn,Jamison,D'Shawn Jamison,DB,DEF,True,Active,"5'9""",186,1999-06-04,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tpz66swcddlot6x1lcfz",Texas,,,,
 24646,SEA,39,Ty,Okada,Ty Okada,DB,DEF,True,Active,"5'11""",200,1999-06-04,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qnhwwei8cfomvdveuhg2",Montana State,,,,
-24655,DET,27,Christian,Izien,Christian Izien,DB,DEF,True,Active,"5'10""",200,2000-06-08,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/klbosecrlbeeqvuts8l4",Rutgers,,,,
+24655,DET,27,Christian,Izien,Christian Izien,DB,DEF,True,Active,"5'10""",206,2000-06-08,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/klbosecrlbeeqvuts8l4",Rutgers,,,,
 24686,DEN,45,Nate,Adkins,Nate Adkins,TE,OFF,True,Active,"6'3""",252,1999-07-09,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/k3js5r3a9fl0q2gghqmv",South Carolina,,,,
 24706,,,Owen,Wright,Owen Wright,RB,OFF,False,Inactive,"5'9""",217,1999-02-28,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/nig1vy9k1asfhkanvlki",Monmouth,,,,
 24718,SEA,38,Brady,Russell,Brady Russell,RB,OFF,True,Active,"6'3""",250,1998-08-31,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qvf5yojj8rznahzzxffx",Colorado,,,,
 24728,SEA,52,Patrick,O'Connell,Patrick O'Connell,LB,DEF,True,Active,"6'1""",231,1998-12-31,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/s5wok0ocqr8yc86xhucm",Montana,,,,
-24741,NO,46,Tanner,Brown,Tanner Brown,K,ST,True,Active,"6'0""",187,1999-12-28,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/urrsg5etku9rfbsdgmui",Oklahoma State,,,,
+24741,NO,46,Tanner,Brown,Tanner Brown,K,ST,True,Active,"6'0""",177,1999-12-28,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/urrsg5etku9rfbsdgmui",Oklahoma State,,,,
 24743,LAR,19,Xavier,Smith,Xavier Smith,WR,OFF,True,Active,"5'9""",180,1997-09-21,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fk4gtziqefw5etqfylbe",Florida A&M,,,,
 24749,LV,4,Shedrick,Jackson,Shedrick Jackson,WR,OFF,True,Active,"6'1""",198,1999-10-20,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/el1geev5wxc1cqbbrou7",Auburn,,,,
 24751,KC,34,Tanner,McCalister,Tanner McCalister,DB,DEF,True,Active,"5'11""",191,2000-01-27,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qhx1wwej9q7ktxomelx1",Ohio State,,,,
@@ -2356,18 +2356,18 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 24796,NYJ,22,Keidron,Smith,Keidron Smith,DB,DEF,True,Active,"6'2""",210,1999-11-01,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/n4vz3f4gd18cfyeqa4ve",Kentucky,,,,
 24799,CAR,53,Claudin,Cherelus,Claudin Cherelus,LB,DEF,True,Active,"6'2""",230,1999-02-09,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/l7ole2smckexdhtrytuv",Alcorn State,,,,
 24800,PHI,84,E.J.,Jenkins,E.J. Jenkins,TE,OFF,True,Active,"6'6""",245,1998-11-03,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jmhuk0gcnyotcjhdxo6v",Georgia Tech,,,,
-24851,DET,90,Chris,Smith,Chris Smith,DL,DEF,True,Active,"6'1""",316,1999-12-15,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mqidacocy7n6rcziki9k",Notre Dame,,,,
+24851,DET,90,Chris,Smith,Chris Smith,DL,DEF,True,Active,"6'1""",320,1999-12-15,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mqidacocy7n6rcziki9k",Notre Dame,,,,
 24856,,,Anthony,Kendall,Anthony Kendall,DB,DEF,False,Inactive,"5'10""",188,1999-12-17,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kgha3oguelser2rcl2lp",Baldwin Wallace College,,,,
 24857,NE,54,Otis,Reese,Otis Reese,LB,DEF,True,Active,"6'3""",228,1998-07-02,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mif8jzstvkmzvcxnz69m",Mississippi,,,,
 24864,,,Markees,Watts,Markees Watts,LB,DEF,False,Inactive,"6'1""",240,1999-12-07,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hwxh3ps9lwnj0qu4mw8v",Charlotte,,,,
 24871,ATL,35,Natrone,Brooks,Natrone Brooks,DB,DEF,True,Active,"5'11""",175,1999-12-17,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/oyyrzk7ofcuyu7bdxshe",Southern Mississippi,,,,
 24875,ATL,80,Dylan,Drummond,Dylan Drummond,WR,OFF,True,Active,"6'0""",190,2000-01-17,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/up6bfwtgftqcvlfshtmt",Eastern Michigan,,,,
-24894,DET,11,Lucky,Jackson,Lucky Jackson,WR,OFF,True,Active,"6'0""",187,1997-07-17,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/eeexppygvu73wnjbneuz",Western Kentucky,,,,
+24894,DET,11,Lucky,Jackson,Lucky Jackson,WR,OFF,True,Active,"6'1""",185,1997-07-17,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/eeexppygvu73wnjbneuz",Western Kentucky,,,,
 24902,DAL,17,Brandon,Aubrey,Brandon Aubrey,K,ST,True,Active,"6'3""",218,1995-03-14,5,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ynyyootbeabm5sx4ejgt",Notre Dame,,,,
 24904,DAL,31,Josh,Butler,Josh Butler,DB,DEF,True,Active,"6'0""",192,1996-11-25,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lh97aijlwjieh7u2sccv",Michigan State,,,,
 24923,MIA,5,Jaylen,Wright,Jaylen Wright,RB,OFF,True,Active,"5'10""",208,2003-04-01,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/i3wlfgqsynl7qaa4tsqw",Tennessee,2024,4,120,MIA
 24924,KC,1,Xavier,Worthy,Xavier Worthy,WR,OFF,True,Active,"5'11""",165,2003-04-27,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ue6fp8xwnyo7ftvabbb8",Texas,2024,1,28,KC
-24925,DET,94,Mekhi,Wingo,Mekhi Wingo,DL,DEF,True,Active,"6'0""",288,2003-04-17,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ckvl3i75w2bockcqkaxs",LSU,2024,6,189,DET
+24925,DET,94,Mekhi,Wingo,Mekhi Wingo,DL,DEF,True,Active,"6'0""",282,2003-04-17,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ckvl3i75w2bockcqkaxs",LSU,2024,6,189,DET
 24926,TEN,52,James,Williams Sr.,James Williams Sr.,LB,DEF,True,Active,"6'4""",232,2003-02-15,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/r31rpfa1ju3bqddeuhom",Miami,2024,7,242,TEN
 24927,CHI,18,Caleb,Williams,Caleb Williams,QB,OFF,True,Active,"6'1""",226,2001-11-18,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/h4qs11kutwiw7whekmyt",USC,2024,1,1,CHI
 24928,BAL,2,Nate,Wiggins,Nate Wiggins,DB,DEF,True,Active,"6'1""",182,2003-08-28,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ggnkwrepoggazbn1s2ld",Clemson,2024,1,30,BAL
@@ -2387,7 +2387,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 24945,ATL,92,Maason,Smith,Maason Smith,DL,DEF,True,Active,"6'5""",306,2002-10-13,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zornbxwkgz44oi2jwts8",LSU,2024,2,48,JAX
 24947,CAR,0,Ja'Tavion,Sanders,Ja'Tavion Sanders,TE,OFF,True,Active,"6'4""",252,2003-03-27,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/le2akm1cbou170ioctxl",Texas,2024,4,101,CAR
 24949,MIA,44,Chop,Robinson,Chop Robinson,DL,DEF,True,Active,"6'3""",254,2003-01-02,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ewtuqjaehnnkdo1qcwfl",Penn State,2024,1,21,MIA
-24950,DET,2,Ennis,Rakestraw Jr.,Ennis Rakestraw Jr.,DB,DEF,True,Active,"5'11""",188,2002-06-05,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qqwcajwnacksgjhwm4jx",Missouri,2024,2,61,DET
+24950,DET,2,Ennis,Rakestraw Jr.,Ennis Rakestraw Jr.,DB,DEF,True,Active,"5'11""",192,2002-06-05,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qqwcajwnacksgjhwm4jx",Missouri,2024,2,61,DET
 24952,NO,13,Ja'Lynn,Polk,Ja'Lynn Polk,WR,OFF,True,Active,"6'1""",203,2001-04-11,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/w4hcfpfjrpt0fchb0xmm",Washington,2024,2,37,NE
 24953,NYG,1,Malik,Nabers,Malik Nabers,WR,OFF,True,Active,"6'0""",200,2003-07-28,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/w3edoyyuomqlovvp9ixc",LSU,2024,1,6,NYG
 24954,NYJ,15,Adonai,Mitchell,Adonai Mitchell,WR,OFF,True,Active,"6'2""",205,2002-10-08,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hwwacoa3pqapd7pgahfx",Texas,2024,2,52,IND
@@ -2489,7 +2489,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 25132,HOU,88,Jha'Quan,Jackson,Jha'Quan Jackson,WR,OFF,True,Active,"5'9""",188,2000-05-15,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/f4oqjj2aez3lnnt2wego",Tulane,2024,6,182,TEN
 25133,NO,16,Bub,Means,Bub Means,WR,OFF,True,Active,"6'2""",215,2001-01-10,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ombzgoqppbhusiwikupj",Pittsburgh,2024,5,170,NO
 25134,DAL,89,Brevyn,Spann-Ford,Brevyn Spann-Ford,TE,OFF,True,Active,"6'6""",265,1999-12-27,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tsblwzvfsxuvohhfagls",Minnesota,,,,
-25138,ARI,42,Dadrion,Taylor-Demerson,Dadrion Taylor-Demerson,DB,DEF,True,Active,"5'10""",197,2001-01-20,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/sowjjszg6dsa2welwenx",Texas Tech,2024,4,104,ARI
+25138,ARI,42,Dadrion,Taylor-Demerson,Dadrion Taylor-Demerson,DB,DEF,True,Active,"5'10""",200,2001-01-20,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/sowjjszg6dsa2welwenx",Texas Tech,2024,4,104,ARI
 25139,LAC,29,Tarheeb,Still,Tarheeb Still,DB,DEF,True,Active,"6'1""",196,2002-06-09,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/omjsmxcvxrgmkboiauhi",Maryland,2024,5,137,LAC
 25140,CAR,26,Chau,Smith-Wade,Chau Smith-Wade,DB,DEF,True,Active,"5'11""",176,2002-09-17,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zaw1uynft16o6ltvxjpf",Washington State,2024,5,157,CAR
 25141,ARI,87,Tip,Reiman,Tip Reiman,TE,OFF,True,Active,"6'5""",271,2001-09-17,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ep1rsbi0visivscxnezd",Illinois,2024,3,82,ARI
@@ -2510,7 +2510,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 25162,BAL,50,Adisa,Isaac,Adisa Isaac,LB,DEF,True,Active,"6'4""",253,2001-10-04,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fpvlobhp5quijr95riqk",Penn State,2024,3,93,BAL
 25163,SF,6,Malik,Mustapha,Malik Mustapha,DB,DEF,True,Active,"5'10""",206,2002-06-25,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/de6mruukp9ydyppi9ah6",Wake Forest,2024,4,124,SF
 25164,LV,54,Brennan,Jackson,Brennan Jackson,LB,DEF,True,Active,"6'4""",263,2000-10-14,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/aacqz576jq1ykkanftmc",Washington State,2024,5,154,LA
-25165,ARI,16,Max,Melton,Max Melton,DB,DEF,True,Active,"5'11""",187,2002-04-15,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/inf9atuivxldaqlq8xdi",Rutgers,2024,2,43,ARI
+25165,ARI,16,Max,Melton,Max Melton,DB,DEF,True,Active,"5'11""",190,2002-04-15,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/inf9atuivxldaqlq8xdi",Rutgers,2024,2,43,ARI
 25166,SF,25,Patrick,McMorris,Patrick McMorris,DB,DEF,True,Active,"6'0""",206,2001-10-18,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/e9mhvs0g9yq7t7ctwntp",California,2024,6,198,MIA
 25167,CIN,91,McKinnley,Jackson,McKinnley Jackson,DL,DEF,True,Active,"6'2""",330,2001-12-26,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qqi681wzmujua627n1db",Texas A&M,2024,3,97,CIN
 25168,MIN,6,Dwight,McGlothern,Dwight McGlothern,DB,DEF,True,Active,"6'2""",185,2002-02-06,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/x8pdiatwc5de3xsv2sis",Arkansas,,,,
@@ -2567,18 +2567,18 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 25263,SF,48,Tatum,Bethune,Tatum Bethune,LB,DEF,True,Active,"6'1""",230,2001-02-19,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hbmwbevay9amntpkvfbt",Florida State,2024,7,251,SF
 25264,ATL,40,JD,Bertrand,JD Bertrand,LB,DEF,True,Active,"6'1""",230,2000-05-05,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/aiooxohsxjemnkgprgqi",Notre Dame,2024,5,143,ATL
 25267,NYJ,95,Eric,Watts,Eric Watts,DL,DEF,True,Active,"6'5""",277,2000-10-01,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ebgjkljqc8rvtev1iw3r",Connecticut,,,,
-25272,HOU,,Xavier,Thomas,Xavier Thomas,DL,DEF,True,Injured Reserve,"6'2""",250,1999-12-20,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/s2vfncfgbd15gufixlqf",Clemson,2024,5,138,ARI
+25272,,,Xavier,Thomas,Xavier Thomas,DL,DEF,False,Inactive,"6'2""",250,1999-12-20,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/s2vfncfgbd15gufixlqf",Clemson,2024,5,138,ARI
 25274,BUF,56,Javon,Solomon,Javon Solomon,LB,DEF,True,Active,"6'1""",246,2001-01-17,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/a4ytbrhlefwr3ri8ruwu",Troy,2024,5,168,BUF
 25280,JAX,99,Ruke,Orhorhoro,Ruke Orhorhoro,DL,DEF,True,Active,"6'4""",294,2001-10-13,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/erx6ismqu4gmu2dy6hq2",Clemson,2024,2,35,ATL
 25298,LAC,20,Cam,Hart,Cam Hart,DB,DEF,True,Active,"6'2""",207,2000-12-05,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/noczkerfdcdkwl2copl0",Notre Dame,2024,5,140,LAC
-25299,ARI,56,Darius,Robinson,Darius Robinson,DL,DEF,True,Active,"6'5""",285,2001-09-13,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lfmoncmd0jh5hj67eola",Missouri,2024,1,27,ARI
+25299,ARI,56,Darius,Robinson,Darius Robinson,DL,DEF,True,Active,"6'5""",290,2001-09-13,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lfmoncmd0jh5hj67eola",Missouri,2024,1,27,ARI
 25302,TB,18,Josh,Williams,Josh Williams,RB,OFF,True,Active,"5'9""",210,2001-06-09,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/sdsmzjq9e7ccae9imvbm",LSU,,,,
 25304,,,Casey,Washington,Casey Washington,WR,OFF,False,Inactive,"6'0""",205,2001-03-06,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wkoysykj4htld4yajljn",Illinois,2024,6,187,ATL
 25306,DET,19,Dominic,Lovett,Dominic Lovett,WR,OFF,True,Active,"5'10""",185,2002-11-08,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fzxlfb3wl37vyzwfmbmk",Georgia,2025,7,244,DET
 25307,PHI,80,Darius,Cooper,Darius Cooper,WR,OFF,True,Active,"5'11""",210,2001-11-22,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gafypo1xvg1cbkt7hj6b",Tarleton State,,,,
 25313,,,Joshua,Cephus,Joshua Cephus,WR,OFF,False,Inactive,"6'2""",193,2001-03-05,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qgtdsdlwxjm1ek8ebdcj",Texas-San Antonio,,,,
-25320,KC,,Mason,Pline,Mason Pline,TE,OFF,True,Active,"6'7""",260,2000-02-05,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wnd0lmuy6bd5kwvejkyo",Furman,,,,
-25322,DET,26,Jabari,Small,Jabari Small,RB,OFF,True,Active,"5'11""",213,2002-01-31,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qp1dxfvd3pqr1ufz5tu1",Tennessee,,,,
+25320,KC,85,Mason,Pline,Mason Pline,TE,OFF,True,Active,"6'7""",260,2000-02-05,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wnd0lmuy6bd5kwvejkyo",Furman,,,,
+25322,DET,26,Jabari,Small,Jabari Small,RB,OFF,True,Active,"5'11""",208,2002-01-31,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qp1dxfvd3pqr1ufz5tu1",Tennessee,,,,
 25323,TEN,1,Cam,Ward,Cam Ward,QB,OFF,True,Active,"6'2""",219,2002-05-25,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/viadutkbvligsopnd2qn",Miami,2025,1,1,TEN
 25329,NYJ,30,Gee,Scott Jr.,Gee Scott Jr.,WR,OFF,True,Active,"6'3""",238,2000-12-28,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/dhunquwydcerskffrcmk",Ohio State,,,,
 25334,NYJ,37,Qwan'tez,Stiggers,Qwan'tez Stiggers,DB,DEF,True,Active,"6'0""",197,2002-01-08,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/yiiqa5sbaclz4bvnpvul",,2024,5,176,NYJ
@@ -2608,10 +2608,10 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 25452,HOU,44,British,Brooks,British Brooks,RB,OFF,True,Active,"5'11""",225,1999-11-18,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wpjous6xnyvfbuoupdqd",North Carolina,,,,
 25455,BAL,18,Dayton,Wade,Dayton Wade,WR,OFF,True,Active,"5'9""",184,2000-09-08,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jcebht4rbsgbwm5ujhxz",Mississippi,,,,
 25459,CIN,18,Xavier,Johnson,Xavier Johnson,WR,OFF,True,Active,"6'1""",210,1999-05-11,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/lrbygmechihaqjdlfc9o",Ohio State,,,,
-25469,NYG,36,Rico,Payton,Rico Payton,DB,DEF,True,Active,"6'0""",182,1999-11-28,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/heykcojxfu8pgciqrlqp",Pittsburg State (KS),,,,
+25469,NYG,36,Rico,Payton,Rico Payton,DB,DEF,True,Injured Reserve,"6'0""",182,1999-11-28,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/heykcojxfu8pgciqrlqp",Pittsburg State (KS),,,,
 25470,NO,44,Isaiah,Stalbird,Isaiah Stalbird,LB,DEF,True,Active,"6'1""",215,2000-07-18,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/seronol9msa4ijg9saj8",South Dakota State,,,,
 25473,,,Jaylen,Mahoney,Jaylen Mahoney,DB,DEF,False,Inactive,"5'11""",200,2000-11-19,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qoppi1wky18iwlespw07",Vanderbilt,,,,
-25481,BUF,27,Ian,Wheeler,Ian Wheeler,RB,OFF,True,Active,"5'10""",206,2001-09-15,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/urv5fid3lqvd7uj4numc",Howard,,,,
+25481,BUF,27,Ian,Wheeler,Ian Wheeler,RB,OFF,True,Active,"5'11""",205,2001-09-15,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/urv5fid3lqvd7uj4numc",Howard,,,,
 25484,DAL,27,Reddy,Steward,Reddy Steward,DB,DEF,True,Active,"5'11""",178,2001-05-04,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/augbl90tb3qkkev6e0kq",Troy,,,,
 25486,CLE,82,Brenden,Bates,Brenden Bates,TE,OFF,True,Active,"6'5""",255,1999-10-17,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/th1klervgxrienmlierf",Kentucky,,,,
 25490,,,Dee,Williams,Dee Williams,DB,DEF,False,Inactive,"5'10""",190,1999-12-06,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/zkyymroi8fjhac6nfqv7",Tennessee,,,,
@@ -2626,7 +2626,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 25582,NE,24,Dell,Pettus,Dell Pettus,DB,DEF,True,Active,"5'11""",200,2001-06-02,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/omllcau4s0bifkgcxom1",Troy,,,,
 25584,NYJ,25,Jarius,Monroe,Jarius Monroe,DB,DEF,True,Active,"6'2""",205,2000-10-06,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tea6ronjzs4ulorylah1",Tulane,,,,
 25622,LAC,50,Emany,Johnson,Emany Johnson,LB,DEF,True,Active,"6'2""",218,2000-11-17,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/cuupvisgljx3695uowf9",Nevada,,,,
-25628,DET,24,Loren,Strickland,Loren Strickland,DB,DEF,True,Active,"5'10""",202,2000-05-31,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mdjbxwe641g71egv02ru",Ball State,,,,
+25628,DET,24,Loren,Strickland,Loren Strickland,DB,DEF,True,Active,"5'10""",206,2000-05-31,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mdjbxwe641g71egv02ru",Ball State,,,,
 25631,MIA,35,Miles,Battle,Miles Battle,DB,DEF,True,Active,"6'3""",197,2000-01-04,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fkxenwqrq9evl5r7iuch",Utah,,,,
 25635,LAR,21,Cam,Lampkin,Cam Lampkin,DB,DEF,True,Active,"5'11""",174,2001-07-31,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/z5acqxfjpahjqktpcupg",Washington State,,,,
 25642,TB,19,Kameron,Johnson,Kameron Johnson,WR,OFF,True,Active,"5'10""",170,2002-03-17,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ms7auybbkq1nwbd2ev0d",Barton College,,,,
@@ -2718,7 +2718,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 25994,PIT,99,Derrick,Harmon,Derrick Harmon,DL,DEF,True,Active,"6'4""",313,2003-08-03,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/mi9zx7s8bmnyscpo1jmg",Oregon,2025,1,21,PIT
 25995,CAR,11,Nic,Scourton,Nic Scourton,LB,DEF,True,Active,"6'2""",257,2004-08-25,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/iyf5alwnsqxygvayiom5",Texas A&M,2025,2,51,CAR
 25996,SF,98,Mykel,Williams,Mykel Williams,DL,DEF,True,Active,"6'5""",267,2004-06-29,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/glewua5vtcbfvbm6j8s3",Georgia,2025,1,11,SF
-25997,PHI,11,Jihaad,Campbell,Jihaad Campbell,LB,DEF,True,Active,"6'3""",235,2004-02-24,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vjdpuldnh2hhbqjszrx2",Alabama,2025,1,31,PHI
+25997,PHI,30,Jihaad,Campbell,Jihaad Campbell,LB,DEF,True,Active,"6'3""",235,2004-02-24,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/vjdpuldnh2hhbqjszrx2",Alabama,2025,1,31,PHI
 25998,ATL,11,Jalon,Walker,Jalon Walker,LB,DEF,True,Active,"6'2""",245,2004-02-24,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hfon24jti4vkgmvkbiqd",Georgia,2025,1,15,ATL
 26013,SEA,3,Nick,Emmanwori,Nick Emmanwori,DB,DEF,True,Active,"6'3""",220,2004-02-07,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/klniolruih3c5jo9pvjr",South Carolina,2025,2,35,SEA
 26014,BAL,24,Malaki,Starks,Malaki Starks,DB,DEF,True,Active,"6'1""",203,2003-11-13,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/wfdoofktfspnxsclihrf",Georgia,2025,1,27,BAL
@@ -2776,7 +2776,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 26078,LV,26,Darien,Porter,Darien Porter,DB,DEF,True,Active,"6'2""",195,2001-01-06,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ypukflc6tvt4usvyouhk",Iowa State,2025,3,68,LV
 26079,CLE,2,Shedeur,Sanders,Shedeur Sanders,QB,OFF,True,Active,"6'2""",212,2002-02-07,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/joe08hz6to2madpko8zl",Colorado,2025,5,144,CLE
 26080,CLE,35,Raheim,Sanders,Raheim Sanders,RB,OFF,True,Active,"6'0""",230,2002-06-08,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/jkty8m7iqcjjfmrxhfub",South Carolina,,,,
-26081,ATL,82,Antwane,Wells Jr.,Antwane Wells Jr.,WR,OFF,True,Active,"6'0""",205,2001-04-02,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hkykumebe2vwvbvr1vul",Mississippi,,,,
+26081,ATL,82,Antwane,Wells Jr.,Antwane Wells Jr.,WR,OFF,True,Active,"6'1""",207,2001-04-02,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/hkykumebe2vwvbvr1vul",Mississippi,,,,
 26082,NYG,6,Jaxson,Dart,Jaxson Dart,QB,OFF,True,Active,"6'2""",223,2003-05-13,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/n6uymxssgiicjmxkzxoc",Mississippi,2025,1,25,NYG
 26083,MIN,12,Max,Brosmer,Max Brosmer,QB,OFF,True,Active,"6'2""",218,2001-03-28,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/sp7hya1uwgvty3grdnjq",Minnesota,,,,
 26084,NYJ,4,Brady,Cook,Brady Cook,QB,OFF,True,Active,"6'2""",215,2001-10-12,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/h8dnpq2fikpgnrnfiapx",Missouri,,,,
@@ -2872,19 +2872,19 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 26219,BUF,71,Tommy,Akingbesote,Tommy Akingbesote,DL,DEF,True,Active,"6'4""",316,2003-02-25,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/bgyqqzyyprqdpjhhufqf",Maryland,2025,7,247,DAL
 26220,LAR,57,Ty,Hamilton,Ty Hamilton,DL,DEF,True,Active,"6'3""",301,2002-04-15,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ehyuqjfrgtdsallsvoo0",Ohio State,2025,5,148,LA
 26222,PHI,95,Ty,Robinson,Ty Robinson,DL,DEF,True,Active,"6'5""",288,2001-05-03,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/qsrpqkqp4bqrtpgk6bqa",Nebraska,2025,4,111,PHI
-26224,DET,91,Tyleik,Williams,Tyleik Williams,DL,DEF,True,Active,"6'3""",328,2003-02-25,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/emppyzljgfew4i1qmdhb",Ohio State,2025,1,28,DET
+26224,DET,91,Tyleik,Williams,Tyleik Williams,DL,DEF,True,Active,"6'3""",325,2003-02-25,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/emppyzljgfew4i1qmdhb",Ohio State,2025,1,28,DET
 26225,NYJ,94,Tyler,Baron,Tyler Baron,DL,DEF,True,Active,"6'4""",258,2001-10-22,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/v9mbzoaeie7jm6jt4gdx",Miami,2025,5,176,NYJ
 26249,IND,93,Tim,Smith,Tim Smith,DL,DEF,True,Active,"6'4""",306,2002-08-09,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tiipr2drqchrxgsjslnv",Alabama,2025,6,190,IND
 26250,,,Lenny,Krieg,Lenny Krieg,K,ST,False,Inactive,"6'2""",214,2002-08-05,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gxhpy5ntqhgmcwwzn9do",,,,,
 26254,MIA,15,Cam,Miller,Cam Miller,QB,OFF,True,Active,"6'1""",211,2001-06-18,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/kzi3uhytwrzsdjgi8vel",North Dakota State,2025,6,215,LV
-26255,NO,18,Hunter,Dekkers,Hunter Dekkers,QB,OFF,True,Active,"6'3""",215,2001-07-04,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fcuzrfcbmtqlxksgmg7i",Iowa Western CC,,,,
+26255,NO,18,Hunter,Dekkers,Hunter Dekkers,QB,OFF,True,Active,"6'1""",210,2001-07-04,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/fcuzrfcbmtqlxksgmg7i",Iowa Western CC,,,,
 26256,DET,17,Dan,Jackson,Dan Jackson,DB,DEF,True,Active,"6'1""",195,2000-11-30,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/asdfxl59enzyl5rviu1r",Georgia,2025,7,230,DET
 26257,NYG,38,Korie,Black,Korie Black,DB,DEF,True,Active,"6'0""",190,2002-06-22,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/ulzvk0ytwjmtrqemlmhd",Oklahoma State,2025,7,246,NYG
 26259,WAS,22,Jacory,Croskey-Merritt,Jacory Croskey-Merritt,RB,OFF,True,Active,"5'11""",208,2001-04-12,4,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/tklzj7zzve1t4z2hhr1g",Arizona,2025,7,245,WAS
 26260,NE,91,Elijah,Ponder,Elijah Ponder,LB,DEF,True,Active,"6'3""",261,2002-08-24,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pshxciepzu7pcditmb9a",Cal Poly (San Luis Obispo),,,,
 26274,MIN,85,Ben,Yurosek,Ben Yurosek,TE,OFF,True,Active,"6'4""",251,2002-03-17,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/umrpo7rhywbzctgdb109",Georgia,,,,
 26279,,,Tommy,Mellott,Tommy Mellott,WR,OFF,False,Inactive,"6'0""",208,2001-10-16,0,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/bflux3gzochpkwbpitxt",Montana State,2025,6,213,LV
-26281,DET,13,Jackson,Meeks,Jackson Meeks,WR,OFF,True,Active,"6'2""",218,2003-03-24,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pbwk9dsn0fiwkms8jqvc",Syracuse,,,,
+26281,DET,13,Jackson,Meeks,Jackson Meeks,WR,OFF,True,Active,"6'2""",235,2003-03-24,1,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/pbwk9dsn0fiwkms8jqvc",Syracuse,,,,
 26289,ATL,38,Nathan,Carter,Nathan Carter,RB,OFF,True,Active,"5'10""",202,2002-05-22,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/eosjwyv1vlsfkztvgtnd",Michigan State,,,,
 26297,DAL,25,Trikweze,Bridges,Trikweze Bridges,DB,DEF,True,Active,"6'2""",200,2000-09-20,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/gjjfpzprpesl0q2ujavn",Florida,2025,7,256,LAC
 26299,PIT,34,Donte,Kent,Donte Kent,DB,DEF,True,Active,"5'10""",189,2001-09-28,3,"https://static.www.nfl.com/image/upload/f_auto,q_auto/league/el6gr9mor08r0kayyhzc",Central Michigan,2025,7,229,PIT
@@ -2985,13 +2985,13 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 26883,DEN,42,Taurean,York,Taurean York,LB,DEF,True,Active,"5'10""",226,2005-06-21,0,,Texas A&M,,,,
 26884,MIN,41,Jake,Golday,Jake Golday,LB,DEF,True,Active,"6'4""",240,2003-05-23,0,,Cincinnati,,,,
 26885,PHI,47,Deontae,Lawson,Deontae Lawson,LB,DEF,True,Active,"6'3""",226,2003-02-11,0,,Alabama,,,,
-26886,BAL,9,Zion,Young,Zion Young,DL,DEF,True,Active,"6'5""",262,2004-03-18,0,,Missouri,,,,
+26886,BAL,9,Zion,Young,Zion Young,LB,DEF,True,Active,"6'5""",262,2004-03-18,0,,Missouri,,,,
 26889,MIN,97,Domonique,Orange,Domonique Orange,DL,DEF,True,Active,"6'2""",322,2004-03-11,0,,Iowa State,,,,
 26890,PIT,23,Daylen,Everette,Daylen Everette,DB,DEF,True,Active,"6'1""",196,2004-05-06,0,,Georgia,,,,
 26891,ATL,56,Harold,Perkins Jr.,Harold Perkins Jr.,LB,DEF,True,Active,"6'0""",223,2004-09-10,0,,LSU,,,,
 26902,LAR,96,Tim,Keenan III,Tim Keenan III,DL,DEF,True,Active,"6'1""",327,2002-12-09,0,,Alabama,,,,
 26903,DET,50,Skyler,Gill-Howard,Skyler Gill-Howard,DL,DEF,True,Active,"6'0""",280,2002-10-13,0,,Texas Tech,,,,
-26908,DET,9,Derrick,Moore,Derrick Moore,DL,DEF,True,Active,"6'3""",255,2002-12-06,0,,Michigan,,,,
+26908,DET,9,Derrick,Moore,Derrick Moore,DL,DEF,True,Active,"6'3""",260,2002-12-06,0,,Michigan,,,,
 26909,ATL,17,Zachariah,Branch,Zachariah Branch,WR,OFF,True,Active,"5'10""",180,2004-03-29,0,,Georgia,,,,
 26914,CLE,97,Logan,Fano,Logan Fano,DL,DEF,True,Active,"6'4""",252,2002-06-19,0,,Utah,,,,
 26917,MIA,19,Kyle,Louis,Kyle Louis,LB,DEF,True,Active,"6'0""",220,2004-03-09,0,,Pittsburgh,,,,
@@ -3001,7 +3001,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 26929,JAX,90,Wesley,Williams,Wesley Williams,DL,DEF,True,Active,"6'3""",256,2004-09-22,0,,Duke,,,,
 26931,WAS,16,Athan,Kaliakmanis,Athan Kaliakmanis,QB,OFF,True,Active,"6'2""",216,2003-08-20,0,,Rutgers,,,,
 26932,LV,30,Mike,Washington Jr.,Mike Washington Jr.,RB,OFF,True,Active,"6'2""",228,2003-06-03,0,"https://static.www.nfl.com/image/private/f_auto,q_auto/league/mv0tazy4ajfudzgcklqr",Alabama,1975,3,53,BAL
-26934,DET,2,Luke,Altmyer,Luke Altmyer,QB,OFF,True,Active,"6'1""",210,2002-10-22,0,,Illinois,,,,
+26934,DET,2,Luke,Altmyer,Luke Altmyer,QB,OFF,True,Active,"6'1""",213,2002-10-22,0,,Illinois,,,,
 26936,LAR,38,Dan,Villari,Dan Villari,TE,OFF,True,Active,"6'4""",243,2002-06-29,0,,Syracuse,,,,
 26937,NYJ,35,Caullin,Lacy,Caullin Lacy,WR,OFF,True,Active,"5'9""",183,2001-12-22,0,,Louisville,,,,
 26938,CHI,87,Sam,Roush,Sam Roush,TE,OFF,True,Active,"6'5""",267,2003-09-06,0,,Stanford,,,,
@@ -3009,6 +3009,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 26940,KC,84,John Michael,Gyllenborg,John Michael Gyllenborg,TE,OFF,True,Active,"6'5""",251,2002-08-07,0,,Wyoming,,,,
 26942,IND,20,Seth,McGowan,Seth McGowan,RB,OFF,True,Active,"6'0""",223,2001-10-23,0,,Kentucky,,,,
 26943,JAX,87,Nate,Boerkircher,Nate Boerkircher,TE,OFF,True,Active,"6'5""",245,2001-09-04,0,,Texas A&M,,,,
+26944,ATL,86,Vinny,Anthony II,Vinny Anthony II,WR,OFF,True,Active,"6'0""",190,2003-06-27,0,,Wisconsin,,,,
 26945,ARI,82,Reggie,Virgil,Reggie Virgil,WR,OFF,True,Active,"6'3""",187,2004-05-14,0,,Texas Tech,,,,
 26948,CHI,81,Zavion,Thomas,Zavion Thomas,WR,OFF,True,Active,"5'10""",190,2004-02-14,0,,LSU,,,,
 26949,LAR,33,Dean,Connors,Dean Connors,RB,OFF,True,Active,"5'11""",206,2003-08-29,0,,Houston,,,,
@@ -3088,7 +3089,7 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 28149,ATL,32,Cash,Jones,Cash Jones,RB,OFF,True,Active,"5'11""",195,2002-04-05,0,,Georgia,,,,
 28161,CLE,48,Carsen,Ryan,Carsen Ryan,TE,OFF,True,Active,"6'3""",255,2003-08-21,0,,BYU,,,,
 28180,NO,63,Michael,Heldman,Michael Heldman,DL,DEF,True,Active,"6'3""",268,2003-01-02,0,,Central Michigan,,,,
-28181,DET,52,Tyre,West,Tyre West,DL,DEF,True,Active,"6'1""",278,2003-01-18,0,,Tennessee,,,,
+28181,DET,52,Tyre,West,Tyre West,DL,DEF,True,Active,"6'1""",290,2003-01-18,0,,Tennessee,,,,
 28182,JAX,58,Zach,Durfee,Zach Durfee,DL,DEF,True,Active,"6'5""",258,2001-10-05,0,,Washington,,,,
 28186,PHI,50,Keyshawn,James-Newby,Keyshawn James-Newby,LB,DEF,True,Active,"6'1""",240,2002-08-08,0,,New Mexico,,,,
 28189,CAR,46,Jackson,Kuwatch,Jackson Kuwatch,LB,DEF,True,Active,"6'4""",232,2003-05-19,0,,Miami (Ohio),,,,
@@ -3098,3 +3099,4 @@ sportsdataio_id,team_key,number,first_name,last_name,full_name,position,pos_cate
 28325,CHI,30,Coleman,Bennett,Coleman Bennett,RB,OFF,True,Active,"5'11""",185,2002-10-03,0,,Kennesaw State,,,,
 28351,DAL,43,Dominic,Richardson,Dominic Richardson,RB,OFF,True,Active,"6'0""",204,2001-04-12,0,,Tulsa,,,,
 28463,NE,39,Myles,Montgomery,Myles Montgomery,RB,OFF,True,Active,"5'10""",205,2003-04-04,0,,UCF,,,,
+28585,NO,89,Brock,Rechsteiner,Brock Rechsteiner,WR,OFF,True,Active,"6'2""",225,2002-08-21,0,,Jacksonville State,,,,

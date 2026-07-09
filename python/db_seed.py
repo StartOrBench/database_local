@@ -343,9 +343,9 @@ def seed_player_stats(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         if not cur.fetchone()[0]:
             raise Exception('nfl_player_weekly_stats table does not exist. Run schema files first.')
 
-        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='nfl_player_season_stats')")
+        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='nfl_player_seasonal_stats')")
         if not cur.fetchone()[0]:
-            raise Exception('nfl_player_season_stats table does not exist. Run schema files first.')
+            raise Exception('nfl_player_seasonal_stats table does not exist. Run schema files first.')
 
         query = 'select player_id, gsis_id from nfl_player_id_link'
         cur.execute(query)
@@ -387,7 +387,7 @@ def seed_player_stats(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
             copy.write(weekly_stats.to_csv(index=False))
 
         season_query = '''
-        COPY nfl_player_season_stats (
+        COPY nfl_player_seasonal_stats (
             player_id,season,season_type,team,games,completions,attempts,passing_yards,passing_tds,passing_interceptions,sacks_suffered,
             sack_yards_lost,sack_fumbles,sack_fumbles_lost,passing_air_yards,passing_yards_after_catch,passing_first_downs,passing_epa,
             passing_cpoe,passing_2pt_conversions,pacr,carries,rushing_yards,rushing_tds,rushing_fumbles,rushing_fumbles_lost,rushing_first_downs,
@@ -413,15 +413,15 @@ def seed_player_stats(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         count = cur.fetchone()[0]
         print(f'Seeded nfl_player_weekly_stats with {count} records')
 
-        query = 'SELECT COUNT(*) FROM nfl_player_season_stats'
+        query = 'SELECT COUNT(*) FROM nfl_player_seasonal_stats'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded nfl_player_season_stats with {count} records')
+        print(f'Seeded nfl_player_seasonal_stats with {count} records')
 
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding nfl_player_week_stats or nfl_player_season_stats: {e}')
+        print(f'Error seeding nfl_player_week_stats or nfl_player_seasonal_stats: {e}')
         conn.rollback()
         raise e
 
