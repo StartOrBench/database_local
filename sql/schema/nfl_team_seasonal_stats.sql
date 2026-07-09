@@ -1,4 +1,5 @@
-create table if not exists nfl_team_seasonal_stats (
+create table if not exists nfl_team_seasonal_stats
+ (
     team_id uuid,
     season int,
     season_type text,
