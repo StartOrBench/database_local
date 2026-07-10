@@ -30,9 +30,9 @@ SQL_DIR = BASE_DIR / "sql"
 # Use relative paths from SQL_DIR (or absolute paths if you want).
 RUN_ORDER: Sequence[Path] = [
     # Tables to be built
-    Path("schema/nfl_player_id_link.sql"),
-    Path("schema/fantasy_leagues.sql"),
-    Path("schema/users.sql"),
+    Path("schema/v1__nfl_player_id_link.sql"),
+    Path("schema/v2__fantasy_leagues.sql"),
+    Path("schema/v3__users.sql"),
     Path("schema/roles.sql"),
     Path("schema/user_roles.sql"),
     Path("schema/nfl_team_info.sql"),
