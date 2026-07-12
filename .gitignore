@@ -8,3 +8,22 @@
 
 # DataGrip
 .idea/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# CSV data (only CSVs already tracked in git are kept; new/regenerated ones are ignored)
+csv/*.csv

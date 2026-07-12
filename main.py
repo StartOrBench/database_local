@@ -1,41 +1,61 @@
 import sys
-
-from python import db_destroy, db_fresh, db_setup, data_fetch, nfl_data_cleaning, db_seed, db_create, db_clear
+import questionary
+from python import (
+    db_destroy,
+    db_fresh,
+    db_setup,
+    data_fetch,
+    nfl_data_cleaning,
+    db_seed,
+    db_create,
+    db_clear,
+)
 from dataclasses import dataclass
 from typing import Callable
 
+
+# --- Action handlers ---------------------------------------------------------
+
 def destroy_db() -> None:
-    print("Clearing DB...")
-    if input("Taking this action will wipe all data. Type 'yes' to confirm: ").strip() != "yes":
+    if not questionary.confirm(
+        "Taking this action will wipe all data. Are you sure?",
+        default=False,
+    ).ask():
         print("Aborted.")
         return
-
+    print("Destroying DB...")
     db_destroy.main()
-    print("DB cleared.")
+    print("DB destroyed.")
+
+
+def clear_db() -> None:
+    if not questionary.confirm(
+        "Taking this action will remove all values from tables. Are you sure?",
+        default=False,
+    ).ask():
+        print("Aborted.")
+        return
+    print("Wiping DB...")
+    db_clear.main()
+    print("Finished :)")
+
 
 def create_new_db() -> None:
     print("Creating new DB...")
     db_create.main()
     print("Finished :)")
 
-def clear_db() -> None:
-    if input("Taking this action will remove all values from tables. Types 'yes' to confirm:").strip() != "yes":
-        print("Aborted")
-        return
-    print("Wiping DB...")
-    db_clear.main()
-    print("Finished :)")
 
 def seed_db() -> None:
-    print("Seeding DB... ")
+    print("Seeding DB...")
     data_fetch.main()
     nfl_data_cleaning.main()
     db_seed.main()
-
     print("Finished :)")
 
+
 def pull_new_week() -> None:
-    print("Pulling new week... TO DO ")
+    print("Pulling new week... TO DO")
 
 
 # --- Menu wiring -------------------------------------------------------------
@@ -43,7 +63,8 @@ def pull_new_week() -> None:
 @dataclass(frozen=True)
 class MenuItem:
     label: str
-    action:Callable[[], None]
+    action: Callable[[], None]
+
 
 MENU: list[MenuItem] = [
     MenuItem("Destroy DB", destroy_db),
@@ -53,32 +74,33 @@ MENU: list[MenuItem] = [
     MenuItem("Pull New Week", pull_new_week),
 ]
 
-def render_menu() -> None:
-    print("\n=== SOB Admin ===")
-    for i, item in enumerate(MENU, start=1):
-        print(f"{i}. {item.label}")
-    print("   0. Exit")
+EXIT = "Exit"
 
 
 def main() -> None:
+    labels = [item.label for item in MENU]
     while True:
-        render_menu()
-        choice = input("> ").strip()
-        if choice in ("0", "q", "quit", "exit", "end"):
+        choice = questionary.select(
+            "=== SOB Admin ===",
+            choices=[*labels, EXIT],
+        ).ask()
+
+        # None = user pressed Ctrl-C at the menu
+        if choice is None or choice == EXIT:
             print("Bye.")
             break
-        if not choice.isdigit() or not (1<= int(choice) <= len(MENU)):
-            print("Invalid choice, try again.")
-            continue
-        item = MENU[int(choice) -1]
+
+        item = next(m for m in MENU if m.label == choice)
         try:
             item.action()
         except KeyboardInterrupt:
             print("\nCancelled.")
         except Exception as e:
-            print(f"Error running '{item.label}: {e}")
+            # don't let one failed action kill the loop
+            print(f"Error running '{item.label}': {e}")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     try:
         main()
     except (KeyboardInterrupt, EOFError):

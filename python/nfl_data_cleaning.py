@@ -124,7 +124,12 @@ def clean_nfl_player_weekly_stats(df: pd.DataFrame) -> None:
                  'kickoff_returns', 'kickoff_return_yards', 'fg_made', 'fg_att', 'fg_missed', 'fg_blocked', 'fg_long',
                  'fg_made_0_19', 'fg_made_20_29', 'fg_made_30_39', 'fg_made_40_49', 'fg_made_50_59', 'fg_made_60_',
                  'fg_missed_0_19', 'fg_missed_20_29', 'fg_missed_30_39', 'fg_missed_40_49', 'fg_missed_50_59', 'fg_missed_60_',
-                 'fg_made_distance', 'fg_missed_distance', 'fg_blocked_distance', 'pat_made', 'pat_att', 'pat_missed', 'pat_blocked']
+                 'fg_made_distance', 'fg_missed_distance', 'fg_blocked_distance', 'pat_made', 'pat_att', 'pat_missed', 'pat_blocked',
+                 'passing_10', 'passing_16', 'passing_20', 'passing_40', 'rushing_10', 'rushing_12', 'rushing_20', 'rushing_40',
+                 'receiving_10', 'receiving_16', 'receiving_20', 'receiving_40', 'fumbles_forced_by_opp', 'fumbles_not_forced',
+                 'fumbles_out_of_bounds', 'fumbles_total', 'fumbles_lost_total', 'pt_att', 'pt_blocked', 'pt_long', 'pt_yards',
+                 'pt_inside_20', 'pt_out_of_bounds', 'pt_downed', 'pt_touchback', 'pt_fair_caught', 'pt_returned',
+                 'pt_return_yards', 'pt_return_tds', 'pt_net_yards']
         # fillna(0) before astype(int): NFL counting stats are 0 when absent, and this keeps the
         # CSV free of blanks/decimals so db_seed's read_csv re-infers int (not float -> "0.0").
         df[int_cols] = df[int_cols].fillna(0).astype(int)
@@ -166,7 +171,12 @@ def clean_nfl_player_season_stats(df: pd.DataFrame) -> None:
                     'kickoff_returns', 'kickoff_return_yards', 'fg_made', 'fg_att', 'fg_missed', 'fg_blocked', 'fg_long',
                     'fg_made_0_19', 'fg_made_20_29', 'fg_made_30_39', 'fg_made_40_49', 'fg_made_50_59', 'fg_made_60_',
                     'fg_missed_0_19', 'fg_missed_20_29', 'fg_missed_30_39', 'fg_missed_40_49', 'fg_missed_50_59', 'fg_missed_60_',
-                    'fg_made_distance', 'fg_missed_distance', 'def_sack_yards', 'fg_blocked_distance', 'pat_made', 'pat_att', 'pat_missed', 'pat_blocked']
+                    'fg_made_distance', 'fg_missed_distance', 'def_sack_yards', 'fg_blocked_distance', 'pat_made', 'pat_att', 'pat_missed', 'pat_blocked',
+                    'passing_10', 'passing_16', 'passing_20', 'passing_40', 'rushing_10', 'rushing_12', 'rushing_20', 'rushing_40',
+                    'receiving_10', 'receiving_16', 'receiving_20', 'receiving_40', 'fumbles_forced_by_opp', 'fumbles_not_forced',
+                    'fumbles_out_of_bounds', 'fumbles_total', 'fumbles_lost_total', 'pt_att', 'pt_blocked', 'pt_long', 'pt_yards',
+                    'pt_inside_20', 'pt_out_of_bounds', 'pt_downed', 'pt_touchback', 'pt_fair_caught', 'pt_returned',
+                    'pt_return_yards', 'pt_return_tds', 'pt_net_yards']
         df[int_cols] = df[int_cols].fillna(0).astype(int)
 
         float_cols = ['passing_epa', 'passing_cpoe', 'pacr', 'rushing_epa', 'receiving_epa', 'racr', 'target_share',
@@ -195,7 +205,12 @@ def clean_nfl_team_weekly_stats(df: pd.DataFrame):
                  'carries', 'rushing_yards', 'rushing_tds', 'rushing_fumbles', 'rushing_fumbles_lost', 'rushing_first_downs',
                  'rushing_2pt_conversions', 'receptions', 'targets', 'receiving_yards', 'receiving_tds',
                  'receiving_fumbles', 'receiving_fumbles_lost', 'receiving_air_yards', 'receiving_yards_after_catch',
-                 'receiving_first_downs', 'receiving_2pt_conversions', 'special_teams_tds', 'def_sack_yards', 'timeouts', 'fg_long']
+                 'receiving_first_downs', 'receiving_2pt_conversions', 'special_teams_tds', 'def_sack_yards', 'timeouts', 'fg_long',
+                 'passing_10', 'passing_16', 'passing_20', 'passing_40', 'rushing_10', 'rushing_12', 'rushing_20', 'rushing_40',
+                 'receiving_10', 'receiving_16', 'receiving_20', 'receiving_40', 'fumbles_forced_by_opp', 'fumbles_not_forced',
+                 'fumbles_out_of_bounds', 'fumbles_total', 'fumbles_lost_total', 'pt_att', 'pt_blocked', 'pt_long', 'pt_yards',
+                 'pt_inside_20', 'pt_out_of_bounds', 'pt_downed', 'pt_touchback', 'pt_fair_caught', 'pt_returned',
+                 'pt_return_yards', 'pt_return_tds', 'pt_net_yards']
         df[int_cols] = df[int_cols].fillna(0).astype(int)
 
         float_cols = ['passing_epa', 'passing_cpoe', 'rushing_epa', 'receiving_epa','def_sacks','fg_pct', 'pat_pct']
@@ -222,7 +237,12 @@ def clean_nfl_team_seasonal_stats(df: pd.DataFrame):
                  'carries', 'rushing_yards', 'rushing_tds', 'rushing_fumbles', 'rushing_fumbles_lost', 'rushing_first_downs',
                  'rushing_2pt_conversions', 'receptions', 'targets', 'receiving_yards', 'receiving_tds',
                  'receiving_fumbles', 'receiving_fumbles_lost', 'receiving_air_yards', 'receiving_yards_after_catch',
-                 'receiving_first_downs', 'receiving_2pt_conversions', 'special_teams_tds', 'def_sack_yards', 'timeouts']
+                 'receiving_first_downs', 'receiving_2pt_conversions', 'special_teams_tds', 'def_sack_yards', 'timeouts',
+                 'passing_10', 'passing_16', 'passing_20', 'passing_40', 'rushing_10', 'rushing_12', 'rushing_20', 'rushing_40',
+                 'receiving_10', 'receiving_16', 'receiving_20', 'receiving_40', 'fumbles_forced_by_opp', 'fumbles_not_forced',
+                 'fumbles_out_of_bounds', 'fumbles_total', 'fumbles_lost_total', 'pt_att', 'pt_blocked', 'pt_long', 'pt_yards',
+                 'pt_inside_20', 'pt_out_of_bounds', 'pt_downed', 'pt_touchback', 'pt_fair_caught', 'pt_returned',
+                 'pt_return_yards', 'pt_return_tds', 'pt_net_yards']
         df[int_cols] = df[int_cols].fillna(0).astype(int)
 
         float_cols = ['passing_epa', 'passing_cpoe', 'rushing_epa', 'receiving_epa','def_sacks', 'fg_pct', 'pat_pct']
