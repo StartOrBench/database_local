@@ -24,7 +24,7 @@ def get_user_leagues(username, season):
 
             # Writes to file what Sleeper returns when getting the leagues they were affiliated with that year. Include
             # information that could be useful like league name, draft id, league scoring settings, etc.
-            with open('../json/user_leagues_response.json', 'w') as write_file:
+            with open('../json/sleeper/user_leagues_response.json', 'w') as write_file:
                 json.dump(user_leagues_json, write_file)
 
             leagues = [
@@ -36,13 +36,13 @@ def get_user_leagues(username, season):
             ]
 
             #Call to get rosters within league
-            get_user_roster(leagues, client)
+            get_rosters(leagues, client)
 
         except Exception as e:
             print(e)
 
 #Gets rosters of all teams in league
-def get_user_roster(leagues, client):
+def get_rosters(leagues, client):
     try:
         for league in leagues:
             league_id = league['league_id']
@@ -53,7 +53,7 @@ def get_user_roster(leagues, client):
 
             #Writes JSON for what Sleeper returns when grabbing rosters from a specific league. Players on roster,
             #record, points scored, etc.
-            with open('league_' + league_id + '_rosters_response.json', 'w') as write_file:
+            with open('../json/sleeper/league_' + league_id + '_rosters_response.json', 'w') as write_file:
                 json.dump(league_rosters_response, write_file)
 
             team_info_response = client.get(base_url + user_team_url.replace('<league_id>', league_id),
@@ -61,7 +61,7 @@ def get_user_roster(leagues, client):
             team_info_response.raise_for_status()
             team_info = team_info_response.json()
 
-            with open('league_' + league_id + '_team_info.json', 'w') as write_file:
+            with open('../json/sleeper/league_' + league_id + '_team_info.json', 'w') as write_file:
                 json.dump(team_info, write_file)
 
     except Exception as e:
