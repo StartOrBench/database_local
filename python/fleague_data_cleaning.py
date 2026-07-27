@@ -1,3 +1,9 @@
+import pandas as pd
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+CSV_DIR = BASE_DIR / 'csv'
+JSON_DIR = BASE_DIR / 'json'
 def clean_sleeper_user_league(df: pd.DataFrame) -> None:
     try:
         df = df[['league_id', 'season', 'name', 'roster_positions', 'total_rosters', 'scoring_settings', 'draft_id']]
