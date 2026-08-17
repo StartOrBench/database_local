@@ -130,8 +130,6 @@ def clean_nfl_player_weekly_stats(df: pd.DataFrame) -> None:
                  'fumbles_out_of_bounds', 'fumbles_total', 'fumbles_lost_total', 'pt_att', 'pt_blocked', 'pt_long', 'pt_yards',
                  'pt_inside_20', 'pt_out_of_bounds', 'pt_downed', 'pt_touchback', 'pt_fair_caught', 'pt_returned',
                  'pt_return_yards', 'pt_return_tds', 'pt_net_yards']
-        # fillna(0) before astype(int): NFL counting stats are 0 when absent, and this keeps the
-        # CSV free of blanks/decimals so db_seed's read_csv re-infers int (not float -> "0.0").
         df[int_cols] = df[int_cols].fillna(0).astype(int)
 
         float_cols = ['passing_epa', 'passing_cpoe', 'pacr', 'rushing_epa', 'receiving_epa', 'racr', 'target_share',
@@ -263,7 +261,7 @@ def clean_nfl_team_seasonal_stats(df: pd.DataFrame):
 def main():
     clean_player_ids(pd.read_csv(CSV_DIR / 'nfl/playerids.csv'))
     clean_teams(pd.read_csv(CSV_DIR / 'nfl/team_info.csv'), pd.read_csv(CSV_DIR / 'nfl/AllTeams.csv'))
-    clean_players(pd.read_csv(CSV_DIR / 'nfl/player_info.csv'), pd.read_csv(CSV_DIR / 'nfl/AllPlayers.csv'), pd.read_csv(CSV_DIR / 'playerids.csv'))
+    clean_players(pd.read_csv(CSV_DIR / 'nfl/player_info.csv'), pd.read_csv(CSV_DIR / 'nfl/AllPlayers.csv'), pd.read_csv(CSV_DIR / 'nfl/playerids.csv'))
     clean_nfl_player_weekly_stats(pd.read_csv(CSV_DIR / 'nfl/player_weekly_stats.csv', low_memory=False))
     clean_nfl_player_season_stats(pd.read_csv(CSV_DIR / 'nfl/player_seasonal_stats.csv', low_memory=False))
     clean_nfl_team_weekly_stats(pd.read_csv(CSV_DIR / 'nfl/team_weekly_stats.csv', low_memory=False))

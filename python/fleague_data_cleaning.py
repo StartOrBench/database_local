@@ -19,7 +19,7 @@ def clean_sleeper_user_league(df: pd.DataFrame) -> None:
         pass
 
     try:
-        if df.to_csv(CSV_DIR / 'SleeperUserLeagues.csv', index=False) is None:
+        if df.to_csv(CSV_DIR / 'sleeper/SleeperUserLeagues.csv', index=False) is None:
             print('Sleeper user leagues successfully cleaned and saved.')
     except Exception as e:
         print(f'Error saving cleaned sleeper user leagues data: {e}. File not written and script continued.')
@@ -48,10 +48,10 @@ def clean_sleeper_league(df: pd.DataFrame, df2: pd.DataFrame) -> None:
         pass
 
     try:
-        if df.to_csv(CSV_DIR / ('SleeperLeague' + str(df['league_id'][0]) + 'Rosters.csv'), index=False) is None:
+        if df.to_csv(CSV_DIR / ('sleeper/SleeperLeague' + str(df['league_id'][0]) + 'Rosters.csv'), index=False) is None:
             print('Sleeper league rosters successfully cleaned and saved.')
 
-            if metadata.to_csv(CSV_DIR / ('SleeperLeague' + str(df['league_id'][0]) + 'TeamInfo.csv'), index=True) is None:
+            if metadata.to_csv(CSV_DIR / ('sleeper/SleeperLeague' + str(df['league_id'][0]) + 'TeamInfo.csv'), index=True) is None:
                 print('Sleeper league team info successfully cleaned and saved.')
     except Exception as e:
         print(f'Error saving cleaned sleeper league data: {e}. File not written and script continued.')
