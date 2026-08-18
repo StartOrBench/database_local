@@ -1,3 +1,3 @@
-league_id,season,league_name,roster_size,num_teams,league_rules,draft_id
-1264570833662115840,2025,The Goodfellas,20,8,1,1264570833662115841
-1180943907843325952,2025,Doja cat so sexy,20,10,1,1180943907843325953
+league_id,season,league_name,roster_size,num_teams,league_rules,draft_id,current_week
+1389319512200847360,2026,Dynasty 10 Man,22,10,1,1389319513140396032,0
+1319076337654202368,2026,Doja cat so sexy,20,10,1,1319076337662570496,0
