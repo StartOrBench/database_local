@@ -209,7 +209,7 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
         '''
         query = '''
                     COPY fantasy_leagues (
-                        league_id, season, league_name, roster_size, num_teams, league_rules, draft_id
+                        league_id, season, league_name, roster_size, num_teams, current_week, league_rules, draft_id
                     )
                     FROM STDIN WITH CSV HEADER
                     '''

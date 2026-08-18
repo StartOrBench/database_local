@@ -6,12 +6,12 @@ CSV_DIR = BASE_DIR / 'csv'
 JSON_DIR = BASE_DIR / 'json'
 def clean_sleeper_user_league(df: pd.DataFrame) -> None:
     try:
-        df = df[['league_id', 'season', 'name', 'roster_positions', 'total_rosters', 'scoring_settings', 'draft_id']]
+        df = df[['league_id', 'season', 'name', 'roster_positions', 'total_rosters','scoring_settings', 'draft_id']]
         df['roster_positions'] = df['roster_positions'].apply(lambda x: len(x) if x is not None else 0)
         df['scoring_settings'] = 1 #eventually this reads the settings but for now...
         df = df.rename(columns={'name':'league_name', 'roster_positions':'roster_size', 'total_rosters':'num_teams',
                                 'scoring_settings':'league_rules'})
-        df['current_week'] = 0
+        df.insert(5, 'current_week', 0)
 
     except Exception as e:
         print(f'Error altering sleeper_user_leagues dataframe: {e}. File unchanged and script continued. '
@@ -32,7 +32,9 @@ def clean_sleeper_league(df: pd.DataFrame, df2: pd.DataFrame) -> None:
         metadata = metadata[['fpts', 'wins', 'losses']]
         names = df2[['user_id', 'display_name', 'metadata']].set_index(['user_id', 'display_name'])
         names = names['metadata'].apply(pd.Series)
-        names = names[['team_name']]
+        names = names[['team_name']].reset_index(drop=False)
+        names['team_name'] = names['team_name'].fillna("Team " + names['display_name'])
+        names = names.set_index(['user_id', 'display_name'])
         metadata = pd.merge(metadata, names, left_index=True, right_index=True, how='left')
 
         df = df[['league_id', 'owner_id', 'players', 'starters']]
