@@ -32,7 +32,7 @@ def clean_player_ids(df: pd.DataFrame) -> None:
         return
 
     try:
-        if df.to_csv(CSV_DIR / 'playerids.csv', index=False) is None:
+        if df.to_csv(CSV_DIR / 'nfl/playerids.csv', index=False) is None:
             print('Player ids successfully cleaned and saved.')
     except Exception as e:
         print(f'Error saving cleaned player ids data: {e}. File not written and script continued.')
@@ -63,7 +63,7 @@ def clean_teams(df_nflpy: pd.DataFrame, df_sdio: pd.DataFrame) -> None:
         pass
 
     try:
-        if df.to_csv(CSV_DIR / 'AllTeams.csv', index=False) is None:
+        if df.to_csv(CSV_DIR / 'nfl/AllTeams.csv', index=False) is None:
             print('NFL Teams successfully cleaned and saved.')
     except Exception as e:
         print(f'Error saving cleaned teams data: {e}. File not written and script continued.')
@@ -99,7 +99,7 @@ def clean_players(df_nflpy: pd.DataFrame, df_sdio: pd.DataFrame, df_ids: pd.Data
         pass
 
     try:
-        if df.to_csv(CSV_DIR / 'AllPlayers.csv', index=False) is None:
+        if df.to_csv(CSV_DIR / 'nfl/AllPlayers.csv', index=False) is None:
             print('NFL Players successfully cleaned and saved.')
     except Exception as e:
         print(f'Error saving cleaned players data: {e}. File not written and script continued.')
@@ -130,8 +130,6 @@ def clean_nfl_player_weekly_stats(df: pd.DataFrame) -> None:
                  'fumbles_out_of_bounds', 'fumbles_total', 'fumbles_lost_total', 'pt_att', 'pt_blocked', 'pt_long', 'pt_yards',
                  'pt_inside_20', 'pt_out_of_bounds', 'pt_downed', 'pt_touchback', 'pt_fair_caught', 'pt_returned',
                  'pt_return_yards', 'pt_return_tds', 'pt_net_yards']
-        # fillna(0) before astype(int): NFL counting stats are 0 when absent, and this keeps the
-        # CSV free of blanks/decimals so db_seed's read_csv re-infers int (not float -> "0.0").
         df[int_cols] = df[int_cols].fillna(0).astype(int)
 
         float_cols = ['passing_epa', 'passing_cpoe', 'pacr', 'rushing_epa', 'receiving_epa', 'racr', 'target_share',
@@ -144,7 +142,7 @@ def clean_nfl_player_weekly_stats(df: pd.DataFrame) -> None:
         pass
 
     try:
-        if df.to_csv(CSV_DIR / 'player_weekly_stats.csv', index=False) is None:
+        if df.to_csv(CSV_DIR / 'nfl/player_weekly_stats.csv', index=False) is None:
             print('Player weekly stats successfully cleaned and saved.')
     except Exception as e:
         print(f'Error saving cleaned player weekly stats data: {e}. File not written and script continued.')
@@ -190,7 +188,7 @@ def clean_nfl_player_season_stats(df: pd.DataFrame) -> None:
         pass
 
     try:
-        if df.to_csv(CSV_DIR / 'player_seasonal_stats.csv', index=False) is None:
+        if df.to_csv(CSV_DIR / 'nfl/player_seasonal_stats.csv', index=False) is None:
             print('Player season stats successfully cleaned and saved.')
     except Exception as e:
         print(f'Error saving cleaned player seasonal stats data: {e}. File not written and script continued.')
@@ -222,7 +220,7 @@ def clean_nfl_team_weekly_stats(df: pd.DataFrame):
         pass
 
     try:
-        if df.to_csv(CSV_DIR / 'team_weekly_stats.csv', index=False) is None:
+        if df.to_csv(CSV_DIR / 'nfl/team_weekly_stats.csv', index=False) is None:
             print('Team weekly stats successfully cleaned and saved.')
     except Exception as e:
         print(f'Error saving cleaned team weekly stats data: {e}. File not written and script continued.')
@@ -254,20 +252,20 @@ def clean_nfl_team_seasonal_stats(df: pd.DataFrame):
         pass
 
     try:
-        if df.to_csv(CSV_DIR / 'team_seasonal_stats.csv', index=False) is None:
+        if df.to_csv(CSV_DIR / 'nfl/team_seasonal_stats.csv', index=False) is None:
             print('Team seasonal stats successfully cleaned and saved.')
     except Exception as e:
         print(f'Error saving cleaned team seasonal stats data: {e}. File not written and script continued.')
         pass
 
 def main():
-    clean_player_ids(pd.read_csv(CSV_DIR / 'playerids.csv'))
-    clean_teams(pd.read_csv(CSV_DIR / 'team_info.csv'), pd.read_csv(CSV_DIR / 'AllTeams.csv'))
-    clean_players(pd.read_csv(CSV_DIR / 'player_info.csv'), pd.read_csv(CSV_DIR / 'AllPlayers.csv'), pd.read_csv(CSV_DIR / 'playerids.csv'))
-    clean_nfl_player_weekly_stats(pd.read_csv(CSV_DIR / 'player_weekly_stats.csv', low_memory=False))
-    clean_nfl_player_season_stats(pd.read_csv(CSV_DIR / 'player_seasonal_stats.csv', low_memory=False))
-    clean_nfl_team_weekly_stats(pd.read_csv(CSV_DIR / 'team_weekly_stats.csv', low_memory=False))
-    clean_nfl_team_seasonal_stats(pd.read_csv(CSV_DIR / 'team_seasonal_stats.csv', low_memory=False))
+    clean_player_ids(pd.read_csv(CSV_DIR / 'nfl/playerids.csv'))
+    clean_teams(pd.read_csv(CSV_DIR / 'nfl/team_info.csv'), pd.read_csv(CSV_DIR / 'nfl/AllTeams.csv'))
+    clean_players(pd.read_csv(CSV_DIR / 'nfl/player_info.csv'), pd.read_csv(CSV_DIR / 'nfl/AllPlayers.csv'), pd.read_csv(CSV_DIR / 'nfl/playerids.csv'))
+    clean_nfl_player_weekly_stats(pd.read_csv(CSV_DIR / 'nfl/player_weekly_stats.csv', low_memory=False))
+    clean_nfl_player_season_stats(pd.read_csv(CSV_DIR / 'nfl/player_seasonal_stats.csv', low_memory=False))
+    clean_nfl_team_weekly_stats(pd.read_csv(CSV_DIR / 'nfl/team_weekly_stats.csv', low_memory=False))
+    clean_nfl_team_seasonal_stats(pd.read_csv(CSV_DIR / 'nfl/team_seasonal_stats.csv', low_memory=False))
 
 if __name__ == '__main__':
     main()

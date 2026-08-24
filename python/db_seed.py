@@ -63,7 +63,7 @@ def seed_nflteams(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
             )
             FROM STDIN WITH CSV HEADER
             '''
-        with open(CSV_DIR / 'AllTeams.csv') as f:
+        with open(CSV_DIR / 'nfl/AllTeams.csv') as f:
             with cur.copy(query) as copy:
                 copy.write(f.read())
 
@@ -72,7 +72,7 @@ def seed_nflteams(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         count = cur.fetchone()[0]
         print(f'Seeded nfl_team_info with {count} records')
 
-        df = pd.read_csv(CSV_DIR / 'AllTeams.csv')
+        df = pd.read_csv(CSV_DIR / 'nfl/AllTeams.csv')
         df = df['team_key'].rename('team_abbr')
 
         query = 'copy nfl_defenses (team_abbr) from stdin with csv header'
@@ -105,7 +105,7 @@ def seed_playerids(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
             FROM STDIN WITH CSV HEADER
         '''
 
-        with open(CSV_DIR / 'playerids.csv') as f:
+        with open(CSV_DIR / 'nfl/playerids.csv') as f:
             with cur.copy(query) as copy:
                 copy.write(f.read())
 
@@ -134,7 +134,7 @@ def seed_nflplayers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         ids = pd.DataFrame(ids, columns=['player_id', 'fantasy_data_id'])
         ids = ids.set_index('fantasy_data_id')
 
-        player_info = pd.read_csv(CSV_DIR / 'AllPlayers.csv', dtype={
+        player_info = pd.read_csv(CSV_DIR / 'nfl/AllPlayers.csv', dtype={
             'number': 'Int64', 'weight': 'Int64', 'experience': 'Int64',
             'draft_year': 'Int64', 'draft_round': 'Int64', 'draft_pick': 'Int64',
         })
@@ -197,7 +197,7 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
     sleeper_id = 996141837163364352
 
     #then we use that to hit Sleeper's API and get all their league info
-    df = pd.read_csv(CSV_DIR / 'SleeperUserLeagues.csv')
+    df = pd.read_csv(CSV_DIR / 'sleeper/SleeperUserLeagues.csv')
     leagues = df['league_id'].tolist()
 
     #since they're logged in, we know their username
@@ -209,11 +209,11 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
         '''
         query = '''
                     COPY fantasy_leagues (
-                        league_id, season, league_name, roster_size, num_teams, league_rules, draft_id
+                        league_id, season, league_name, roster_size, num_teams, current_week, league_rules, draft_id
                     )
                     FROM STDIN WITH CSV HEADER
                     '''
-        with open(CSV_DIR / 'SleeperUserLeagues.csv') as f:
+        with open(CSV_DIR / 'sleeper/SleeperUserLeagues.csv') as f:
             with cur.copy(query) as copy:
                 copy.write(f.read())
 
@@ -229,7 +229,7 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
 
         for league in leagues:
             try:
-                teaminfo = pd.read_csv(CSV_DIR / ('SleeperLeague' + str(league) + 'TeamInfo.csv'))
+                teaminfo = pd.read_csv(CSV_DIR / ('sleeper/SleeperLeague' + str(league) + 'TeamInfo.csv'))
                 teaminfo = teaminfo[teaminfo['user_id'] == sleeper_id].rename(columns={'fpts': 'tot_points', 'display_name': 'owner_name'})
                 teaminfo['user_id'] = userid
                 teaminfo['league_id'] = league
@@ -267,7 +267,7 @@ def seed_userleagues_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Conne
                 continue
 
             try:
-                df = pd.read_csv(CSV_DIR / ('SleeperLeague' + str(league) + 'Rosters.csv'))
+                df = pd.read_csv(CSV_DIR / ('sleeper/SleeperLeague' + str(league) + 'Rosters.csv'))
             except FileNotFoundError:
                 continue
 
@@ -351,8 +351,8 @@ def seed_player_stats(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         cur.execute(query)
         ids = pd.DataFrame(cur.fetchall(), columns=['player_id', 'gsis_id'])
 
-        weekly_stats = pd.read_csv(CSV_DIR / 'player_weekly_stats.csv', low_memory=False).rename(columns={'player_id': 'gsis_id'})
-        season_stats = pd.read_csv(CSV_DIR / 'player_seasonal_stats.csv').rename(columns={'player_id': 'gsis_id'})
+        weekly_stats = pd.read_csv(CSV_DIR / 'nfl/player_weekly_stats.csv', low_memory=False).rename(columns={'player_id': 'gsis_id'})
+        season_stats = pd.read_csv(CSV_DIR / 'nfl/player_seasonal_stats.csv').rename(columns={'player_id': 'gsis_id'})
 
         weekly_stats = ids.merge(weekly_stats, on='gsis_id').drop(columns='gsis_id')
         season_stats = ids.merge(season_stats, on='gsis_id').drop(columns='gsis_id')
@@ -374,7 +374,7 @@ def seed_player_stats(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
             receiving_yards_after_catch,receiving_first_downs,receiving_epa,receiving_2pt_conversions,receiving_10,receiving_16,receiving_20,
             receiving_40,racr,target_share,air_yards_share,wopr,special_teams_tds,def_tackles_solo,def_tackles_with_assist,def_tackle_assists,
             def_tackles_for_loss,def_tackles_for_loss_yards,def_fumbles_forced,def_sacks,def_sack_yards,def_qb_hits,def_interceptions,
-            def_interception_yards,def_pass_defended,def_tds,def_fumbles,def_safeties,misc_yards,fumble_recovery_own,fumble_recovery_yards_own,
+            def_interception_yards,def_pass_defended,def_tds,def_fumbles,def_safeties,def_punt_blocks,def_pat_blocks,def_fg_blocks,def_2pt_atts,def_2pt_made,misc_yards,fumble_recovery_own,fumble_recovery_yards_own,
             fumble_recovery_opp,fumble_recovery_yards_opp,fumble_recovery_tds,penalties,penalty_yards,fumbles_forced_by_opp,fumbles_not_forced,
             fumbles_out_of_bounds,fumbles_total,fumbles_lost_total,punt_returns,punt_return_yards,
             kickoff_returns,kickoff_return_yards,fg_made,fg_att,fg_missed,fg_blocked,fg_long,fg_pct,fg_made_0_19,fg_made_20_29,
@@ -401,7 +401,7 @@ def seed_player_stats(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
             receiving_16,receiving_20,receiving_40,racr,target_share,
             air_yards_share,wopr,special_teams_tds,def_tackles_solo,def_tackles_with_assist,def_tackle_assists,def_tackles_for_loss,
             def_tackles_for_loss_yards,def_fumbles_forced,def_sacks,def_sack_yards,def_qb_hits,def_interceptions,def_interception_yards,
-            def_pass_defended,def_tds,def_fumbles,def_safeties,misc_yards,fumble_recovery_own,fumble_recovery_yards_own,fumble_recovery_opp,
+            def_pass_defended,def_tds,def_fumbles,def_safeties,def_punt_blocks,def_pat_blocks,def_fg_blocks,def_2pt_atts,def_2pt_made,misc_yards,fumble_recovery_own,fumble_recovery_yards_own,fumble_recovery_opp,
             fumble_recovery_yards_opp,fumble_recovery_tds,penalties,penalty_yards,fumbles_forced_by_opp,fumbles_not_forced,fumbles_out_of_bounds,
             fumbles_total,fumbles_lost_total,punt_returns,punt_return_yards,kickoff_returns,
             kickoff_return_yards,fg_made,fg_att,fg_missed,fg_blocked,fg_long,fg_pct,fg_made_0_19,fg_made_20_29,fg_made_30_39,fg_made_40_49,
@@ -493,8 +493,8 @@ def seed_team_stats(cur: psycopg.Connection, conn: psycopg.Connection):
         cur.execute(query)
         ids = pd.DataFrame(cur.fetchall(), columns=['team_id', 'team'])
 
-        weekly_stats = pd.read_csv(CSV_DIR / 'team_weekly_stats.csv')
-        seasonal_stats = pd.read_csv(CSV_DIR / 'team_seasonal_stats.csv')
+        weekly_stats = pd.read_csv(CSV_DIR / 'nfl/team_weekly_stats.csv')
+        seasonal_stats = pd.read_csv(CSV_DIR / 'nfl/team_seasonal_stats.csv')
 
         weekly_stats = ids.merge(weekly_stats, on='team').drop(columns='team')
         seasonal_stats = ids.merge(seasonal_stats, on='team').drop(columns='team')
@@ -511,7 +511,7 @@ def seed_team_stats(cur: psycopg.Connection, conn: psycopg.Connection):
             receiving_20,receiving_40,special_teams_tds,
             def_tackles_solo,def_tackles_with_assist,def_tackle_assists,def_tackles_for_loss,def_tackles_for_loss_yards,
             def_fumbles_forced,def_sacks,def_sack_yards,def_qb_hits,def_interceptions,def_interception_yards,def_pass_defended,
-            def_tds,def_fumbles,def_safeties,misc_yards,fumble_recovery_own,fumble_recovery_yards_own,fumble_recovery_opp,
+            def_tds,def_fumbles,def_safeties,def_punt_blocks,def_pat_blocks,def_fg_blocks,def_2pt_atts,def_2pt_made,misc_yards,fumble_recovery_own,fumble_recovery_yards_own,fumble_recovery_opp,
             fumble_recovery_yards_opp,fumble_recovery_tds,penalties,penalty_yards,timeouts,fumbles_forced_by_opp,fumbles_not_forced,
             fumbles_out_of_bounds,fumbles_total,fumbles_lost_total,punt_returns,punt_return_yards,
             kickoff_returns,kickoff_return_yards,fg_made,fg_att,fg_missed,fg_blocked,fg_long,fg_pct,fg_made_0_19,
@@ -540,7 +540,7 @@ def seed_team_stats(cur: psycopg.Connection, conn: psycopg.Connection):
                     receiving_16,receiving_20,receiving_40,
                     special_teams_tds,def_tackles_solo,def_tackles_with_assist,def_tackle_assists,def_tackles_for_loss,
                     def_tackles_for_loss_yards,def_fumbles_forced,def_sacks,def_sack_yards,def_qb_hits,def_interceptions,
-                    def_interception_yards,def_pass_defended,def_tds,def_fumbles,def_safeties,misc_yards,fumble_recovery_own,
+                    def_interception_yards,def_pass_defended,def_tds,def_fumbles,def_safeties,def_punt_blocks,def_pat_blocks,def_fg_blocks,def_2pt_atts,def_2pt_made,misc_yards,fumble_recovery_own,
                     fumble_recovery_yards_own,fumble_recovery_opp,fumble_recovery_yards_opp,fumble_recovery_tds,penalties,
                     penalty_yards,timeouts,fumbles_forced_by_opp,fumbles_not_forced,fumbles_out_of_bounds,fumbles_total,
                     fumbles_lost_total,punt_returns,punt_return_yards,kickoff_returns,kickoff_return_yards,fg_made,
