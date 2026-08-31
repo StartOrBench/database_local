@@ -5,8 +5,8 @@ from python import (
     db_fresh,
     db_setup,
     data_fetch,
-    nfl_data_cleaning,
-    db_seed,
+    nfl_clean,
+    nfl_seed,
     db_create,
     db_clear,
 )
@@ -49,8 +49,8 @@ def create_new_db() -> None:
 def seed_db() -> None:
     print("Seeding DB...")
     data_fetch.main()
-    nfl_data_cleaning.main()
-    db_seed.main()
+    nfl_clean.main()
+    nfl_seed.main()
     print("Finished :)")
 
 
