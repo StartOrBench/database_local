@@ -15,3 +15,7 @@ create table if not exists fantasy_rosters(
     constraint uq_roster_player
         unique (roster_id, player_id)
 );
+
+create unique index if not exists uq_roster_def
+      on fantasy_rosters (roster_id, def_id)
+      where def_id is not null;

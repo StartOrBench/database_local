@@ -42,7 +42,7 @@ def main():
     conn.commit()
     cur.close()
     conn.close()
-    print('Done. Run your schema SQL files to recreate tables, then db_seed.py.')
+    print('Done. Run your schema SQL files to recreate tables, then nfl_seed.py.')
 
 if __name__ == '__main__':
     main()
