@@ -24,8 +24,12 @@ def clean_espn_league(leagueid, swid, espn_s2, year=2026) -> None:
             'league_name': fleague.settings.name,
             'roster_size': sum(fleague.settings.position_slot_counts.values()),
             'num_teams': len(fleague.teams),
+            'join_policy': pd.NA,
+            'visibility': pd.NA,
+            'commissioner_team_name': pd.NA,
             'current_week': fleague.current_week,
-            'league_rules': 1,  # eventually this reads the settings but for now...
+            'roster_preset': pd.NA,
+            'scoring_preset': pd.NA,
             'draft_id': 0,
         }])
 

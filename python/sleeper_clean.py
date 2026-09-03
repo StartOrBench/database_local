@@ -8,11 +8,15 @@ def clean_sleeper_user_league(df: pd.DataFrame) -> None:
     try:
         df = df[['league_id', 'season', 'name', 'roster_positions', 'total_rosters','scoring_settings', 'draft_id']]
         df['roster_positions'] = df['roster_positions'].apply(lambda x: len(x) if x is not None else 0)
-        df['scoring_settings'] = 1 #eventually this reads the settings but for now...
+        df['scoring_settings'] = pd.NA
         df = df.rename(columns={'league_id':'provider_league_id', 'name':'league_name', 'roster_positions':'roster_size', 'total_rosters':'num_teams',
-                                'scoring_settings':'league_rules'})
+                                'scoring_settings':'scoring_preset'})
         df.insert(0, 'provider', 'sleeper')
-        df.insert(6, 'current_week', 0)
+        df.insert(6, 'join_policy', pd.NA)
+        df.insert(7, 'visibility', pd.NA)
+        df.insert(8, 'commissioner_team_name', pd.NA)
+        df.insert(9, 'current_week', 0)
+        df.insert(10, 'roster_preset', pd.NA)
 
     except Exception as e:
         print(f'Error altering sleeper_user_leagues dataframe: {e}. File unchanged and script continued. '

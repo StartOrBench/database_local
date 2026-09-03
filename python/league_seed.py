@@ -28,7 +28,7 @@ def seed_sleeper_leagues(cur: psycopg.Connection, conn: psycopg.Connection):
 
         query = '''
                             COPY fantasy_leagues (
-                                provider, provider_league_id, season, league_name, roster_size, num_teams, current_week, league_rules, draft_id
+                                provider, provider_league_id, season, league_name, roster_size, num_teams, join_policy, visibility, commissioner_team_name, current_week, roster_preset, scoring_preset, draft_id
                             )
                             FROM STDIN WITH CSV HEADER
                             '''
@@ -180,20 +180,21 @@ def seed_sleeper_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connectio
         raise e
 
 def seed_espn_league(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
-    # try:
-    #     query = '''
-    #             copy fantasy_leagues (provider, provider_league_id, season, league_name, roster_size, num_teams, current_week, league_rules, draft_id)
-    #             from stdin with csv header
-    #             '''
-    #     with open(CSV_DIR / f'espn/league{espn_league_id}LeagueInfo.csv') as file:
-    #         with cur.copy(query) as copy:
-    #             copy.write(file.read())
-    #     conn.commit()
-    #
-    # except Exception as e:
-    #     print(f'Error seeding espn fantasy league info, table fantasy_leagues: {e}')
-    #     conn.rollback()
-    #     raise e
+    try:
+        query = '''
+        
+                copy fantasy_leagues (provider, provider_league_id, season, league_name, roster_size, num_teams, join_policy, visibility, commissioner_team_name, current_week, roster_preset, scoring_preset, draft_id)
+                from stdin with csv header
+                '''
+        with open(CSV_DIR / f'espn/league{espn_league_id}LeagueInfo.csv') as file:
+            with cur.copy(query) as copy:
+                copy.write(file.read())
+        conn.commit()
+
+    except Exception as e:
+        print(f'Error seeding espn fantasy league info, table fantasy_leagues: {e}')
+        conn.rollback()
+        raise e
 
     try:
         df = pd.read_csv(CSV_DIR / f'espn/league{espn_league_id}TeamInfo.csv')
