@@ -1,9 +1,23 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 from dotenv import load_dotenv
+
 import os
 from psycopg import sql
 from db import connect
+
+
+# ----------------------------
+# CONFIG
+# ----------------------------
+
+load_dotenv()
+DB_HOST = os.getenv('PGHOST')
+DB_PORT = int(os.getenv('PGPORT'))
+DB_USER = os.getenv('PGUSER')
+DB_PASSWORD = os.getenv('PGPASSWORD')
+TARGET_DB = os.getenv('PGDATABASE')
+
 
 # ----------------------------
 # IMPLEMENTATION
