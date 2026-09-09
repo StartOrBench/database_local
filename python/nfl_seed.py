@@ -419,7 +419,7 @@ def seed_team_stats(cur: psycopg.Connection, conn: psycopg.Connection):
         raise e
 
 def main():
-    conn = connect(TARGET_DB)
+    conn = connect()
     cur = conn.cursor()
     seed_db(cur, conn)
     cur.close()

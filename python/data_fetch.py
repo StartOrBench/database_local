@@ -32,7 +32,8 @@ def write_team_player_info():
 
         df = pd.json_normalize(data)
 
-        out_file = f"csv/nfl/{desc}.csv"
+        out_file = CSV_DIR / 'nfl' / f"{desc}.csv"
+        out_file.parent.mkdir(parents=True, exist_ok=True)
         df.to_csv(out_file, index=False)
         logger.info(f"Wrote {len(df)} rows to {out_file}")
 

@@ -52,12 +52,12 @@ def clean_teams(df_nflpy: pd.DataFrame, df_sdio: pd.DataFrame) -> None:
                                'ByeWeek':'bye_week', 'HeadCoach':'head_coach','OffensiveCoordinator':'off_coord',
                                'DefensiveCoordinator':'def_coord','SpecialTeamsCoach':'st_coord',
                                'OffensiveScheme':'off_scheme','DefensiveScheme':'def_scheme', 'PrimaryColor':'color1',
-                               'SecondaryColor':'color2', 'TertiaryColor':'color3','QuaternaryColor':'color4', 'team_workmark':'wordmark_url'})
+                               'SecondaryColor':'color2', 'TertiaryColor':'color3','QuaternaryColor':'color4'})
               .fillna({'head_coach': '', 'off_coord': '', 'def_coord': '', 'st_coord': '', 'color3': '', 'color4': ''}))
         df_nflpy = df_nflpy[['team_abbr', 'team_logo_espn', 'team_wordmark']]
         df = ((df_sdio.merge(df_nflpy, left_on='team_key', right_on='team_abbr')
               .drop(['team_abbr', 'team_id'], axis=1))
-              .rename(columns={'team_logo_espn':'logo_url', 'team_workmark':'workmark_url'}))
+              .rename(columns={'team_logo_espn':'logo_url', 'team_wordmark':'wordmark_url'}))
         df['bye_week'] = df['bye_week'].astype(int)
 
     except Exception as e:

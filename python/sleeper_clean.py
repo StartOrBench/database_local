@@ -1,5 +1,6 @@
 import pandas as pd
 from pathlib import Path
+import json
 import logging
 
 logger = logging.getLogger(__name__)
@@ -7,19 +8,33 @@ logger = logging.getLogger(__name__)
 BASE_DIR = Path(__file__).resolve().parent.parent
 CSV_DIR = BASE_DIR / 'csv'
 JSON_DIR = BASE_DIR / 'json'
+def as_jsonb(value) -> str:
+    """league_rules is jsonb not null, so a missing payload has to be '{}', not ''."""
+    if value is None or not isinstance(value, (dict, list)):
+        return '{}'
+    return json.dumps(value)
+
+
+def join_policy_of(settings) -> str:
+    settings = settings if isinstance(settings, dict) else {}
+    return 'COMMISSIONER_INVITE' if settings.get('commissioner_direct_invite') else 'OPEN'
+
+
 def clean_sleeper_user_league(df: pd.DataFrame) -> None:
     try:
-        df = df[['league_id', 'season', 'name', 'roster_positions', 'total_rosters','scoring_settings', 'draft_id']]
+        # visibility/join_policy/league_rules are not-null in fantasy_leagues, and
+        # the source columns for them are dropped by the projection below.
+        raw = df
+        df = df[['league_id', 'season', 'name', 'roster_positions', 'total_rosters', 'draft_id']]
         df['roster_positions'] = df['roster_positions'].apply(lambda x: len(x) if x is not None else 0)
-        df['scoring_settings'] = pd.NA
-        df = df.rename(columns={'league_id':'provider_league_id', 'name':'league_name', 'roster_positions':'roster_size', 'total_rosters':'num_teams',
+        df = df.rename(columns={'league_id':'external_id', 'name':'league_name', 'roster_positions':'roster_size', 'total_rosters':'num_teams',
                                 'scoring_settings':'scoring_preset'})
-        df.insert(0, 'provider', 'sleeper')
-        df.insert(6, 'join_policy', pd.NA)
-        df.insert(7, 'visibility', pd.NA)
-        df.insert(8, 'commissioner_team_name', pd.NA)
-        df.insert(9, 'current_week', 0)
-        df.insert(10, 'roster_preset', pd.NA)
+        df.insert(1, 'provider', 'sleeper')
+        df.insert(2, 'commissioner_id', pd.NA)
+        df.insert(5, 'visibility', 'PRIVATE')
+        df.insert(6, 'join_policy', 'COMMISSIONER_INVITE')
+        df.insert(9, 'current_week', 1) #TODO: set active week
+        df.insert(10, 'league_rules', '{}')
 
     except Exception as e:
         logger.error(f'Error altering sleeper_user_leagues dataframe: {e}. File unchanged and script continued. '
@@ -51,7 +66,7 @@ def clean_sleeper_league(df: pd.DataFrame, df2: pd.DataFrame) -> None:
         metadata = pd.merge(metadata, names, left_index=True, right_index=True, how='left')
 
         df = df[['league_id', 'roster_id', 'owner_id', 'players', 'starters']]
-        df = df.rename(columns={'owner_id':'provider_user_id', 'league_id':'provider_league_id', 'roster_id': 'provider_team_id'})
+        df = df.rename(columns={'owner_id':'provider_user_id', 'league_id':'external_id', 'roster_id': 'provider_team_id'})
         df = df.explode('players').rename(columns={'players':'player_id'})
         df['is_starter'] = df.apply(
             lambda row: row['player_id'] in row['starters'], axis=1
@@ -63,10 +78,10 @@ def clean_sleeper_league(df: pd.DataFrame, df2: pd.DataFrame) -> None:
         pass
 
     try:
-        if df.to_csv(CSV_DIR / ('sleeper/SleeperLeague' + str(df['provider_league_id'][0]) + 'Rosters.csv'), index=False) is None:
+        if df.to_csv(CSV_DIR / ('sleeper/SleeperLeague' + str(df['external_id'][0]) + 'Rosters.csv'), index=False) is None:
             logger.info('Sleeper league rosters successfully cleaned and saved.')
 
-            if metadata.to_csv(CSV_DIR / ('sleeper/SleeperLeague' + str(df['provider_league_id'][0]) + 'TeamInfo.csv'), index=True) is None:
+            if metadata.to_csv(CSV_DIR / ('sleeper/SleeperLeague' + str(df['external_id'][0]) + 'TeamInfo.csv'), index=True) is None:
                 logger.info('Sleeper league team info successfully cleaned and saved.')
     except Exception as e:
         logger.error(f'Error saving cleaned sleeper league data: {e}. File not written and script continued.')

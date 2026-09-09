@@ -22,23 +22,43 @@ TARGET_DB = os.getenv('PGDATABASE')
 sleeper_id = 996141837163364352
 espn_league_id = 886531664
 espn_user_id = '9F8BC138-E98F-4126-8BC1-38E98FC126DF'
-sob_username = 'fakeuser'
+sob_username = 'janedoe'  # matches sql/seed/core.sql
+
+LEAGUE_COLS = ('external_id', 'provider', 'commissioner_id', 'season', 'league_name', 'visibility',
+               'join_policy', 'roster_size', 'num_teams', 'current_week', 'league_rules', 'draft_id')
+TEAM_COLS = ('league_id', 'user_id', 'provider_team_id', 'tot_points', 'wins', 'losses',
+             'team_name', 'owner_name')
+ROSTER_COLS = ('roster_id', 'player_id', 'def_id', 'is_starter')
+
+
+def copy_stage(cur, table: str, cols: tuple[str, ...], csv_text: str) -> tuple[str, str]:
+    """COPY into a temp clone of `table` so the caller can merge instead of inserting blind.
+
+    Seeding has to survive a re-run: a straight COPY of rows that are already
+    there dies on the unique constraint and rolls the whole batch back.
+    `as select ... with no data` copies the column types but not the identity
+    column or the constraints, which is what makes the staging table loadable.
+    """
+    stage = f'_stage_{table}'
+    collist = ', '.join(cols)
+    cur.execute(f'drop table if exists {stage}')
+    cur.execute(f'create temp table {stage} as select {collist} from {table} with no data')
+    with cur.copy(f'copy {stage} ({collist}) from stdin with csv header') as copy:
+        copy.write(csv_text)
+    return stage, collist
+
 
 def seed_sleeper_leagues(cur: psycopg.Connection, conn: psycopg.Connection):
     try:
         # hit Sleeper's API and get all their league info
         df = pd.read_csv(CSV_DIR / 'sleeper/SleeperUserLeagues.csv')
-        leagues = df['provider_league_id'].tolist()
+        leagues = df['external_id'].tolist()
 
-        query = '''
-                            COPY fantasy_leagues (
-                                provider, provider_league_id, season, league_name, roster_size, num_teams, join_policy, visibility, commissioner_team_name, current_week, roster_preset, scoring_preset, draft_id
-                            )
-                            FROM STDIN WITH CSV HEADER
-                            '''
         with open(CSV_DIR / 'sleeper/SleeperUserLeagues.csv') as f:
-            with cur.copy(query) as copy:
-                copy.write(f.read())
+            stage, collist = copy_stage(cur, 'fantasy_leagues', LEAGUE_COLS, f.read())
+        cur.execute(f'''insert into fantasy_leagues ({collist}) select {collist} from {stage}
+                        on conflict (provider, external_id, season) do nothing''')
+        cur.execute(f'drop table {stage}')
 
         query = 'SELECT COUNT(*) FROM fantasy_leagues'
         cur.execute(query)
@@ -53,7 +73,7 @@ def seed_sleeper_leagues(cur: psycopg.Connection, conn: psycopg.Connection):
 
         for league in leagues:
             try:
-                query = "select league_id from fantasy_leagues where provider_league_id=(%s)"
+                query = "select league_id from fantasy_leagues where external_id=(%s)"
                 cur.execute(query, (league,))
                 sob_league_id = cur.fetchone()[0]
 
@@ -62,20 +82,17 @@ def seed_sleeper_leagues(cur: psycopg.Connection, conn: psycopg.Connection):
                 teaminfo = teaminfo.rename(columns={'provider_user_id': 'user_id'})
                 teaminfo['user_id'] = teaminfo['user_id'].astype('object').where(teaminfo['user_id'] == sleeper_id, pd.NA)
                 teaminfo.loc[teaminfo['user_id'].notna(), 'user_id'] = sob_userid
-                teaminfo.insert(0, 'provider_league_id', sob_league_id)
-                teaminfo = teaminfo[['provider_league_id', 'user_id', 'provider_team_id', 'tot_points', 'wins', 'losses', 'team_name', 'owner_name']]
+                teaminfo.insert(0, 'external_id', sob_league_id)
+                teaminfo = teaminfo[['external_id', 'user_id', 'provider_team_id', 'tot_points', 'wins', 'losses', 'team_name', 'owner_name']]
 
             except FileNotFoundError:
                 continue
 
-            query = '''
-                            COPY fantasy_team_info (
-                            league_id, user_id, provider_team_id, tot_points, wins, losses, team_name, owner_name
-                            )
-                            FROM STDIN WITH CSV HEADER
-                            '''
-            with cur.copy(query) as copy:
-                copy.write(teaminfo.to_csv(index=False))
+            stage, collist = copy_stage(cur, 'fantasy_team_info', TEAM_COLS,
+                                        teaminfo.to_csv(index=False))
+            cur.execute(f'''insert into fantasy_team_info ({collist}) select {collist} from {stage}
+                            on conflict (league_id, provider_team_id) do nothing''')
+            cur.execute(f'drop table {stage}')
 
         query = 'SELECT COUNT(*) FROM fantasy_team_info'
         cur.execute(query)
@@ -90,7 +107,7 @@ def seed_sleeper_leagues(cur: psycopg.Connection, conn: psycopg.Connection):
 def seed_sleeper_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
     #hit Sleeper's API and get all their league info
     df = pd.read_csv(CSV_DIR / 'sleeper/SleeperUserLeagues.csv')
-    leagues = df['provider_league_id'].tolist()
+    leagues = df['external_id'].tolist()
 
     # get sob user id
     query = "select user_id from users where username=(%s)"
@@ -99,7 +116,7 @@ def seed_sleeper_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connectio
 
     try:
         for league in leagues:
-            query = "select league_id from fantasy_leagues where provider_league_id=(%s)"
+            query = "select league_id from fantasy_leagues where external_id=(%s)"
             cur.execute(query, (league,))
             sob_league_id = cur.fetchone()[0]
 
@@ -121,7 +138,7 @@ def seed_sleeper_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connectio
 
             player_ids_list = player_ids.tolist()
             # drop the defenses here, they get merged in on team_abbr further down
-            rosters = df.loc[numeric_mask, ['provider_user_id', 'provider_league_id', 'provider_team_id', 'player_id', 'is_starter']].copy()
+            rosters = df.loc[numeric_mask, ['provider_user_id', 'external_id', 'provider_team_id', 'player_id', 'is_starter']].copy()
             rosters['player_id'] = rosters['player_id'].astype('int64')
 
             query = """
@@ -136,15 +153,15 @@ def seed_sleeper_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connectio
             rosters = rosters.rename(columns={'player_id': 'sleeper_id'})
             rosters = pd.merge(rosters, link_ids, on='sleeper_id')
 
-            query = ("""select user_team_id, provider_league_id, provider_team_id from fantasy_team_info
-                     join fantasy_leagues on fantasy_team_info.league_id = fantasy_leagues.league_id where provider_league_id=(%s)""")
+            query = ("""select user_team_id, external_id, provider_team_id from fantasy_team_info
+                     join fantasy_leagues on fantasy_team_info.league_id = fantasy_leagues.league_id where external_id=(%s)""")
             cur.execute(query, (league,))
-            teams = pd.DataFrame(cur.fetchall(), columns=['user_team_id', 'provider_league_id', 'provider_team_id'])
+            teams = pd.DataFrame(cur.fetchall(), columns=['user_team_id', 'external_id', 'provider_team_id'])
 
-            rosters = pd.merge(rosters, teams, on=['provider_league_id', 'provider_team_id'])
+            rosters = pd.merge(rosters, teams, on=['external_id', 'provider_team_id'])
 
             def_mask = ~df['player_id'].apply(lambda x: str(x).isdigit())
-            def_keys = df.loc[def_mask, ['provider_league_id', 'provider_team_id', 'provider_user_id', 'player_id', 'is_starter']].rename(columns={'player_id': 'team_abbr'})
+            def_keys = df.loc[def_mask, ['external_id', 'provider_team_id', 'provider_user_id', 'player_id', 'is_starter']].rename(columns={'player_id': 'team_abbr'})
 
             query = 'SELECT * FROM nfl_defenses'
             cur.execute(query)
@@ -152,7 +169,7 @@ def seed_sleeper_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connectio
 
             def_ids = pd.DataFrame(def_ids, columns=['def_id', 'team_abbr'])
             def_link = pd.merge(def_ids, def_keys, on='team_abbr')
-            def_link = pd.merge(def_link, teams, on=['provider_league_id', 'provider_team_id'])
+            def_link = pd.merge(def_link, teams, on=['external_id', 'provider_team_id'])
             def_link.rename(columns={'user_team_id': 'roster_id'}, inplace=True)
 
             rosters = rosters.rename(columns={'user_team_id': 'roster_id'})
@@ -164,13 +181,12 @@ def seed_sleeper_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connectio
             roster_cols = ['roster_id', 'player_id', 'def_id', 'is_starter']
             rosters = pd.concat([rosters[roster_cols], def_link[roster_cols]], ignore_index=True)
 
-            query = '''
-                            COPY fantasy_rosters (roster_id, player_id, def_id, is_starter)
-                            FROM STDIN WITH CSV HEADER    
-                            '''
-
-            with cur.copy(query) as copy:
-                copy.write(rosters.to_csv(index=False))
+            stage, collist = copy_stage(cur, 'fantasy_rosters', ROSTER_COLS,
+                                        rosters.to_csv(index=False))
+            cur.execute(f'delete from fantasy_rosters where roster_id in '
+                        f'(select distinct roster_id from {stage})')
+            cur.execute(f'insert into fantasy_rosters ({collist}) select {collist} from {stage}')
+            cur.execute(f'drop table {stage}')
 
         query = 'SELECT COUNT(*) FROM fantasy_rosters'
         cur.execute(query)
@@ -185,14 +201,11 @@ def seed_sleeper_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connectio
 
 def seed_espn_league(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
     try:
-        query = '''
-        
-                copy fantasy_leagues (provider, provider_league_id, season, league_name, roster_size, num_teams, join_policy, visibility, commissioner_team_name, current_week, roster_preset, scoring_preset, draft_id)
-                from stdin with csv header
-                '''
         with open(CSV_DIR / f'espn/league{espn_league_id}LeagueInfo.csv') as file:
-            with cur.copy(query) as copy:
-                copy.write(file.read())
+            stage, collist = copy_stage(cur, 'fantasy_leagues', LEAGUE_COLS, file.read())
+        cur.execute(f'''insert into fantasy_leagues ({collist}) select {collist} from {stage}
+                        on conflict (provider, external_id, season) do nothing''')
+        cur.execute(f'drop table {stage}')
         conn.commit()
 
     except Exception as e:
@@ -204,27 +217,25 @@ def seed_espn_league(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         df = pd.read_csv(CSV_DIR / f'espn/league{espn_league_id}TeamInfo.csv')
 
         query = '''
-                select league_id, provider_league_id from fantasy_leagues where provider_league_id=(%s)
+                select league_id, external_id from fantasy_leagues where external_id=(%s)
                 '''
         cur.execute(query, (espn_league_id,))
-        sob_league_id = pd.DataFrame(cur.fetchall(), columns=['league_id', 'provider_league_id'])
+        sob_league_id = pd.DataFrame(cur.fetchall(), columns=['league_id', 'external_id'])
 
         query = "select user_id from users where username=(%s)"
         cur.execute(query, (sob_username,))
         sob_userid = cur.fetchone()[0]
 
-        df = pd.merge(df, sob_league_id, on=['provider_league_id'])
+        df = pd.merge(df, sob_league_id, on=['external_id'])
         df['provider_user_id'] = df['provider_user_id'].astype('object').where(df['provider_user_id'] == espn_user_id, pd.NA)
         df.loc[df['provider_user_id'].notna(), 'provider_user_id'] = sob_userid
         df = df.rename(columns={'provider_user_id': 'user_id'})
         df = df[['league_id', 'user_id', 'provider_team_id', 'tot_points', 'wins', 'losses', 'team_name', 'owner_name']]
 
-        query = '''
-                copy fantasy_team_info (league_id, user_id, provider_team_id, tot_points, wins, losses, team_name, owner_name)
-                from stdin with csv header
-                '''
-        with cur.copy(query) as copy:
-            copy.write(df.to_csv(index=False))
+        stage, collist = copy_stage(cur, 'fantasy_team_info', TEAM_COLS, df.to_csv(index=False))
+        cur.execute(f'''insert into fantasy_team_info ({collist}) select {collist} from {stage}
+                        on conflict (league_id, provider_team_id) do nothing''')
+        cur.execute(f'drop table {stage}')
         conn.commit()
 
         logger.info('espn seeded to fantasy_leagues and fantasy_team_info')
@@ -238,7 +249,7 @@ def seed_espn_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         query = '''
                 select user_team_id, provider_team_id from fantasy_team_info
                 join fantasy_leagues on fantasy_leagues.league_id = fantasy_team_info.league_id
-                    where provider_league_id = (%s)
+                    where external_id = (%s)
                 '''
         cur.execute(query, (espn_league_id,))
         teams = pd.DataFrame(cur.fetchall(), columns=['user_team_id', 'provider_team_id'])
@@ -283,12 +294,12 @@ def seed_espn_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         roster_cols = ['roster_id', 'player_id', 'def_id', 'is_starter']
         rosters = pd.concat([rosters[roster_cols], def_link[roster_cols]], ignore_index=True)
 
-        query = '''
-                        COPY fantasy_rosters (roster_id, player_id, def_id, is_starter)
-                        FROM STDIN WITH CSV HEADER    
-                        '''
-        with cur.copy(query) as copy:
-            copy.write(rosters.to_csv(index=False))
+        stage, collist = copy_stage(cur, 'fantasy_rosters', ROSTER_COLS,
+                                    rosters.to_csv(index=False))
+        cur.execute(f'delete from fantasy_rosters where roster_id in '
+                    f'(select distinct roster_id from {stage})')
+        cur.execute(f'insert into fantasy_rosters ({collist}) select {collist} from {stage}')
+        cur.execute(f'drop table {stage}')
 
         query = 'SELECT COUNT(*) FROM fantasy_rosters'
         cur.execute(query)

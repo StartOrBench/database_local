@@ -1,5 +1,6 @@
 from espn_api.football import League
 from espn_api.football.constant import PRO_TEAM_MAP
+import json
 import pandas as pd
 from pathlib import Path
 import logging
@@ -20,18 +21,18 @@ def clean_espn_league(leagueid, swid, espn_s2, year=2026) -> None:
                          fetch_league=True)
 
         leagueinfo_df = pd.DataFrame([{
+            'external_id': leagueid,
             'provider': 'espn',
-            'provider_league_id': leagueid,
+            'commissioner_id': pd.NA,
             'season': year,
             'league_name': fleague.settings.name,
+            # Reached with swid/espn_s2 cookies, so the league is private by definition.
+            'visibility': 'PRIVATE',
+            'join_policy': 'COMMISSIONER_INVITE',
             'roster_size': sum(fleague.settings.position_slot_counts.values()),
             'num_teams': len(fleague.teams),
-            'join_policy': pd.NA,
-            'visibility': pd.NA,
-            'commissioner_team_name': pd.NA,
             'current_week': fleague.current_week,
-            'roster_preset': pd.NA,
-            'scoring_preset': pd.NA,
+            'league_rules': json.dumps(getattr(fleague.settings, 'scoring_format', None) or {}),
             'draft_id': 0,
         }])
 
@@ -39,7 +40,7 @@ def clean_espn_league(leagueid, swid, espn_s2, year=2026) -> None:
         for team in fleague.teams:
             owners = team.owners or []
             teams.append({
-                'provider_league_id': leagueid,
+                'external_id': leagueid,
                 'provider_team_id': team.team_id,
                 'provider_user_id': str(owners[0].get('id')).strip('{}').upper(),
                 'tot_points': team.points_for,
@@ -49,7 +50,7 @@ def clean_espn_league(leagueid, swid, espn_s2, year=2026) -> None:
                 'owner_name': owners[0].get('displayName')
             })
 
-        teaminfo_df = pd.DataFrame(teams, columns=['provider_league_id', 'provider_team_id', 'provider_user_id', 'tot_points', 'wins', 'losses',
+        teaminfo_df = pd.DataFrame(teams, columns=['external_id', 'provider_team_id', 'provider_user_id', 'tot_points', 'wins', 'losses',
                                                    'team_name', 'owner_name'])
         rosters = []
         for team in fleague.teams:

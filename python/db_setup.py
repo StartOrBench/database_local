@@ -5,11 +5,20 @@ from pathlib import Path
 from typing import Iterable, Sequence
 from db import connect
 from psycopg import sql
+import os
+from dotenv import load_dotenv
 
 
 # ----------------------------
 # CONFIG (edit these)
 # ----------------------------
+
+load_dotenv()
+DB_HOST = os.getenv('PGHOST')
+DB_PORT = int(os.getenv('PGPORT')) if os.getenv('PGPORT') else None
+DB_USER = os.getenv('PGUSER')
+DB_PASSWORD = os.getenv('PGPASSWORD')
+TARGET_DB = os.getenv('PGDATABASE')
 
 # Where your SQL lives (example folders)
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -79,7 +88,7 @@ def split_sql_statements(script: str) -> list[str]:
 
 
 def run_files_in_order(dbname: str, files: Iterable[Path]) -> None:
-    with connect(dbname) as conn:
+    with connect() as conn:
         # Important: keep transactional by default.
         # If a file needs CREATE DATABASE or similar, keep it separate.
         with conn.cursor() as cur:
@@ -126,7 +135,7 @@ def main() -> int:
     ensure_database_exists(TARGET_DB)
 
     # Ensure pgcrypto is available for gen_random_uuid()
-    with connect(TARGET_DB) as conn:
+    with connect() as conn:
         conn.autocommit = True
         with conn.cursor() as cur:
             cur.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto;")

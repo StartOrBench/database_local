@@ -1,7 +1,7 @@
 create table if not exists fantasy_team_info
 (
     user_team_id UUID default gen_random_uuid(),
-    league_id    uuid not null,
+    league_id    bigint not null,
     user_id  uuid,
     provider_team_id int,
     tot_points     numeric not null,

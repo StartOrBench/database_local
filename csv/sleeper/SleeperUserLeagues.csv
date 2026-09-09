@@ -1,3 +1,3 @@
-provider,provider_league_id,season,league_name,roster_size,num_teams,current_week,league_rules,draft_id
-sleeper,1389319512200847360,2026,Dynasty 10 Man,22,10,0,1,1389319513140396032
-sleeper,1319076337654202368,2026,Doja cat so sexy,20,10,0,1,1319076337662570496
+external_id,provider,commissioner_id,season,league_name,visibility,join_policy,roster_size,num_teams,current_week,league_rules,draft_id
+1389319512200847360,sleeper,,2026,Dynasty 10 Man,PRIVATE,COMMISSIONER_INVITE,22,10,1,{},1389319513140396032
+1319076337654202368,sleeper,,2026,Doja cat so sexy,PRIVATE,COMMISSIONER_INVITE,20,10,1,{},1319076337662570496

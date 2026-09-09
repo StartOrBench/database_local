@@ -29,7 +29,7 @@ def ensure_database_exists(dbname: str) -> None:
     Creates the database if missing. Connects to 'postgres' maintenance DB.
     Requires privileges to CREATE DATABASE.
     """
-    with connect("postgres") as conn:
+    with connect() as conn:
         conn.autocommit = True
         with conn.cursor() as cur:
             cur.execute("SELECT 1 FROM pg_database WHERE datname = %s;", (dbname,))
@@ -46,7 +46,7 @@ def ensure_database_exists(dbname: str) -> None:
 
 def ensure_extensions(dbname: str) -> None:
     """Ensure required extensions exist inside the target DB."""
-    with connect(dbname) as conn:
+    with connect() as conn:
         conn.autocommit = True
         with conn.cursor() as cur:
             cur.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto;")
