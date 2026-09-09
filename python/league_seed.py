@@ -4,6 +4,9 @@ from pathlib import Path
 from dotenv import load_dotenv
 import os
 from db import connect
+import logging
+
+logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CSV_DIR = BASE_DIR / 'csv'
@@ -40,7 +43,7 @@ def seed_sleeper_leagues(cur: psycopg.Connection, conn: psycopg.Connection):
         query = 'SELECT COUNT(*) FROM fantasy_leagues'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded fantasy_leagues with {count} records')
+        logger.info(f'Seeded fantasy_leagues with {count} records')
         conn.commit()
 
         # get sob user id
@@ -77,11 +80,11 @@ def seed_sleeper_leagues(cur: psycopg.Connection, conn: psycopg.Connection):
         query = 'SELECT COUNT(*) FROM fantasy_team_info'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded fantasy_team_info with {count} records')
+        logger.info(f'Seeded fantasy_team_info with {count} records')
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding sleeper teams, table fantasy_team_info: {e}')
+        logger.error(f'Error seeding sleeper teams, table fantasy_team_info: {e}')
         conn.rollback()
         raise e
 def seed_sleeper_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
@@ -172,11 +175,11 @@ def seed_sleeper_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connectio
         query = 'SELECT COUNT(*) FROM fantasy_rosters'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded fantasy_rosters with {count} records')
+        logger.info(f'Seeded fantasy_rosters with {count} records')
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding sleeper rosters, table fantasy_rosters: {e}')
+        logger.error(f'Error seeding sleeper rosters, table fantasy_rosters: {e}')
         conn.rollback()
         raise e
 
@@ -193,7 +196,7 @@ def seed_espn_league(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding espn fantasy league info, table fantasy_leagues: {e}')
+        logger.error(f'Error seeding espn fantasy league info, table fantasy_leagues: {e}')
         conn.rollback()
         raise e
 
@@ -224,10 +227,10 @@ def seed_espn_league(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
             copy.write(df.to_csv(index=False))
         conn.commit()
 
-        print('espn seeded to fantasy_leagues and fantasy_team_info')
+        logger.info('espn seeded to fantasy_leagues and fantasy_team_info')
 
     except Exception as e:
-        print(f'Error seeding espn fantasy team info, table fantasy_team_info: {e}')
+        logger.error(f'Error seeding espn fantasy team info, table fantasy_team_info: {e}')
         conn.rollback()
         raise e
 def seed_espn_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
@@ -290,11 +293,11 @@ def seed_espn_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         query = 'SELECT COUNT(*) FROM fantasy_rosters'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded fantasy_rosters with {count} records')
+        logger.info(f'Seeded fantasy_rosters with {count} records')
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding espn rosters, table fantasy_rosters: {e}')
+        logger.error(f'Error seeding espn rosters, table fantasy_rosters: {e}')
         conn.rollback()
         raise e
 

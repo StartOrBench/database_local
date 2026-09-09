@@ -12,6 +12,9 @@ from python import (
 )
 from dataclasses import dataclass
 from typing import Callable
+import logging
+
+logger = logging.getLogger(__name__)
 
 
 # --- Action handlers ---------------------------------------------------------
@@ -97,7 +100,7 @@ def main() -> None:
             print("\nCancelled.")
         except Exception as e:
             # don't let one failed action kill the loop
-            print(f"Error running '{item.label}': {e}")
+            logger.error(f"Error running '{item.label}': {e}")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,9 @@
 import httpx
 import json
 import pandas as pd
+import logging
+
+logger = logging.getLogger(__name__)
 
 base_url = "https://api.sleeper.app/v1"
 user_url = "/user/<username>"
@@ -39,7 +42,7 @@ def get_user_leagues(username, season):
             get_rosters(leagues, client)
 
         except Exception as e:
-            print(e)
+            logger.error(e)
 
 #Gets rosters of all teams in league
 def get_rosters(leagues, client):
@@ -65,7 +68,7 @@ def get_rosters(leagues, client):
                 json.dump(team_info, write_file)
 
     except Exception as e:
-        print(e)
+        logger.error(e)
 
 def main():
     username = input("Username: \n")

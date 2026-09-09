@@ -1,6 +1,7 @@
 from dotenv import load_dotenv
 import os
 import psycopg
+import logging
 
 load_dotenv()
 DB_HOST = os.getenv('PGHOST')
@@ -8,6 +9,17 @@ DB_PORT = int(os.getenv('PGPORT')) if os.getenv('PGPORT') else None
 DB_USER = os.getenv('PGUSER')
 DB_PASSWORD = os.getenv('PGPASSWORD')
 TARGET_DB = os.getenv('PGDATABASE')
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s %(levelname)s %(name)s %(message)s',
+    handlers=[
+        logging.FileHandler('database.log'),
+        logging.StreamHandler()
+    ]
+)
+
+logger = logging.getLogger(__name__)
 
 def connect() -> psycopg.Connection:
     try:
@@ -19,5 +31,5 @@ def connect() -> psycopg.Connection:
             dbname=TARGET_DB,
         )
     except Exception as e:
-        print(f'Error connecting to database: {e}')
+        logger.error(e)
         raise

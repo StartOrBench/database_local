@@ -4,6 +4,9 @@ import os
 import psycopg
 from db import connect
 from dotenv import load_dotenv
+import logging
+
+logger = logging.getLogger(__name__)
 
 #Assumes DB exists locally!
 
@@ -57,7 +60,7 @@ def seed_nflteams(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         query = 'SELECT COUNT(*) FROM nfl_team_info'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded nfl_team_info with {count} records')
+        logger.info(f'Seeded nfl_team_info with {count} records')
 
         df = pd.read_csv(CSV_DIR / 'nfl/AllTeams.csv')
         df = df['team_key'].rename('team_abbr')
@@ -70,10 +73,10 @@ def seed_nflteams(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         query = 'SELECT COUNT(*) FROM nfl_defenses'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded nfl_defenses with {count} records')
+        logger.info(f'Seeded nfl_defenses with {count} records')
 
     except Exception as e:
-        print(f'Error seeding nfl_teams or nfl_defenses: {e}')
+        logger.error(f'Error seeding nfl_teams or nfl_defenses: {e}')
         conn.rollback()
         raise e
 
@@ -99,12 +102,12 @@ def seed_playerids(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         query = 'SELECT COUNT(*) FROM nfl_player_id_link'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded nfl_player_id_link with {count} records')
+        logger.info(f'Seeded nfl_player_id_link with {count} records')
 
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding nfl_player_id_link: {e}')
+        logger.error(f'Error seeding nfl_player_id_link: {e}')
         conn.rollback()
         raise e
 
@@ -147,12 +150,12 @@ def seed_nflplayers(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         query = 'SELECT COUNT(*) FROM nfl_player_info'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded nfl_player_info with {count} records')
+        logger.info(f'Seeded nfl_player_info with {count} records')
 
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding nfl_player_info: {e}')
+        logger.error(f'Error seeding nfl_player_info: {e}')
         conn.rollback()
         raise e
 
@@ -169,12 +172,12 @@ def seed_users(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         query = 'SELECT COUNT(*) FROM users'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded users with {count} records')
+        logger.info(f'Seeded users with {count} records')
 
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding users: {e}')
+        logger.error(f'Error seeding users: {e}')
         conn.rollback()
         raise e
 
@@ -260,17 +263,17 @@ def seed_player_stats(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         query = 'SELECT COUNT(*) FROM nfl_player_weekly_stats'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded nfl_player_weekly_stats with {count} records')
+        logger.info(f'Seeded nfl_player_weekly_stats with {count} records')
 
         query = 'SELECT COUNT(*) FROM nfl_player_seasonal_stats'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded nfl_player_seasonal_stats with {count} records')
+        logger.info(f'Seeded nfl_player_seasonal_stats with {count} records')
 
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding nfl_player_week_stats or nfl_player_seasonal_stats: {e}')
+        logger.error(f'Error seeding nfl_player_week_stats or nfl_player_seasonal_stats: {e}')
         conn.rollback()
         raise e
 
@@ -311,12 +314,12 @@ def seed_projections(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         query = 'SELECT COUNT(*) FROM nfl_player_projected_stats'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded nfl_player_projected_stats with {count} records')
+        logger.info(f'Seeded nfl_player_projected_stats with {count} records')
 
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding nfl_player_projected_stats: {e}')
+        logger.error(f'Error seeding nfl_player_projected_stats: {e}')
         conn.rollback()
         raise e
 
@@ -401,17 +404,17 @@ def seed_team_stats(cur: psycopg.Connection, conn: psycopg.Connection):
         query = 'SELECT COUNT(*) FROM nfl_team_weekly_stats'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded nfl_team_weekly_stats with {count} records')
+        logger.info(f'Seeded nfl_team_weekly_stats with {count} records')
 
         query = 'SELECT COUNT(*) FROM nfl_team_seasonal_stats'
         cur.execute(query)
         count = cur.fetchone()[0]
-        print(f'Seeded nfl_team_seasonal_stats with {count} records')
+        logger.info(f'Seeded nfl_team_seasonal_stats with {count} records')
 
         conn.commit()
 
     except Exception as e:
-        print(f'Error seeding nfl_team_weekly_stats or nfl_team_seasonal_stats: {e}')
+        logger.error(f'Error seeding nfl_team_weekly_stats or nfl_team_seasonal_stats: {e}')
         conn.rollback()
         raise e
 

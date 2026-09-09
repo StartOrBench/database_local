@@ -1,5 +1,8 @@
 import pandas as pd
 from pathlib import Path
+import logging
+
+logger = logging.getLogger(__name__)
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CSV_DIR = BASE_DIR / 'csv'
@@ -19,15 +22,15 @@ def clean_sleeper_user_league(df: pd.DataFrame) -> None:
         df.insert(10, 'roster_preset', pd.NA)
 
     except Exception as e:
-        print(f'Error altering sleeper_user_leagues dataframe: {e}. File unchanged and script continued. '
+        logger.error(f'Error altering sleeper_user_leagues dataframe: {e}. File unchanged and script continued. '
               f'Check file user_leagues_response.')
         pass
 
     try:
         if df.to_csv(CSV_DIR / 'sleeper/SleeperUserLeagues.csv', index=False) is None:
-            print('Sleeper user leagues successfully cleaned and saved.')
+            logger.info('Sleeper user leagues successfully cleaned and saved.')
     except Exception as e:
-        print(f'Error saving cleaned sleeper user leagues data: {e}. File not written and script continued.')
+        logger.error(f'Error saving cleaned sleeper user leagues data: {e}. File not written and script continued.')
         pass
 
 def clean_sleeper_league(df: pd.DataFrame, df2: pd.DataFrame) -> None:
@@ -56,17 +59,17 @@ def clean_sleeper_league(df: pd.DataFrame, df2: pd.DataFrame) -> None:
         df = df.drop(columns=['starters']).reset_index(drop=True)
 
     except Exception as e:
-        print(f'Error altering sleeper_league_data dataframe: {e}. File unchanged and script continued.')
+        logger.error(f'Error altering sleeper_league_data dataframe: {e}. File unchanged and script continued.')
         pass
 
     try:
         if df.to_csv(CSV_DIR / ('sleeper/SleeperLeague' + str(df['provider_league_id'][0]) + 'Rosters.csv'), index=False) is None:
-            print('Sleeper league rosters successfully cleaned and saved.')
+            logger.info('Sleeper league rosters successfully cleaned and saved.')
 
             if metadata.to_csv(CSV_DIR / ('sleeper/SleeperLeague' + str(df['provider_league_id'][0]) + 'TeamInfo.csv'), index=True) is None:
-                print('Sleeper league team info successfully cleaned and saved.')
+                logger.info('Sleeper league team info successfully cleaned and saved.')
     except Exception as e:
-        print(f'Error saving cleaned sleeper league data: {e}. File not written and script continued.')
+        logger.error(f'Error saving cleaned sleeper league data: {e}. File not written and script continued.')
         pass
 
 def main():
