@@ -29,7 +29,7 @@ def ensure_database_exists(dbname: str) -> None:
     Creates the database if missing. Connects to 'postgres' maintenance DB.
     Requires privileges to CREATE DATABASE.
     """
-    with connect() as conn:
+    with connect('postgres') as conn:
         conn.autocommit = True
         with conn.cursor() as cur:
             cur.execute("SELECT 1 FROM pg_database WHERE datname = %s;", (dbname,))

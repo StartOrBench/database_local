@@ -1,9 +1,15 @@
 import httpx
 import json
 import pandas as pd
+from pathlib import Path
 import logging
 
 logger = logging.getLogger(__name__)
+
+# Anchored to the file, not the cwd: main.py runs from the repo root and these
+# scripts run from python/, and a relative path can only be right for one.
+BASE_DIR = Path(__file__).resolve().parent.parent
+JSON_DIR = BASE_DIR / 'json'
 
 base_url = "https://api.sleeper.app/v1"
 user_url = "/user/<username>"
@@ -27,7 +33,7 @@ def get_user_leagues(username, season):
 
             # Writes to file what Sleeper returns when getting the leagues they were affiliated with that year. Include
             # information that could be useful like league name, draft id, league scoring settings, etc.
-            with open('../json/sleeper/user_leagues_response.json', 'w') as write_file:
+            with open(JSON_DIR / 'sleeper/user_leagues_response.json', 'w') as write_file:
                 json.dump(user_leagues_json, write_file)
 
             leagues = [
@@ -43,6 +49,7 @@ def get_user_leagues(username, season):
 
         except Exception as e:
             logger.error(e)
+            raise
 
 #Gets rosters of all teams in league
 def get_rosters(leagues, client):
@@ -56,7 +63,7 @@ def get_rosters(leagues, client):
 
             #Writes JSON for what Sleeper returns when grabbing rosters from a specific league. Players on roster,
             #record, points scored, etc.
-            with open('../json/sleeper/league_' + league_id + '_rosters_response.json', 'w') as write_file:
+            with open(JSON_DIR / ('sleeper/league_' + league_id + '_rosters_response.json'), 'w') as write_file:
                 json.dump(league_rosters_response, write_file)
 
             team_info_response = client.get(base_url + user_team_url.replace('<league_id>', league_id),
@@ -64,7 +71,7 @@ def get_rosters(leagues, client):
             team_info_response.raise_for_status()
             team_info = team_info_response.json()
 
-            with open('../json/sleeper/league_' + league_id + '_team_info.json', 'w') as write_file:
+            with open(JSON_DIR / ('sleeper/league_' + league_id + '_team_info.json'), 'w') as write_file:
                 json.dump(team_info, write_file)
 
     except Exception as e:

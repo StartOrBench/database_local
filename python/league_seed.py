@@ -22,7 +22,7 @@ TARGET_DB = os.getenv('PGDATABASE')
 sleeper_id = 996141837163364352
 espn_league_id = 886531664
 espn_user_id = '9F8BC138-E98F-4126-8BC1-38E98FC126DF'
-sob_username = 'janedoe'  # matches sql/seed/core.sql
+sob_username = 'fakeuser'  # created by nfl_seed.seed_users
 
 LEAGUE_COLS = ('external_id', 'provider', 'commissioner_id', 'season', 'league_name', 'visibility',
                'join_policy', 'roster_size', 'num_teams', 'current_week', 'league_rules', 'draft_id')

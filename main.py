@@ -1,15 +1,21 @@
 import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'python'))
+
 import questionary
-from python import (
-    db_destroy,
-    db_fresh,
-    db_setup,
-    data_fetch,
-    nfl_clean,
-    nfl_seed,
-    db_create,
-    db_clear,
-)
+import db_destroy
+import db_fresh
+import db_setup
+import data_fetch
+import nfl_clean
+import nfl_seed
+import db_create
+import db_clear
+import db
+import sleeper_clean
+import sleeper_fetch
+import espn_fetch_clean
+import league_seed
 from dataclasses import dataclass
 from typing import Callable
 import logging
@@ -54,12 +60,15 @@ def seed_db() -> None:
     data_fetch.main()
     nfl_clean.main()
     nfl_seed.main()
+    sleeper_fetch.main()
+    sleeper_clean.main()
+    espn_fetch_clean.main()
+    league_seed.main()
     print("Finished :)")
 
 
 def pull_new_week() -> None:
     print("Pulling new week... TO DO")
-
 
 # --- Menu wiring -------------------------------------------------------------
 

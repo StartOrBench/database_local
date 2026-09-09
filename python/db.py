@@ -21,14 +21,19 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-def connect() -> psycopg.Connection:
+def connect(dbname: str | None = None) -> psycopg.Connection:
+    """Connect to PGDATABASE, or to `dbname` when given.
+
+    Creating or dropping the target database has to be done from a different
+    one -- pass 'postgres' for that.
+    """
     try:
         return psycopg.connect(
             host=DB_HOST,
             port=DB_PORT,
             user=DB_USER,
             password=DB_PASSWORD,
-            dbname=TARGET_DB,
+            dbname=dbname or TARGET_DB,
         )
     except Exception as e:
         logger.error(e)
