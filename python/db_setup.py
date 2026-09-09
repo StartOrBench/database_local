@@ -1,26 +1,15 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-from dotenv import load_dotenv
-
-import os
 import sys
 from pathlib import Path
 from typing import Iterable, Sequence
-
-import psycopg
+from db import connect
 from psycopg import sql
 
 
 # ----------------------------
 # CONFIG (edit these)
 # ----------------------------
-
-load_dotenv()
-DB_HOST = os.getenv('PGHOST')
-DB_PORT = int(os.getenv('PGPORT'))
-DB_USER = os.getenv('PGUSER')
-DB_PASSWORD = os.getenv('PGPASSWORD')
-TARGET_DB = os.getenv('PGDATABASE')
 
 # Where your SQL lives (example folders)
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -41,7 +30,7 @@ RUN_ORDER: Sequence[Path] = [
     Path("schema/fantasy_team_info.sql"),
     Path("schema/fantasy_rosters.sql"),
     Path("schema/nfl_player_weekly_stats.sql"),
-    Path("schema/nfl_player_season_stats.sql"),
+    Path("schema/nfl_player_seasonal_stats.sql"),
     Path("schema/nfl_player_projected_stats.sql"),
     Path("schema/nfl_team_weekly_stats.sql"),
     Path("schema/nfl_team_seasonal_stats.sql"),
@@ -51,15 +40,6 @@ RUN_ORDER: Sequence[Path] = [
 # ----------------------------
 # IMPLEMENTATION
 # ----------------------------
-
-def connect(dbname: str) -> psycopg.Connection:
-    return psycopg.connect(
-        host=DB_HOST,
-        port=DB_PORT,
-        user=DB_USER,
-        password=DB_PASSWORD,
-        dbname=dbname,
-    )
 
 
 def ensure_database_exists(dbname: str) -> None:

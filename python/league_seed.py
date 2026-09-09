@@ -3,6 +3,7 @@ import psycopg
 from pathlib import Path
 from dotenv import load_dotenv
 import os
+from db import connect
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CSV_DIR = BASE_DIR / 'csv'
@@ -297,21 +298,8 @@ def seed_espn_rosters(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
         conn.rollback()
         raise e
 
-def connect(dbname: str) -> psycopg.Connection:
-    try:
-        return psycopg.connect(
-            host=DB_HOST,
-            port=DB_PORT,
-            user=DB_USER,
-            password=DB_PASSWORD,
-            dbname=dbname,
-        )
-    except Exception as e:
-        print(f'Error connecting to database {dbname}: {e}')
-        raise
-
 def main():
-    conn = connect(TARGET_DB)
+    conn = connect()
     cur = conn.cursor()
     seed_sleeper_leagues(cur, conn)
     seed_sleeper_rosters(cur, conn)

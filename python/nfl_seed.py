@@ -2,7 +2,7 @@ from pathlib import Path
 import pandas as pd
 import os
 import psycopg
-from psycopg import sql
+from db import connect
 from dotenv import load_dotenv
 
 #Assumes DB exists locally!
@@ -23,18 +23,6 @@ TARGET_DB = os.getenv('PGDATABASE')
 # ------
 # IMPLEMENTATION
 # ------
-def connect(dbname: str) -> psycopg.Connection:
-    try:
-        return psycopg.connect(
-            host=DB_HOST,
-            port=DB_PORT,
-            user=DB_USER,
-            password=DB_PASSWORD,
-            dbname=dbname,
-        )
-    except Exception as e:
-        print(f'Error connecting to database {dbname}: {e}')
-        raise
 
 def seed_db(cur: psycopg.Connection.cursor, conn: psycopg.Connection) -> None:
     seed_nflteams(cur, conn)
