@@ -1,8 +1,11 @@
 from espn_api.football import League
 from espn_api.football.constant import PRO_TEAM_MAP
+import json
 import pandas as pd
 from pathlib import Path
+import logging
 
+logger = logging.getLogger(__name__)
 BASE_DIR = Path(__file__).resolve().parent.parent
 CSV_DIR = BASE_DIR / 'csv'
 
@@ -18,14 +21,18 @@ def clean_espn_league(leagueid, swid, espn_s2, year=2026) -> None:
                          fetch_league=True)
 
         leagueinfo_df = pd.DataFrame([{
+            'external_id': leagueid,
             'provider': 'espn',
-            'provider_league_id': leagueid,
+            'commissioner_id': pd.NA,
             'season': year,
             'league_name': fleague.settings.name,
+            # Reached with swid/espn_s2 cookies, so the league is private by definition.
+            'visibility': 'PRIVATE',
+            'join_policy': 'COMMISSIONER_INVITE',
             'roster_size': sum(fleague.settings.position_slot_counts.values()),
             'num_teams': len(fleague.teams),
             'current_week': fleague.current_week,
-            'league_rules': 1,  # eventually this reads the settings but for now...
+            'league_rules': json.dumps(getattr(fleague.settings, 'scoring_format', None) or {}),
             'draft_id': 0,
         }])
 
@@ -33,7 +40,7 @@ def clean_espn_league(leagueid, swid, espn_s2, year=2026) -> None:
         for team in fleague.teams:
             owners = team.owners or []
             teams.append({
-                'provider_league_id': leagueid,
+                'external_id': leagueid,
                 'provider_team_id': team.team_id,
                 'provider_user_id': str(owners[0].get('id')).strip('{}').upper(),
                 'tot_points': team.points_for,
@@ -43,7 +50,7 @@ def clean_espn_league(leagueid, swid, espn_s2, year=2026) -> None:
                 'owner_name': owners[0].get('displayName')
             })
 
-        teaminfo_df = pd.DataFrame(teams, columns=['provider_league_id', 'provider_team_id', 'provider_user_id', 'tot_points', 'wins', 'losses',
+        teaminfo_df = pd.DataFrame(teams, columns=['external_id', 'provider_team_id', 'provider_user_id', 'tot_points', 'wins', 'losses',
                                                    'team_name', 'owner_name'])
         rosters = []
         for team in fleague.teams:
@@ -54,22 +61,22 @@ def clean_espn_league(leagueid, swid, espn_s2, year=2026) -> None:
         roster_df = pd.DataFrame(rosters, columns=['provider_team_id', 'player_id', 'is_starter'])
 
     except Exception as e:
-        print(f'Error building espn_league dataframe: {e}. File unchanged and script continued. '
+        logger.error(f'Error building espn_league dataframe: {e}. File unchanged and script continued. '
               f'Check league id {leagueid} and credentials.')
         return
 
     try:
         if leagueinfo_df.to_csv(CSV_DIR / f'espn/league{leagueid}LeagueInfo.csv', index=False) is None:
-            print('Espn league info successfully cleaned and saved.')
+            logger.info('ESPN league info successfully cleaned and saved.')
 
         if teaminfo_df.to_csv(CSV_DIR / f'espn/league{leagueid}TeamInfo.csv', index=False) is None:
-            print('Espn team info successfully cleaned and saved.')
+            logger.info('ESPN team info successfully cleaned and saved.')
 
         if roster_df.to_csv(CSV_DIR / f'espn/league{leagueid}RosterInfo.csv', index=False) is None:
-            print('Espn roster info successfully cleaned and saved.')
+            logger.info('ESPN roster info successfully cleaned and saved.')
 
     except Exception as e:
-        print(f'Error saving cleaned espn league data: {e}. File not written and script continued.')
+        logger.error(f'Error saving cleaned espn league data: {e}. File not written and script continued.')
 
 def espn_player_key(player):
     # espn gives d/st a negative synthetic id, so write the team abbreviation into player_id instead.

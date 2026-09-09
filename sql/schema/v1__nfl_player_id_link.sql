@@ -18,5 +18,12 @@ create table if not exists nfl_player_id_link
     stats_id bigint,
     fantasy_data_id bigint,
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    constraint uq_mfl_id
+        unique (mfl_id)
 );
+
+create index if not exists ix_player_link_gsis    on nfl_player_id_link (gsis_id)    where gsis_id is not null;
+create index if not exists ix_player_link_sleeper on nfl_player_id_link (sleeper_id) where sleeper_id is not null;
+create index if not exists ix_player_link_espn    on nfl_player_id_link (espn_id)    where espn_id is not null;
+create index if not exists ix_player_link_fdid    on nfl_player_id_link (fantasy_data_id) where fantasy_data_id is not null;

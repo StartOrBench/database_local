@@ -14,7 +14,7 @@ TABLES = [
     'fantasy_rosters',
     'fantasy_team_info',
     'fantasy_leagues',
-    'nfl_player_season_stats',
+    'nfl_player_seasonal_stats',
     'nfl_player_weekly_stats',
     'nfl_player_projected_stats',
     'nfl_player_info',

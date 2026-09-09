@@ -2,6 +2,9 @@ import os
 from pathlib import Path
 import pandas as pd
 import ast
+import logging
+
+logger = logging.getLogger(__name__)
 
 # TODO:
 # documentation
@@ -27,15 +30,15 @@ def clean_player_ids(df: pd.DataFrame) -> None:
         df = df[~(df['fantasy_data_id'].duplicated(keep='first') & df['fantasy_data_id'].notna())]
 
     except Exception as e:
-        print(f'Error altering player ids dataframe: {e}. File not written and script continued. '
+        logger.error(f'Error altering player ids dataframe: {e}. File not written and script continued. '
               f'Check file playerids.csv pulled from data_fetch.py')
         return
 
     try:
         if df.to_csv(CSV_DIR / 'nfl/playerids.csv', index=False) is None:
-            print('Player ids successfully cleaned and saved.')
+            logger.info('Player ids successfully cleaned and saved.')
     except Exception as e:
-        print(f'Error saving cleaned player ids data: {e}. File not written and script continued.')
+        logger.error(f'Error saving cleaned player ids data: {e}. File not written and script continued.')
         pass
 
 def clean_teams(df_nflpy: pd.DataFrame, df_sdio: pd.DataFrame) -> None:
@@ -49,24 +52,24 @@ def clean_teams(df_nflpy: pd.DataFrame, df_sdio: pd.DataFrame) -> None:
                                'ByeWeek':'bye_week', 'HeadCoach':'head_coach','OffensiveCoordinator':'off_coord',
                                'DefensiveCoordinator':'def_coord','SpecialTeamsCoach':'st_coord',
                                'OffensiveScheme':'off_scheme','DefensiveScheme':'def_scheme', 'PrimaryColor':'color1',
-                               'SecondaryColor':'color2', 'TertiaryColor':'color3','QuaternaryColor':'color4', 'team_workmark':'wordmark_url'})
+                               'SecondaryColor':'color2', 'TertiaryColor':'color3','QuaternaryColor':'color4'})
               .fillna({'head_coach': '', 'off_coord': '', 'def_coord': '', 'st_coord': '', 'color3': '', 'color4': ''}))
         df_nflpy = df_nflpy[['team_abbr', 'team_logo_espn', 'team_wordmark']]
         df = ((df_sdio.merge(df_nflpy, left_on='team_key', right_on='team_abbr')
               .drop(['team_abbr', 'team_id'], axis=1))
-              .rename(columns={'team_logo_espn':'logo_url', 'team_workmark':'workmark_url'}))
+              .rename(columns={'team_logo_espn':'logo_url', 'team_wordmark':'wordmark_url'}))
         df['bye_week'] = df['bye_week'].astype(int)
 
     except Exception as e:
-        print(f'Error altering nfl_teams dataframe: {e}. File unchanged and script continued.'
+        logger.error(f'Error altering nfl_teams dataframe: {e}. File unchanged and script continued.'
               f'Check if AllTeams.csv has been recently pulled from SportsDataIO via fetch_and_save.py')
         pass
 
     try:
         if df.to_csv(CSV_DIR / 'nfl/AllTeams.csv', index=False) is None:
-            print('NFL Teams successfully cleaned and saved.')
+            logger.info('NFL Teams successfully cleaned and saved.')
     except Exception as e:
-        print(f'Error saving cleaned teams data: {e}. File not written and script continued.')
+        logger.error(f'Error saving cleaned teams data: {e}. File not written and script continued.')
         pass
 
 def clean_players(df_nflpy: pd.DataFrame, df_sdio: pd.DataFrame, df_ids: pd.DataFrame) -> None:
@@ -94,15 +97,15 @@ def clean_players(df_nflpy: pd.DataFrame, df_sdio: pd.DataFrame, df_ids: pd.Data
               .drop(['gsis_id', 'fantasy_data_id'], axis=1))
 
     except Exception as e:
-        print(f'Error altering nfl_players dataframe: {e}. File unchanged and script continued. '
+        logger.error(f'Error altering nfl_players dataframe: {e}. File unchanged and script continued. '
               f'Check if AllPlayers.csv has been recently pulled from SportsDataIO via fetch_and_save.py')
         pass
 
     try:
         if df.to_csv(CSV_DIR / 'nfl/AllPlayers.csv', index=False) is None:
-            print('NFL Players successfully cleaned and saved.')
+            logger.info('NFL Players successfully cleaned and saved.')
     except Exception as e:
-        print(f'Error saving cleaned players data: {e}. File not written and script continued.')
+        logger.error(f'Error saving cleaned players data: {e}. File not written and script continued.')
         pass
 
 def clean_nfl_player_weekly_stats(df: pd.DataFrame) -> None:
@@ -137,15 +140,15 @@ def clean_nfl_player_weekly_stats(df: pd.DataFrame) -> None:
         df[float_cols] = df[float_cols].astype(float).round(2)
 
     except Exception as e:
-        print(f'Error altering weekly player stats dataframe: {e}. File unchanged and script continued. '
+        logger.error(f'Error altering weekly player stats dataframe: {e}. File unchanged and script continued. '
               f'Check file player_weekly_stats.csv pulled from data_fetch.py.')
         pass
 
     try:
         if df.to_csv(CSV_DIR / 'nfl/player_weekly_stats.csv', index=False) is None:
-            print('Player weekly stats successfully cleaned and saved.')
+            logger.info('Player weekly stats successfully cleaned and saved.')
     except Exception as e:
-        print(f'Error saving cleaned player weekly stats data: {e}. File not written and script continued.')
+        logger.error(f'Error saving cleaned player weekly stats data: {e}. File not written and script continued.')
         pass
 
 def clean_nfl_player_season_stats(df: pd.DataFrame) -> None:
@@ -183,15 +186,15 @@ def clean_nfl_player_season_stats(df: pd.DataFrame) -> None:
         df[float_cols] = df[float_cols].astype(float).round(2)
 
     except Exception as e:
-        print(f'Error altering player seasonal stats dataframe: {e}. File unchanged and script continued. '
+        logger.error(f'Error altering player seasonal stats dataframe: {e}. File unchanged and script continued. '
               f'Check file player_seasonal_stats.csv pulled from data_fetch.py.')
         pass
 
     try:
         if df.to_csv(CSV_DIR / 'nfl/player_seasonal_stats.csv', index=False) is None:
-            print('Player season stats successfully cleaned and saved.')
+            logger.info('Player season stats successfully cleaned and saved.')
     except Exception as e:
-        print(f'Error saving cleaned player seasonal stats data: {e}. File not written and script continued.')
+        logger.error(f'Error saving cleaned player seasonal stats data: {e}. File not written and script continued.')
         pass
 
 def clean_nfl_team_weekly_stats(df: pd.DataFrame):
@@ -215,15 +218,15 @@ def clean_nfl_team_weekly_stats(df: pd.DataFrame):
         df[float_cols] = df[float_cols].astype(float).round(2)
 
     except Exception as e:
-        print(f'Error altering weekly team stats dataframe: {e}. File unchanged and script continued. '
+        logger.error(f'Error altering weekly team stats dataframe: {e}. File unchanged and script continued. '
               f'Check file team_weekly_stats.csv pulled from data_fetch.py.')
         pass
 
     try:
         if df.to_csv(CSV_DIR / 'nfl/team_weekly_stats.csv', index=False) is None:
-            print('Team weekly stats successfully cleaned and saved.')
+            logger.info('Team weekly stats successfully cleaned and saved.')
     except Exception as e:
-        print(f'Error saving cleaned team weekly stats data: {e}. File not written and script continued.')
+        logger.error(f'Error saving cleaned team weekly stats data: {e}. File not written and script continued.')
         pass
 
 def clean_nfl_team_seasonal_stats(df: pd.DataFrame):
@@ -247,15 +250,15 @@ def clean_nfl_team_seasonal_stats(df: pd.DataFrame):
         df[float_cols] = df[float_cols].astype(float).round(2)
 
     except Exception as e:
-        print(f'Error altering seasonal team stats dataframe: {e}. File unchanged and script continued. '
+        logger.error(f'Error altering seasonal team stats dataframe: {e}. File unchanged and script continued. '
               f'Check file team_seasonal_stats.csv pulled from data_fetch.py.')
         pass
 
     try:
         if df.to_csv(CSV_DIR / 'nfl/team_seasonal_stats.csv', index=False) is None:
-            print('Team seasonal stats successfully cleaned and saved.')
+            logger.info('Team seasonal stats successfully cleaned and saved.')
     except Exception as e:
-        print(f'Error saving cleaned team seasonal stats data: {e}. File not written and script continued.')
+        logger.error(f'Error saving cleaned team seasonal stats data: {e}. File not written and script continued.')
         pass
 
 def main():

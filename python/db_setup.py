@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-from dotenv import load_dotenv
-
-import os
 import sys
 from pathlib import Path
 from typing import Iterable, Sequence
-
-import psycopg
+from db import connect
 from psycopg import sql
+import os
+from dotenv import load_dotenv
 
 
 # ----------------------------
@@ -17,7 +15,7 @@ from psycopg import sql
 
 load_dotenv()
 DB_HOST = os.getenv('PGHOST')
-DB_PORT = int(os.getenv('PGPORT'))
+DB_PORT = int(os.getenv('PGPORT')) if os.getenv('PGPORT') else None
 DB_USER = os.getenv('PGUSER')
 DB_PASSWORD = os.getenv('PGPASSWORD')
 TARGET_DB = os.getenv('PGDATABASE')
@@ -41,7 +39,7 @@ RUN_ORDER: Sequence[Path] = [
     Path("schema/fantasy_team_info.sql"),
     Path("schema/fantasy_rosters.sql"),
     Path("schema/nfl_player_weekly_stats.sql"),
-    Path("schema/nfl_player_season_stats.sql"),
+    Path("schema/nfl_player_seasonal_stats.sql"),
     Path("schema/nfl_player_projected_stats.sql"),
     Path("schema/nfl_team_weekly_stats.sql"),
     Path("schema/nfl_team_seasonal_stats.sql"),
@@ -52,22 +50,13 @@ RUN_ORDER: Sequence[Path] = [
 # IMPLEMENTATION
 # ----------------------------
 
-def connect(dbname: str) -> psycopg.Connection:
-    return psycopg.connect(
-        host=DB_HOST,
-        port=DB_PORT,
-        user=DB_USER,
-        password=DB_PASSWORD,
-        dbname=dbname,
-    )
-
 
 def ensure_database_exists(dbname: str) -> None:
     """
     Creates the database if missing. Connects to 'postgres' maintenance DB.
     Requires privileges to CREATE DATABASE.
     """
-    with connect("postgres") as conn:
+    with connect('postgres') as conn:
         conn.autocommit = True
         with conn.cursor() as cur:
             cur.execute("SELECT 1 FROM pg_database WHERE datname = %s;", (dbname,))
@@ -99,7 +88,7 @@ def split_sql_statements(script: str) -> list[str]:
 
 
 def run_files_in_order(dbname: str, files: Iterable[Path]) -> None:
-    with connect(dbname) as conn:
+    with connect() as conn:
         # Important: keep transactional by default.
         # If a file needs CREATE DATABASE or similar, keep it separate.
         with conn.cursor() as cur:
@@ -146,7 +135,7 @@ def main() -> int:
     ensure_database_exists(TARGET_DB)
 
     # Ensure pgcrypto is available for gen_random_uuid()
-    with connect(TARGET_DB) as conn:
+    with connect() as conn:
         conn.autocommit = True
         with conn.cursor() as cur:
             cur.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto;")

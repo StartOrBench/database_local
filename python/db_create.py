@@ -3,10 +3,8 @@ from __future__ import annotations
 from dotenv import load_dotenv
 
 import os
-import sys
-
-import psycopg
 from psycopg import sql
+from db import connect
 
 
 # ----------------------------
@@ -25,22 +23,13 @@ TARGET_DB = os.getenv('PGDATABASE')
 # IMPLEMENTATION
 # ----------------------------
 
-def connect(dbname: str) -> psycopg.Connection:
-    return psycopg.connect(
-        host=DB_HOST,
-        port=DB_PORT,
-        user=DB_USER,
-        password=DB_PASSWORD,
-        dbname=dbname,
-    )
-
 
 def ensure_database_exists(dbname: str) -> None:
     """
     Creates the database if missing. Connects to 'postgres' maintenance DB.
     Requires privileges to CREATE DATABASE.
     """
-    with connect("postgres") as conn:
+    with connect('postgres') as conn:
         conn.autocommit = True
         with conn.cursor() as cur:
             cur.execute("SELECT 1 FROM pg_database WHERE datname = %s;", (dbname,))
@@ -57,7 +46,7 @@ def ensure_database_exists(dbname: str) -> None:
 
 def ensure_extensions(dbname: str) -> None:
     """Ensure required extensions exist inside the target DB."""
-    with connect(dbname) as conn:
+    with connect() as conn:
         conn.autocommit = True
         with conn.cursor() as cur:
             cur.execute("CREATE EXTENSION IF NOT EXISTS pgcrypto;")
