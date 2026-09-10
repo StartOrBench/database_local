@@ -35,6 +35,7 @@ def seed_db(cur: psycopg.Connection.cursor, conn: psycopg.Connection) -> None:
     seed_player_stats(cur, conn)
     seed_projections(cur, conn)
     seed_team_stats(cur, conn)
+    seed_scoreboard(cur, conn)
 
 def seed_nflteams(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
     try:
@@ -415,6 +416,32 @@ def seed_team_stats(cur: psycopg.Connection, conn: psycopg.Connection):
 
     except Exception as e:
         logger.error(f'Error seeding nfl_team_weekly_stats or nfl_team_seasonal_stats: {e}')
+        conn.rollback()
+        raise e
+
+def seed_scoreboard(cur: psycopg.Connection, conn: psycopg.Connection):
+    try:
+        cur.execute("SELECT EXISTS(SELECT FROM information_schema.tables WHERE table_name='nfl_scoreboard')")
+        if not cur.fetchone()[0]:
+            raise Exception('nfl_scoreboard table does not exist. Run schema files first.')
+
+        scoreboard = pd.read_csv(CSV_DIR / 'nfl/season_schedule.csv')
+        query = '''
+            copy nfl_scoreboard (
+                gameid, season, week, game_datetime, game_state, game_status, period, gameclock, home_team, home_score, away_team, away_score
+            )
+            from stdin with csv header 
+            '''
+        with cur.copy(query) as copy:
+            copy.write(scoreboard.to_csv(index=False))
+
+        query = 'SELECT COUNT(*) FROM nfl_team_weekly_stats'
+        cur.execute(query)
+        count = cur.fetchone()[0]
+        logger.info(f'Seeded nfl_scoreboard with {count} records')
+
+    except Exception as e:
+        logger.error(f'Error seeding nfl_scoreboard: {e}')
         conn.rollback()
         raise e
 
