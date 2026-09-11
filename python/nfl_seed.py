@@ -435,10 +435,12 @@ def seed_scoreboard(cur: psycopg.Connection, conn: psycopg.Connection):
         with cur.copy(query) as copy:
             copy.write(scoreboard.to_csv(index=False))
 
-        query = 'SELECT COUNT(*) FROM nfl_team_weekly_stats'
+        query = 'SELECT COUNT(*) FROM nfl_scoreboard'
         cur.execute(query)
         count = cur.fetchone()[0]
         logger.info(f'Seeded nfl_scoreboard with {count} records')
+
+        conn.commit()
 
     except Exception as e:
         logger.error(f'Error seeding nfl_scoreboard: {e}')

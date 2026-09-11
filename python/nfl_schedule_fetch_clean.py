@@ -20,7 +20,7 @@ def clean_week(response):
     games = []
     for event in response:
         games.append({
-            'game_id': event['id'],
+            'gameid': event['id'],
             'season': event['season']['year'],
             'week': event['week']['number'],
             'game_datetime': event['date'],
