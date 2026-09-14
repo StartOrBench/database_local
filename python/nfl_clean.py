@@ -241,7 +241,7 @@ def clean_nfl_team_seasonal_stats(df: pd.DataFrame):
                  'receiving_first_downs', 'receiving_2pt_conversions', 'special_teams_tds', 'def_sack_yards', 'timeouts',
                  'passing_10', 'passing_16', 'passing_20', 'passing_40', 'rushing_10', 'rushing_12', 'rushing_20', 'rushing_40',
                  'receiving_10', 'receiving_16', 'receiving_20', 'receiving_40', 'fumbles_forced_by_opp', 'fumbles_not_forced',
-                 'fumbles_out_of_bounds', 'fumbles_total', 'fumbles_lost_total', 'pt_att', 'pt_blocked', 'pt_long', 'pt_yards',
+                 'fumbles_out_of_bounds', 'fumbles_total', 'fumbles_lost_total', 'fg_long', 'pt_att', 'pt_blocked', 'pt_long', 'pt_yards',
                  'pt_inside_20', 'pt_out_of_bounds', 'pt_downed', 'pt_touchback', 'pt_fair_caught', 'pt_returned',
                  'pt_return_yards', 'pt_return_tds', 'pt_net_yards']
         df[int_cols] = df[int_cols].fillna(0).astype(int)

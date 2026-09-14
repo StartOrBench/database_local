@@ -39,19 +39,19 @@ def write_team_player_info():
 
 # Week + season level player data for 2010 - 2025
 def write_player_stats():
-    nfl.load_player_stats(seasons = [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], summary_level='reg+post').write_csv(
+    nfl.load_player_stats(seasons = [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], summary_level='reg+post').write_csv(
         CSV_DIR / 'nfl/player_seasonal_stats.csv')
     logger.info("Wrote to csv/nfl/player_seasonal_stats.csv")
-    nfl.load_player_stats([2020, 2021, 2022, 2023, 2024, 2025], summary_level='week').write_csv(
+    nfl.load_player_stats([2020, 2021, 2022, 2023, 2024, 2025, 2026], summary_level='week').write_csv(
         CSV_DIR / 'nfl/player_weekly_stats.csv')
     logger.info("Wrote to csv/nfl/player_weekly_stats.csv")
 
 # Week + season level team data for 2010 - 2025
 def write_team_stats():
-    nfl.load_team_stats(seasons = [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025], summary_level='reg+post').write_csv(
+    nfl.load_team_stats(seasons = [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026], summary_level='reg+post').write_csv(
         CSV_DIR / 'nfl/team_seasonal_stats.csv')
     logger.info("Wrote to csv/nfl/team_seasonal_stats.csv")
-    nfl.load_team_stats([2020, 2021, 2022, 2023, 2024, 2025], summary_level='week').write_csv(
+    nfl.load_team_stats([2020, 2021, 2022, 2023, 2024, 2025, 2026], summary_level='week').write_csv(
         CSV_DIR / 'nfl/team_weekly_stats.csv')
     logger.info("Wrote to csv/nfl/team_weekly_stats.csv")
 
