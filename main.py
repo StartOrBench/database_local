@@ -16,6 +16,7 @@ import sleeper_clean
 import sleeper_fetch
 import espn_fetch_clean
 import league_seed
+import schedule_generator_seed
 from dataclasses import dataclass
 from typing import Callable
 import logging
@@ -64,6 +65,8 @@ def seed_db() -> None:
     sleeper_clean.main()
     espn_fetch_clean.main()
     league_seed.main()
+    schedule_generator_seed.makePairing(3, 4)
+    schedule_generator_seed.convert_schedule(3, 2026)
     print("Finished :)")
 
 
