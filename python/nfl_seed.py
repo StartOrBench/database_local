@@ -15,6 +15,7 @@ logger = logging.getLogger(__name__)
 # ------
 BASE_DIR = Path(__file__).resolve().parent.parent
 CSV_DIR = BASE_DIR / 'csv'
+TEAM_CODES = {'LA': 'LAR', 'WSH': 'WAS'}
 
 load_dotenv()
 DB_HOST = os.getenv('PGHOST')
@@ -26,6 +27,10 @@ TARGET_DB = os.getenv('PGDATABASE')
 # ------
 # IMPLEMENTATION
 # ------
+
+def normalize_team_codes(df: pd.DataFrame, columns: list[str]) -> pd.DataFrame:
+    """Renames source team codes to our team_key in the given columns."""
+    return df.assign(**{col: df[col].replace(TEAM_CODES) for col in columns})
 
 def seed_db(cur: psycopg.Connection.cursor, conn: psycopg.Connection) -> None:
     seed_nflteams(cur, conn)
@@ -198,6 +203,8 @@ def seed_player_stats(cur: psycopg.Connection.cursor, conn: psycopg.Connection):
 
         weekly_stats = pd.read_csv(CSV_DIR / 'nfl/player_weekly_stats.csv', low_memory=False).rename(columns={'player_id': 'gsis_id'})
         season_stats = pd.read_csv(CSV_DIR / 'nfl/player_seasonal_stats.csv').rename(columns={'player_id': 'gsis_id'})
+        weekly_stats = normalize_team_codes(weekly_stats, ['team', 'opponent_team'])
+        season_stats = normalize_team_codes(season_stats, ['team'])
 
         weekly_stats = ids.merge(weekly_stats, on='gsis_id').drop(columns='gsis_id')
         season_stats = ids.merge(season_stats, on='gsis_id').drop(columns='gsis_id')
@@ -338,8 +345,8 @@ def seed_team_stats(cur: psycopg.Connection, conn: psycopg.Connection):
         cur.execute(query)
         ids = pd.DataFrame(cur.fetchall(), columns=['team_id', 'team'])
 
-        weekly_stats = pd.read_csv(CSV_DIR / 'nfl/team_weekly_stats.csv')
-        seasonal_stats = pd.read_csv(CSV_DIR / 'nfl/team_seasonal_stats.csv')
+        weekly_stats = normalize_team_codes(pd.read_csv(CSV_DIR / 'nfl/team_weekly_stats.csv'), ['team', 'opponent_team'])
+        seasonal_stats = normalize_team_codes(pd.read_csv(CSV_DIR / 'nfl/team_seasonal_stats.csv'), ['team'])
 
         weekly_stats = ids.merge(weekly_stats, on='team').drop(columns='team')
         seasonal_stats = ids.merge(seasonal_stats, on='team').drop(columns='team')
@@ -425,7 +432,7 @@ def seed_scoreboard(cur: psycopg.Connection, conn: psycopg.Connection):
         if not cur.fetchone()[0]:
             raise Exception('nfl_scoreboard table does not exist. Run schema files first.')
 
-        scoreboard = pd.read_csv(CSV_DIR / 'nfl/season_schedule.csv')
+        scoreboard = normalize_team_codes(pd.read_csv(CSV_DIR / 'nfl/season_schedule.csv'), ['home_team', 'away_team'])
         query = '''
             copy nfl_scoreboard (
                 gameid, season, week, game_datetime, game_state, game_status, period, gameclock, home_team, home_score, away_team, away_score
